@@ -5,8 +5,10 @@ let current: HTMLAudioElement | null = null;
 const BCP47: Record<string, string> = { de: "de-DE", en: "en-GB", tr: "tr-TR", ar: "ar-SA", uk: "uk-UA" };
 
 function pickVoice(lang: string): SpeechSynthesisVoice | undefined {
-  const voices = window.speechSynthesis.getVoices();
-  return voices.find((v) => v.lang.toLowerCase().startsWith(lang.toLowerCase()));
+  const voices = window.speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith(lang.toLowerCase()));
+  // On-device voices first: network voices (e.g. Chrome's "Google …") fail offline and send the
+  // text to a third party.
+  return voices.find((v) => v.localService) ?? voices[0];
 }
 
 /** Browser TTS fallback until pre-generated mp3s exist (FR-16.2). */

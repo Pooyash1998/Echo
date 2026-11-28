@@ -34,11 +34,12 @@ export const SubmitSchema = z.object({ language: z.enum(PARENT_LOCALES), answers
 export async function submitParentCheck(token: string, body: z.infer<typeof SubmitSchema>) {
   const found = await lookupToken(token);
   if (found.state !== "ok") return found.state;
-  // updateMany with completedAt: null makes a double submit (retry after a lost response) harmless.
-  await db.parentCheck.updateMany({
+  // updateMany with completedAt: null is atomic in SQLite: of several concurrent submits (double
+  // tap, retry after a lost response) exactly one completes the check, and only that one re-evaluates.
+  const { count } = await db.parentCheck.updateMany({
     where: { id: found.parentCheckId, completedAt: null },
     data: { language: body.language, answers: toJson(body.answers), completedAt: new Date() },
   });
-  await reevaluate(found.childId);
+  if (count === 1) await reevaluate(found.childId);
   return "ok" as const;
 }

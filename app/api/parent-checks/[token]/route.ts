@@ -24,8 +24,9 @@ export async function POST(req: Request, { params }: { params: Promise<{ token: 
   const parsed = SubmitSchema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "invalid answers" }, { status: 400 });
   const r = await submitParentCheck(token, parsed.data);
-  if (r === "not_found") return NextResponse.json({ error: "not found" }, { status: 404 });
-  if (r === "expired") return NextResponse.json({ error: "expired" }, { status: 410 });
+  // 200 with a state, not 404/410: the parent page shows a clear message instead of retrying,
+  // and a reset during the demo does not put network errors into the console.
+  if (r === "not_found" || r === "expired") return NextResponse.json({ state: r });
   // A retry after a lost 204 lands here; treat it as success so the parent sees the thank-you.
   return new NextResponse(null, { status: 204 });
 }

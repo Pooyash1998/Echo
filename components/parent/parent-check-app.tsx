@@ -86,6 +86,7 @@ function Flow(props: Props & { locale: ParentLocale | null; onLocale: (l: Parent
   const [answers, setAnswers] = useState<Record<string, string>>(initial?.answers ?? {});
   const [index, setIndex] = useState(initial?.index ?? 0);
   const [retrying, setRetrying] = useState(false);
+  const [gone, setGone] = useState<"not_found" | "expired" | null>(null);
   const unlocked = useRef(false);
 
   useEffect(() => {
@@ -111,8 +112,9 @@ function Flow(props: Props & { locale: ParentLocale | null; onLocale: (l: Parent
     return () => stopAudio();
   }, [stage, q, speak]);
 
-  if (props.state !== "ok") {
-    const msg = props.state === "expired" ? t("expired") : props.state === "done" ? t("alreadyDone") : t("notFound");
+  if (props.state !== "ok" || gone) {
+    const state = gone ?? props.state;
+    const msg = state === "expired" ? t("expired") : state === "done" ? t("alreadyDone") : t("notFound");
     return (
       <>
         {locale && <LanguageSwitcher value={locale} onChange={props.onLocale} />}
@@ -157,6 +159,16 @@ function Flow(props: Props & { locale: ParentLocale | null; onLocale: (l: Parent
           headers: { "content-type": "application/json" },
           body: JSON.stringify({ language: locale, answers }),
         });
+        if (res.status === 200) {
+          const body: unknown = await res.json().catch(() => null);
+          const state = (body as { state?: string } | null)?.state;
+          if (state === "not_found" || state === "expired") {
+            setRetrying(false);
+            setGone(state);
+            return;
+          }
+          break;
+        }
         if (res.ok || res.status === 409) break;
         if (res.status === 400 || res.status === 404 || res.status === 410) {
           setRetrying(true);

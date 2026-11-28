@@ -157,6 +157,46 @@ async function checkUrls() {
   }
 }
 
+const VERBOSE = process.argv.includes("--verbose");
+
+/** Cheap sanity check: an MP3 starts with an ID3 tag or an MPEG frame sync. */
+function looksLikeMp3(file: string): boolean {
+  try {
+    const fd = fs.openSync(file, "r");
+    const b = Buffer.alloc(3);
+    fs.readSync(fd, b, 0, 3, 0);
+    fs.closeSync(fd);
+    return b.toString("latin1") === "ID3" || (b[0] === 0xff && (b[1] & 0xe0) === 0xe0);
+  } catch {
+    return false;
+  }
+}
+
+function checkAudioFiles() {
+  const all: string[] = [];
+  const walk = (dir: string) => {
+    if (!fs.existsSync(dir)) return;
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (e.name.endsWith(".mp3")) all.push(p);
+    }
+  };
+  walk(AUDIO);
+  const corrupt = all.filter((f) => !looksLikeMp3(f)).map((f) => path.relative(AUDIO, f));
+  if (corrupt.length) add("warn", "Unreadable audio files", `${corrupt.length}: ${corrupt.slice(0, 5).join(", ")} (browser speech takes over; replace them)`);
+  // Compare against the newest production build on disk (.next by default).
+  const ids = [process.env.NEXT_DIST_DIR, ".next", ".next-build"]
+    .filter((d): d is string => Boolean(d))
+    .map((d) => path.join(process.cwd(), d, "BUILD_ID"))
+    .filter((f) => fs.existsSync(f));
+  if (ids.length) {
+    const built = Math.max(...ids.map((f) => fs.statSync(f).mtimeMs));
+    const newer = all.filter((f) => fs.statSync(f).mtimeMs > built).map((f) => path.relative(AUDIO, f));
+    add(newer.length ? "fail" : "ok", "Audio vs. production build", newer.length ? `${newer.length} file(s) added after the build are NOT served by next start (e.g. ${newer[0]}) → run pnpm build, restart` : "all audio files are part of the build");
+  }
+}
+
 function checkAudio() {
   const missingNwr = nwrStimulusPaths().filter((p) => !fs.existsSync(path.join(AUDIO, `${p}.mp3`)));
   add(missingNwr.length ? "warn" : "ok", "NWR stimulus recordings", missingNwr.length ? `missing ${missingNwr.length}/9: ${missingNwr.map((p) => p.split("/").pop()).join(" ")} (browser speech fallback)` : "9/9 recorded");
@@ -172,6 +212,8 @@ function checkAudio() {
   const missingTotal = [...byKind.values()].reduce((a, e) => a + e.missing.length, 0);
   add(missingTotal ? "warn" : "ok", "TTS audio files", missingTotal ? `${jobs.length - missingTotal}/${jobs.length} present — run pnpm content:tts (browser speech fallback until then)` : `${jobs.length}/${jobs.length}`);
   for (const [k, e] of byKind) if (e.missing.length && e.missing.length < e.total) add("warn", `  audio ${k}`, `missing ${e.missing.length}/${e.total}, e.g. ${e.missing[0]}`);
+  if (VERBOSE) for (const e of byKind.values()) for (const m of e.missing) add("warn", "  missing", `public/audio/${m}.mp3`);
+  checkAudioFiles();
 }
 
 function checkTranslations() {
