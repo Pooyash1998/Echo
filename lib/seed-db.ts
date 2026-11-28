@@ -25,10 +25,11 @@ export async function resetDatabase(db: PrismaClient) {
   // Timestamps are real time so new sessions sort after seeded ones; ages use the demo date.
   const now = new Date();
   const demoToday = today();
-  const kita = await db.kita.create({ data: { name: seed.kita.name, city: seed.kita.city } });
-  const group = await db.group.create({ data: { name: seed.group.name, kitaId: kita.id } });
+  // Stable IDs: a reset from the laptop must not log out the iPad (its teacher cookie keeps working).
+  const kita = await db.kita.create({ data: { id: "demo-kita", name: seed.kita.name, city: seed.kita.city } });
+  const group = await db.group.create({ data: { id: "demo-group", name: seed.group.name, kitaId: kita.id } });
   const teachers = [];
-  for (const name of seed.teachers) teachers.push(await db.teacher.create({ data: { name, groupId: group.id } }));
+  for (const [i, name] of seed.teachers.entries()) teachers.push(await db.teacher.create({ data: { id: `demo-teacher-${i + 1}`, name, groupId: group.id } }));
   const sabine = teachers[0];
   const consentDate = new Date(now.getTime() - 60 * 24 * 3600 * 1000);
   const screenedAt = new Date(now.getTime() - 2 * 3600 * 1000);
