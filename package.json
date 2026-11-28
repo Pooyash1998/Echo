@@ -12,7 +12,7 @@
     "db:seed": "tsx --env-file=.env prisma/seed.ts",
     "db:reset": "prisma migrate reset --force --skip-seed && tsx --env-file=.env prisma/seed.ts",
     "content:translate": "tsx scripts/translate.ts",
-    "content:tts": "tsx scripts/tts.ts"
+    "content:tts": "tsx --env-file=.env.local scripts/tts.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

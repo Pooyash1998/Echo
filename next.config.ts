@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: process.cwd(),
   // The floating dev badge overlaps the teacher bar on the demo tablet.
   devIndicators: false,
+  // Lets a production build run next to the dev server (NEXT_DIST_DIR=.next-build pnpm build).
+  distDir: process.env.NEXT_DIST_DIR ?? ".next",
 };
 
 export default withNextIntl(nextConfig);
