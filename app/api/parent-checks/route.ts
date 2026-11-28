@@ -10,5 +10,5 @@ export async function POST(req: Request) {
   if (!parsed.success) return NextResponse.json({ error: parsed.error.issues }, { status: 400 });
   const child = await db.child.findUnique({ where: { id: parsed.data.childId } });
   if (!child || child.isGuest) return NextResponse.json({ error: "not found" }, { status: 404 });
-  return NextResponse.json(await createParentCheck(child.id));
+  return NextResponse.json(await createParentCheck(child.id, req.headers));
 }
