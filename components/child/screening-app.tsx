@@ -6,10 +6,12 @@ import { useTranslations } from "next-intl";
 import { Play, Sparkles, X } from "lucide-react";
 import type { Task } from "@/lib/content/schemas";
 import { playOrSpeak, stopAudio } from "@/lib/audio/play";
+import { ClipRecorder, extensionFor } from "@/lib/audio/recorder";
 import { unlockAudio } from "@/lib/audio/unlock";
 import { seededShuffle } from "@/lib/rng";
 import { buildSteps, CompleteSchema, SessionSchema, StartSchema, stepKey, type Step } from "@/lib/screening-client";
 import { cn } from "@/lib/utils";
+import { AiResponseSchema, type AiState } from "./ai-chip";
 import { EchoBat } from "./echo-bat";
 import { Scene } from "./scenes";
 import { SpaceFriend } from "./space-friend";
@@ -21,7 +23,7 @@ type Props = {
 };
 
 type Phase = "consent" | "loading" | "intro" | "item" | "celebrate" | "finishing";
-type Save = { administered: boolean; teacherScore?: number | null; selectedOption?: string | null };
+type Save = { administered: boolean; teacherScore?: number | null; selectedOption?: string | null; aiSuggestion?: number | null; aiDetail?: unknown };
 
 const GAME_BG: Record<Task, string> = {
   nwr: "from-indigo-950 via-indigo-900 to-violet-900",
@@ -43,6 +45,9 @@ export function ScreeningApp({ child, audioFiles }: Props) {
   const [sparkle, setSparkle] = useState(false);
   const [pendingSaves, setPendingSaves] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  const [ai, setAi] = useState<AiState>({ kind: "idle" });
+  const streamRef = useRef<MediaStream | null>(null);
+  const recorderRef = useRef<ClipRecorder | null>(null);
   const endedEarly = useRef(false);
   const pendingSavesRef = useRef(0);
   useEffect(() => {
@@ -65,6 +70,19 @@ export function ScreeningApp({ child, audioFiles }: Props) {
       void playOrSpeak({ url: audioUrl(s), text: s.item.text, lang: "de", rate: s.task === "nwr" ? 0.6 : 0.85 });
     },
     [audioUrl],
+  );
+
+  useEffect(() => {
+    recorderRef.current?.cancel();
+    setAi({ kind: "idle" });
+  }, [index, phase]);
+
+  useEffect(
+    () => () => {
+      recorderRef.current?.cancel();
+      streamRef.current?.getTracks().forEach((tr) => tr.stop());
+    },
+    [],
   );
 
   // Autoplay the prompt whenever a new item appears (unlocked by the Start tap).
@@ -96,14 +114,60 @@ export function ScreeningApp({ child, audioFiles }: Props) {
     [sessionId],
   );
 
+  /** Upload the clip for a suggestion. Any failure shows "KI nicht verfügbar" and never blocks. */
+  const scoreClip = useCallback(
+    async (blob: Blob, itemId: string) => {
+      if (!sessionId || blob.size === 0) return setAi({ kind: "unavailable" });
+      setAi({ kind: "scoring" });
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 10000);
+      try {
+        const form = new FormData();
+        const ext = extensionFor(blob.type);
+        form.append("audio", new File([blob], `clip.${ext}`, { type: blob.type }));
+        form.append("itemId", itemId);
+        form.append("sessionId", sessionId);
+        const res = await fetch("/api/score/nwr", { method: "POST", body: form, signal: ctrl.signal });
+        const parsed = AiResponseSchema.parse(await res.json());
+        setAi("unavailable" in parsed ? { kind: "unavailable" } : { kind: "score", data: parsed });
+      } catch {
+        setAi({ kind: "unavailable" });
+      } finally {
+        clearTimeout(timer);
+      }
+    },
+    [sessionId],
+  );
+
+  function record() {
+    const rec = recorderRef.current;
+    if (!rec || !step || step.task !== "nwr") return;
+    const itemId = step.item.id;
+    stopAudio();
+    try {
+      rec.start((blob) => void scoreClip(blob, itemId));
+      setAi({ kind: "recording" });
+    } catch {
+      setAi({ kind: "unavailable" });
+    }
+  }
+
+  async function stopRecording() {
+    const rec = recorderRef.current;
+    if (!rec || !step) return;
+    const blob = await rec.stop();
+    void scoreClip(blob, step.item.id);
+  }
+
   async function start() {
     unlockAudio();
     setPhase("loading");
     setError(null);
     if (audioOn) {
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        stream.getTracks().forEach((tr) => tr.stop());
+        // One stream for the whole session: iPad Safari may re-prompt on every getUserMedia.
+        streamRef.current = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+        recorderRef.current = new ClipRecorder(streamRef.current);
       } catch {
         setMicDenied(true);
         setAudioOn(false);
@@ -325,7 +389,19 @@ export function ScreeningApp({ child, audioFiles }: Props) {
         pendingSaves={pendingSaves}
         audioOn={audioOn}
         onReplay={() => play(step)}
-        onScore={(score) => answer({ administered: true, teacherScore: score })}
+        onScore={(score) =>
+          answer({
+            administered: true,
+            teacherScore: score,
+            ...(ai.kind === "score"
+              ? { aiSuggestion: ai.data.suggestedCorrect ? 1 : 0, aiDetail: { recognized: ai.data.recognized, alignment: ai.data.alignment, ppc: ai.data.ppc, cached: ai.data.cached ?? false } }
+              : {}),
+          })
+        }
+        ai={ai}
+        canRecord={Boolean(recorderRef.current)}
+        onRecord={record}
+        onStopRecording={stopRecording}
         onSkip={skip}
         onEndGame={endGame}
         onFinish={finish}

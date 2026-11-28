@@ -154,7 +154,6 @@
     "endGame": "End game",
     "aiUnavailable": "AI unavailable – please score yourself",
     "aiThinking": "AI is listening…",
-    "aiSuggest": "AI: {phones} → {matches}/{total} sounds ({pct}%) · suggestion: {verdict}",
     "aiCached": "cached",
     "item": "Item {n} of {total}",
     "celebrate": "Great job!",
@@ -162,7 +161,15 @@
     "finished": "Screening saved.",
     "collapse": "Hide teacher bar",
     "expand": "Show teacher bar",
-    "exit": "Leave child mode"
+    "exit": "Leave child mode",
+    "aiLabel": "AI",
+    "aiSummary": "{matches}/{total} sounds ({pct}%) · suggestion: {verdict}",
+    "aiVerdictCorrect": "correct",
+    "aiVerdictIncorrect": "incorrect",
+    "aiTarget": "Target",
+    "aiHeard": "Heard",
+    "aiNoAudio": "Audio off – please score yourself",
+    "recording": "Recording…"
   },
   "result": {
     "title": "Result",

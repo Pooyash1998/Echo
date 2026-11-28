@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { Check, ChevronDown, ChevronUp, CloudUpload, Flag, RotateCcw, SkipForward, X } from "lucide-react";
+import { Check, ChevronDown, ChevronUp, Circle, CloudUpload, Flag, RotateCcw, SkipForward, Square, X } from "lucide-react";
 import type { Step } from "@/lib/screening-client";
 import { cn } from "@/lib/utils";
+import { AiChip, type AiState } from "./ai-chip";
 
 type Props = {
   phase: string;
@@ -17,12 +18,16 @@ type Props = {
   onSkip: () => void;
   onEndGame: () => void;
   onFinish: () => void;
+  ai: AiState;
+  canRecord: boolean;
+  onRecord: () => void;
+  onStopRecording: () => void;
 };
 
 const base = "inline-flex h-12 min-w-12 items-center justify-center gap-1.5 rounded-xl px-4 text-sm font-semibold transition active:scale-95 disabled:opacity-40";
 
 /** Visually quiet bottom bar; the teacher's tap is the score (CLAUDE.md rule 4). */
-export function TeacherBar({ phase, step, pendingSaves, audioOn, error, onReplay, onScore, onSkip, onEndGame, onFinish }: Props) {
+export function TeacherBar({ phase, step, pendingSaves, audioOn, error, onReplay, onScore, onSkip, onEndGame, onFinish, ai, canRecord, onRecord, onStopRecording }: Props) {
   const t = useTranslations("screen");
   const [collapsed, setCollapsed] = useState(false);
   const active = phase === "item" && step;
@@ -51,11 +56,19 @@ export function TeacherBar({ phase, step, pendingSaves, audioOn, error, onReplay
               <button onClick={onReplay} className={cn(base, "border bg-white hover:bg-slate-50")}>
                 <RotateCcw className="size-4" /> {t("replay")}
               </button>
-              {step.task !== "comp" && (
-                <span className={cn("rounded-lg px-3 py-2 text-xs", audioOn ? "text-slate-400" : "bg-slate-100 text-slate-600")}>
-                  {audioOn ? "" : t("aiUnavailable")}
-                </span>
+              {step.task === "nwr" && audioOn && canRecord && (
+                ai.kind === "recording" ? (
+                  <button onClick={onStopRecording} className={cn(base, "bg-rose-600 text-white hover:bg-rose-700")}>
+                    <Square className="size-4 fill-current" /> {t("stop")}
+                  </button>
+                ) : (
+                  <button onClick={onRecord} disabled={ai.kind === "scoring"} className={cn(base, "border border-rose-300 bg-white text-rose-700 hover:bg-rose-50")}>
+                    <Circle className="size-4 fill-current" /> {t("record")}
+                  </button>
+                )
               )}
+              {step.task === "nwr" && <AiChip key={step.item.id} state={ai} audioOn={audioOn && canRecord} />}
+              {step.task === "sr" && !audioOn && <span className="rounded-lg bg-slate-100 px-3 py-2 text-xs text-slate-600">{t("aiUnavailable")}</span>}
               <div className="ms-auto flex flex-wrap gap-2">
                 {step.task === "nwr" && (
                   <>

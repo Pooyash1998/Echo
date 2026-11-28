@@ -154,7 +154,6 @@
     "endGame": "Spiel beenden",
     "aiUnavailable": "KI nicht verfügbar – bitte selbst bewerten",
     "aiThinking": "KI hört zu…",
-    "aiSuggest": "KI: {phones} → {matches}/{total} Laute ({pct}%) · Vorschlag: {verdict}",
     "aiCached": "zwischengespeichert",
     "item": "Aufgabe {n} von {total}",
     "celebrate": "Super gemacht!",
@@ -162,7 +161,15 @@
     "finished": "Screening gespeichert.",
     "collapse": "Leiste einklappen",
     "expand": "Leiste ausklappen",
-    "exit": "Kindermodus verlassen"
+    "exit": "Kindermodus verlassen",
+    "aiLabel": "KI",
+    "aiSummary": "{matches}/{total} Laute ({pct} %) · Vorschlag: {verdict}",
+    "aiVerdictCorrect": "richtig",
+    "aiVerdictIncorrect": "falsch",
+    "aiTarget": "Ziel",
+    "aiHeard": "Gehört",
+    "aiNoAudio": "Audio aus – bitte selbst bewerten",
+    "recording": "Aufnahme läuft…"
   },
   "result": {
     "title": "Ergebnis",
