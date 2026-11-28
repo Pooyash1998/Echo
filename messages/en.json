@@ -408,5 +408,20 @@
       "explanation": "When your child says something, repeat it correctly and add one word: \"Auto!\" becomes \"Ja, ein rotes Auto.\" Don't ask your child to repeat.",
       "mission": "Today: expand five of your child's sentences."
     }
+  },
+  "demo": {
+    "title": "Demo controls",
+    "reset": "Reset database to demo state",
+    "heroPending": "{name}: reopen parent check",
+    "heroSubmit": "{name}: submit scripted parent answers",
+    "cached": "Force cached AI suggestions",
+    "cachedHint": "For seeded children when the scoring service is down. The jury try-out stays live.",
+    "qrTitle": "Parent check {name}",
+    "noQr": "No open parent check. \"Reopen parent check\" creates a new QR code.",
+    "scoring": "Scoring service",
+    "down": "unreachable",
+    "done": "Done.",
+    "failed": "Failed. Please try again.",
+    "baseUrl": "Base URL for QR codes"
   }
 }

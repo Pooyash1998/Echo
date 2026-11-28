@@ -408,5 +408,20 @@
       "explanation": "Wenn Ihr Kind etwas sagt, wiederholen Sie es richtig und fügen ein Wort hinzu: „Auto!“ wird zu „Ja, ein rotes Auto.“ Bitten Sie Ihr Kind nicht, es nachzusprechen.",
       "mission": "Heute: Erweitern Sie fünf Sätze Ihres Kindes."
     }
+  },
+  "demo": {
+    "title": "Demo-Steuerung",
+    "reset": "Datenbank auf Demo-Stand zurücksetzen",
+    "heroPending": "{name}: Elternfragebogen wieder offen",
+    "heroSubmit": "{name}: Skript-Antworten der Eltern senden",
+    "cached": "Zwischengespeicherte KI-Vorschläge erzwingen",
+    "cachedHint": "Für gescreente Kinder ohne Scoring-Dienst. Der Jury-Probelauf bleibt live.",
+    "qrTitle": "Elternfragebogen {name}",
+    "noQr": "Kein offener Elternfragebogen. „Elternfragebogen wieder offen“ erzeugt einen neuen QR-Code.",
+    "scoring": "Scoring-Dienst",
+    "down": "nicht erreichbar",
+    "done": "Erledigt.",
+    "failed": "Fehlgeschlagen. Bitte erneut versuchen.",
+    "baseUrl": "Basis-URL für QR-Codes"
   }
 }
