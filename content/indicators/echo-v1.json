@@ -37,6 +37,6 @@
     { "id": "IND-HEARING", "message_en": "Parents report frequent ear infections or a hearing problem. A hearing test should come first." },
     { "id": "IND-INTELLIGIBILITY", "message_en": "People outside the family rarely understand the child. Pronunciation may need a separate look." },
     { "id": "IND-THERAPY", "message_en": "The child is already in speech therapy." },
-    { "id": "IND-INCOMPLETE", "message_en": "Some tasks were not administered; signals based on them were not evaluated." }
+    { "id": "IND-INCOMPLETE", "message_en": "Screening incomplete – please repeat. Some tasks were not administered; signals based on them were not evaluated." }
   ]
 }

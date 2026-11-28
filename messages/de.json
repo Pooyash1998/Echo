@@ -1,5 +1,8 @@
 {
-  "_meta": { "locale": "de", "master": true },
+  "_meta": {
+    "locale": "de",
+    "master": true
+  },
   "common": {
     "appName": "Echo",
     "tagline": "Sprachscreening für jedes Kind",
@@ -23,23 +26,56 @@
     "demo": "Demo"
   },
   "lang": {
-    "de": "Deutsch", "en": "Englisch", "tr": "Türkisch", "ar": "Arabisch", "uk": "Ukrainisch",
-    "ru": "Russisch", "pl": "Polnisch", "it": "Italienisch", "fr": "Französisch", "es": "Spanisch"
+    "de": "Deutsch",
+    "en": "Englisch",
+    "tr": "Türkisch",
+    "ar": "Arabisch",
+    "uk": "Ukrainisch",
+    "ru": "Russisch",
+    "pl": "Polnisch",
+    "it": "Italienisch",
+    "fr": "Französisch",
+    "es": "Spanisch"
   },
   "route": {
-    "refer": { "label": "Ärztliche Abklärung empfohlen", "meaning": "Mehrere Hinweise deuten auf eine mögliche anhaltende Sprachschwierigkeit. Empfehlen Sie den Eltern einen Termin bei der Kinderärztin oder dem Kinderarzt." },
-    "recheck": { "label": "In 3 Monaten wiederholen", "meaning": "Ein Hinweis liegt vor. Genau beobachten und das Screening in etwa 3 Monaten wiederholen." },
-    "more_german": { "label": "Mehr Deutsch-Angebot", "meaning": "Deutsch entwickelt sich nach kurzem Kontakt noch, die Familiensprache wirkt unauffällig. Mehr Deutsch anbieten, in 6 Monaten erneut screenen." },
-    "on_track": { "label": "Unauffällig", "meaning": "Kein Hinweis. Die Sprachentwicklung wirkt altersgemäß." },
-    "already_supported": { "label": "Bereits in Sprachtherapie", "meaning": "Das Kind ist bereits in Sprachtherapie. Ergebnisse dienen nur zur Information." },
-    "pending": { "label": "Noch nicht gescreent", "meaning": "Noch kein abgeschlossenes Screening." },
-    "out_of_range": { "label": "Außerhalb des Altersbereichs", "meaning": "Echo ist für Kinder von 3;6 bis 5;11 Jahren gedacht." }
+    "refer": {
+      "label": "Ärztliche Abklärung empfohlen",
+      "meaning": "Mehrere Hinweise deuten auf eine mögliche anhaltende Sprachschwierigkeit. Empfehlen Sie den Eltern einen Termin bei der Kinderärztin oder dem Kinderarzt."
+    },
+    "recheck": {
+      "label": "In 3 Monaten wiederholen",
+      "meaning": "Ein Hinweis liegt vor. Genau beobachten und das Screening in etwa 3 Monaten wiederholen."
+    },
+    "more_german": {
+      "label": "Mehr Deutsch-Angebot",
+      "meaning": "Deutsch entwickelt sich nach kurzem Kontakt noch, die Familiensprache wirkt unauffällig. Mehr Deutsch anbieten, in 6 Monaten erneut screenen."
+    },
+    "on_track": {
+      "label": "Unauffällig",
+      "meaning": "Kein Hinweis. Die Sprachentwicklung wirkt altersgemäß."
+    },
+    "already_supported": {
+      "label": "Bereits in Sprachtherapie",
+      "meaning": "Das Kind ist bereits in Sprachtherapie. Ergebnisse dienen nur zur Information."
+    },
+    "pending": {
+      "label": "Noch nicht gescreent",
+      "meaning": "Noch kein abgeschlossenes Screening."
+    },
+    "out_of_range": {
+      "label": "Außerhalb des Altersbereichs",
+      "meaning": "Echo ist für Kinder von 3;6 bis 5;11 Jahren gedacht."
+    }
   },
   "login": {
     "title": "Wer screent heute?",
     "subtitle": "Wählen Sie Ihren Namen. Dieser Prototyp hat keine Passwörter."
   },
-  "nav": { "dashboard": "Gruppe", "demo": "Demo-Steuerung", "about": "Über" },
+  "nav": {
+    "dashboard": "Gruppe",
+    "demo": "Demo-Steuerung",
+    "about": "Über"
+  },
   "dashboard": {
     "title": "{group}",
     "kpi": {
@@ -49,8 +85,15 @@
       "moreGerman": "Mehr Deutsch",
       "parentPending": "Elternfragebögen offen"
     },
-    "filter": { "all": "Alle", "action": "Handlungsbedarf", "notScreened": "Nicht gescreent" },
-    "badge": { "parentPending": "Elternfragebogen offen", "followUpDue": "Nachfrage fällig" },
+    "filter": {
+      "all": "Alle",
+      "action": "Handlungsbedarf",
+      "notScreened": "Nicht gescreent"
+    },
+    "badge": {
+      "parentPending": "Elternfragebogen offen",
+      "followUpDue": "Nachfrage fällig"
+    },
     "guestCard": "Jury-Probelauf",
     "guestHint": "Spielen Sie das Nichtwort-Spiel. Wird nicht gezählt und bekommt keine Route.",
     "empty": "Keine Kinder für diesen Filter."
@@ -94,7 +137,11 @@
     "micDenied": "Der Mikrofonzugriff wurde verweigert. Sie können weitermachen und selbst bewerten.",
     "start": "Start",
     "practice": "Übung",
-    "game": { "nwr": "Echos Weltraumfreunde", "sr": "Sag es Echo nach", "comp": "Finde das Bild" },
+    "game": {
+      "nwr": "Echos Weltraumfreunde",
+      "sr": "Sag es Echo nach",
+      "comp": "Finde das Bild"
+    },
     "replay": "Wiederholen",
     "record": "Aufnahme",
     "stop": "Stopp",
@@ -132,7 +179,12 @@
     "letter": "Elternbrief",
     "doctor": "Information für die Ärztin"
   },
-  "task": { "nwr": "Nichtwörter nachsprechen", "sr": "Sätze nachsprechen", "comp": "Satzverständnis", "composite": "Deutsch-Gesamtwert" },
+  "task": {
+    "nwr": "Nichtwörter nachsprechen",
+    "sr": "Sätze nachsprechen",
+    "comp": "Satzverständnis",
+    "composite": "Deutsch-Gesamtwert"
+  },
   "ind": {
     "IND-NWR-LOW": {
       "title": "Nichtwörter nachsprechen unter der Schwelle",
@@ -150,11 +202,21 @@
       "title": "Deutsch nach über 3 Jahren Kontakt noch schwach",
       "rationale": "Deutsch ist nach drei oder mehr Jahren regelmäßigem Kontakt noch schwach. Allein ist das kein Beleg für eine Störung, zusammen mit einem weiteren Hinweis rechtfertigt es aber eine Abklärung."
     },
-    "IND-DE-LOW": { "message": "Deutsch liegt unter der Schwelle des Altersbands. Bei weniger als 3 Jahren Deutschkontakt ist das erwartbar; am besten hilft mehr deutsches Sprachangebot." },
-    "IND-HEARING": { "message": "Die Eltern berichten von häufigen Ohrenentzündungen oder einem Hörproblem. Zuerst sollte das Gehör geprüft werden." },
-    "IND-INTELLIGIBILITY": { "message": "Menschen außerhalb der Familie verstehen das Kind selten. Die Aussprache sollte gesondert angeschaut werden." },
-    "IND-THERAPY": { "message": "Das Kind ist bereits in Sprachtherapie." },
-    "IND-INCOMPLETE": { "message": "Einige Aufgaben wurden nicht durchgeführt; darauf beruhende Hinweise wurden nicht ausgewertet." }
+    "IND-DE-LOW": {
+      "message": "Deutsch liegt unter der Schwelle des Altersbands. Bei weniger als 3 Jahren Deutschkontakt ist das erwartbar; am besten hilft mehr deutsches Sprachangebot."
+    },
+    "IND-HEARING": {
+      "message": "Die Eltern berichten von häufigen Ohrenentzündungen oder einem Hörproblem. Zuerst sollte das Gehör geprüft werden."
+    },
+    "IND-INTELLIGIBILITY": {
+      "message": "Menschen außerhalb der Familie verstehen das Kind selten. Die Aussprache sollte gesondert angeschaut werden."
+    },
+    "IND-THERAPY": {
+      "message": "Das Kind ist bereits in Sprachtherapie."
+    },
+    "IND-INCOMPLETE": {
+      "message": "Screening unvollständig – bitte wiederholen. Einige Aufgaben wurden nicht durchgeführt; darauf beruhende Hinweise wurden nicht ausgewertet."
+    }
   },
   "parent": {
     "pickLanguage": "Wählen Sie Ihre Sprache",
@@ -179,26 +241,94 @@
     "alreadyDone": "Diese Antworten wurden schon gesendet. Vielen Dank!",
     "unverified": "Maschinelle Übersetzung, noch nicht von Muttersprachlern geprüft.",
     "untranslated": "Noch nicht übersetzt – auf Englisch angezeigt.",
-    "q1": { "text": "Wann hat Ihr Kind die ersten Wörter gesagt, in irgendeiner Sprache?",
-      "opt": { "before_12m": "Vor 1 Jahr", "m12_18": "Mit 1 bis 1½ Jahren", "m18_24": "Mit 1½ bis 2 Jahren", "after_24m": "Nach 2 Jahren", "dont_know": "Weiß ich nicht" } },
-    "q2": { "text": "Wann hat Ihr Kind zum ersten Mal zwei Wörter verbunden, z. B. „mehr Milch“?",
-      "opt": { "before_24m": "Vor 2 Jahren", "m24_30": "Mit 2 bis 2½ Jahren", "after_30m": "Nach 2½ Jahren", "not_yet": "Noch nicht", "dont_know": "Weiß ich nicht" } },
-    "q3": { "text": "Wie spricht Ihr Kind im Vergleich zu gleichaltrigen Kindern, die Ihre Familiensprache sprechen?",
-      "opt": { "same_or_better": "Gleich gut oder besser", "bit_less": "Etwas weniger", "much_less": "Viel weniger", "dont_know": "Weiß ich nicht" } },
-    "q4": { "text": "Verstehen Menschen außerhalb der Familie Ihr Kind in Ihrer Familiensprache?",
-      "opt": { "mostly": "Meistens", "sometimes": "Manchmal", "rarely": "Selten", "dont_know": "Weiß ich nicht" } },
-    "q5": { "text": "Versteht Ihr Kind Sie in Ihrer Familiensprache ohne Gesten, z. B. „Hol deine Schuhe aus dem Schlafzimmer“?",
-      "opt": { "easily": "Ganz leicht", "sometimes": "Manchmal", "often_not": "Oft nicht", "dont_know": "Weiß ich nicht" } },
-    "q6": { "text": "Erzählt Ihr Kind, was am Tag passiert ist, in irgendeiner Sprache?",
-      "opt": { "sentences": "Ja, in Sätzen", "short_phrases": "In kurzen Stücken", "hardly": "Kaum", "dont_know": "Weiß ich nicht" } },
-    "q7": { "text": "Hatte jemand in der engen Familie Schwierigkeiten beim Sprechen-, Lesen- oder Schreibenlernen?",
-      "opt": { "no": "Nein", "yes": "Ja", "dont_know": "Weiß ich nicht" } },
-    "q8": { "text": "Hatte Ihr Kind oft Ohrenentzündungen oder ein Hörproblem?",
-      "opt": { "no": "Nein", "yes": "Ja", "dont_know": "Weiß ich nicht" } },
-    "q9": { "text": "Machen Sie sich Sorgen, wie Ihr Kind spricht oder versteht?",
-      "opt": { "not": "Keine Sorgen", "bit": "Ein bisschen", "very": "Große Sorgen" } },
-    "q10": { "text": "War Ihr Kind schon einmal bei einer Logopädin oder einem Logopäden?",
-      "opt": { "never": "Nie", "current": "Ja, gerade jetzt", "past": "Ja, früher" } }
+    "q1": {
+      "text": "Wann hat Ihr Kind die ersten Wörter gesagt, in irgendeiner Sprache?",
+      "opt": {
+        "before_12m": "Vor 1 Jahr",
+        "m12_18": "Mit 1 bis 1½ Jahren",
+        "m18_24": "Mit 1½ bis 2 Jahren",
+        "after_24m": "Nach 2 Jahren",
+        "dont_know": "Weiß ich nicht"
+      }
+    },
+    "q2": {
+      "text": "Wann hat Ihr Kind zum ersten Mal zwei Wörter verbunden, z. B. „mehr Milch“?",
+      "opt": {
+        "before_24m": "Vor 2 Jahren",
+        "m24_30": "Mit 2 bis 2½ Jahren",
+        "after_30m": "Nach 2½ Jahren",
+        "not_yet": "Noch nicht",
+        "dont_know": "Weiß ich nicht"
+      }
+    },
+    "q3": {
+      "text": "Wie spricht Ihr Kind im Vergleich zu gleichaltrigen Kindern, die Ihre Familiensprache sprechen?",
+      "opt": {
+        "same_or_better": "Gleich gut oder besser",
+        "bit_less": "Etwas weniger",
+        "much_less": "Viel weniger",
+        "dont_know": "Weiß ich nicht"
+      }
+    },
+    "q4": {
+      "text": "Verstehen Menschen außerhalb der Familie Ihr Kind in Ihrer Familiensprache?",
+      "opt": {
+        "mostly": "Meistens",
+        "sometimes": "Manchmal",
+        "rarely": "Selten",
+        "dont_know": "Weiß ich nicht"
+      }
+    },
+    "q5": {
+      "text": "Versteht Ihr Kind Sie in Ihrer Familiensprache ohne Gesten, z. B. „Hol deine Schuhe aus dem Schlafzimmer“?",
+      "opt": {
+        "easily": "Ganz leicht",
+        "sometimes": "Manchmal",
+        "often_not": "Oft nicht",
+        "dont_know": "Weiß ich nicht"
+      }
+    },
+    "q6": {
+      "text": "Erzählt Ihr Kind, was am Tag passiert ist, in irgendeiner Sprache?",
+      "opt": {
+        "sentences": "Ja, in Sätzen",
+        "short_phrases": "In kurzen Stücken",
+        "hardly": "Kaum",
+        "dont_know": "Weiß ich nicht"
+      }
+    },
+    "q7": {
+      "text": "Hatte jemand in der engen Familie Schwierigkeiten beim Sprechen-, Lesen- oder Schreibenlernen?",
+      "opt": {
+        "no": "Nein",
+        "yes": "Ja",
+        "dont_know": "Weiß ich nicht"
+      }
+    },
+    "q8": {
+      "text": "Hatte Ihr Kind oft Ohrenentzündungen oder ein Hörproblem?",
+      "opt": {
+        "no": "Nein",
+        "yes": "Ja",
+        "dont_know": "Weiß ich nicht"
+      }
+    },
+    "q9": {
+      "text": "Machen Sie sich Sorgen, wie Ihr Kind spricht oder versteht?",
+      "opt": {
+        "not": "Keine Sorgen",
+        "bit": "Ein bisschen",
+        "very": "Große Sorgen"
+      }
+    },
+    "q10": {
+      "text": "War Ihr Kind schon einmal bei einer Logopädin oder einem Logopäden?",
+      "opt": {
+        "never": "Nie",
+        "current": "Ja, gerade jetzt",
+        "past": "Ja, früher"
+      }
+    }
   },
   "letter": {
     "greeting": "Liebe Eltern von {childName},",
@@ -232,11 +362,15 @@
       "together": "Gemeinsam lesen, erzählen und spielen hilft jeder Sprachentwicklung."
     },
     "signature": "{teacherName}, {kitaName}, {date}",
-    "audio": { "childName": "Ihr Kind", "homeLanguage": "Ihre Familiensprache" },
+    "audio": {
+      "childName": "Ihr Kind",
+      "homeLanguage": "Ihre Familiensprache"
+    },
     "title": "Brief an die Familie",
     "print": "Drucken",
     "play": "Audio abspielen",
-    "pickLanguage": "Sprache des Briefs"
+    "pickLanguage": "Sprache des Briefs",
+    "disclaimer": "Das ist ein Screening, keine Diagnose. Wenn Sie sich Sorgen machen, sprechen Sie mit uns."
   },
   "coaching": {
     "w1": {

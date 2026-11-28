@@ -1,56 +1,121 @@
 {
   "version": "1.0",
-  "variables": ["childName", "homeLanguage", "teacherName", "kitaName", "date"],
+  "variables": [
+    "childName",
+    "homeLanguage",
+    "teacherName",
+    "kitaName",
+    "date"
+  ],
   "routes": {
     "refer": {
       "audioKey": "letter_refer",
       "lines": [
-        { "key": "letter.greeting" },
-        { "key": "letter.opening" },
-        { "key": "letter.refer.harder" },
-        { "key": "letter.refer.notOnlyGerman", "multilingual": true },
-        { "key": "letter.notDiagnosis" },
-        { "key": "letter.refer.specialist" },
-        { "key": "letter.refer.appointment" },
-        { "key": "letter.refer.insurance" },
-        { "key": "letter.keepHomeLanguage", "multilingual": true },
-        { "key": "letter.questions" }
+        {
+          "key": "letter.greeting"
+        },
+        {
+          "key": "letter.opening"
+        },
+        {
+          "key": "letter.refer.harder"
+        },
+        {
+          "key": "letter.refer.notOnlyGerman",
+          "multilingual": true
+        },
+        {
+          "key": "letter.notDiagnosis"
+        },
+        {
+          "key": "letter.refer.specialist"
+        },
+        {
+          "key": "letter.refer.appointment"
+        },
+        {
+          "key": "letter.refer.insurance"
+        },
+        {
+          "key": "letter.keepHomeLanguage",
+          "multilingual": true
+        },
+        {
+          "key": "letter.questions"
+        }
       ]
     },
     "recheck": {
       "audioKey": "letter_recheck",
       "lines": [
-        { "key": "letter.greeting" },
-        { "key": "letter.opening" },
-        { "key": "letter.recheck.hard" },
-        { "key": "letter.recheck.reasons" },
-        { "key": "letter.notDiagnosis" },
-        { "key": "letter.recheck.repeat" },
-        { "key": "letter.recheck.worried" }
+        {
+          "key": "letter.greeting"
+        },
+        {
+          "key": "letter.opening"
+        },
+        {
+          "key": "letter.recheck.hard"
+        },
+        {
+          "key": "letter.recheck.reasons"
+        },
+        {
+          "key": "letter.recheck.repeat"
+        },
+        {
+          "key": "letter.recheck.worried"
+        }
       ]
     },
     "more_german": {
       "audioKey": "letter_more_german",
       "lines": [
-        { "key": "letter.greeting" },
-        { "key": "letter.opening" },
-        { "key": "letter.moreGerman.learning" },
-        { "key": "letter.moreGerman.normal" },
-        { "key": "letter.moreGerman.homeGood", "multilingual": true },
-        { "key": "letter.moreGerman.keepHome", "multilingual": true },
-        { "key": "letter.notDiagnosis" },
-        { "key": "letter.moreGerman.vorkurs" },
-        { "key": "letter.moreGerman.again" }
+        {
+          "key": "letter.greeting"
+        },
+        {
+          "key": "letter.opening"
+        },
+        {
+          "key": "letter.moreGerman.learning"
+        },
+        {
+          "key": "letter.moreGerman.normal"
+        },
+        {
+          "key": "letter.moreGerman.homeGood",
+          "multilingual": true
+        },
+        {
+          "key": "letter.moreGerman.keepHome",
+          "multilingual": true
+        },
+        {
+          "key": "letter.moreGerman.vorkurs"
+        },
+        {
+          "key": "letter.moreGerman.again"
+        }
       ]
     },
     "on_track": {
       "audioKey": "letter_on_track",
       "lines": [
-        { "key": "letter.greeting" },
-        { "key": "letter.opening" },
-        { "key": "letter.onTrack.fine" },
-        { "key": "letter.onTrack.together" }
+        {
+          "key": "letter.greeting"
+        },
+        {
+          "key": "letter.opening"
+        },
+        {
+          "key": "letter.onTrack.fine"
+        },
+        {
+          "key": "letter.onTrack.together"
+        }
       ]
     }
-  }
+  },
+  "disclaimerKey": "letter.disclaimer"
 }

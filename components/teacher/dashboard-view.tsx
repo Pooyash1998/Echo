@@ -23,7 +23,7 @@ export function DashboardView({ initial, groupName, demoMode }: { initial: Dashb
   const cards = useMemo(() => {
     const kids = data.cards.filter((c) => !c.isGuest);
     const filtered = kids.filter((c) =>
-      filter === "all" ? true : filter === "action" ? c.route === "refer" || c.route === "recheck" || c.badges.followUpDue : !c.screened,
+      filter === "all" ? true : filter === "action" ? c.route === "refer" || c.route === "recheck" || c.badges.followUpDue : c.route === "pending",
     );
     return filtered.sort((a, b) => ROUTE_STYLE[a.route].severity - ROUTE_STYLE[b.route].severity || a.firstName.localeCompare(b.firstName, "de"));
   }, [data.cards, filter]);

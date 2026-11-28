@@ -123,6 +123,7 @@ export function evaluate(input: EvaluationInput, set: IndicatorSet, questionnair
 
   // --- routing: first matching rule wins ---
   const firedCount = signals.filter((x) => x.fired).length;
+  const coreNotEvaluated = signals.some((x) => (x.id === SIG.NWR || x.id === SIG.DE_LONG) && !x.evaluated);
   const r = set.routing;
   let route: Route;
   let recheckInMonths: 3 | 6 | undefined;
@@ -132,6 +133,9 @@ export function evaluate(input: EvaluationInput, set: IndicatorSet, questionnair
   else if (firedCount === r.recheckAtSignals) {
     route = "recheck";
     recheckInMonths = r.recheckMonths;
+  } else if (firedCount === 0 && coreNotEvaluated) {
+    // D2: missing data may raise concern but must never produce on_track or more_german.
+    route = "pending";
   } else if (deLow && input.germanExposureMonths < set.longExposureMonths) {
     route = "more_german";
     recheckInMonths = r.moreGermanRecheckMonths;

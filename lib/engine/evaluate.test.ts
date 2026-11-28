@@ -103,13 +103,13 @@ describe("PRD §7 required cases", () => {
     expect(run({ ...emirBase, ageMonths: 72 }).route).toBe("out_of_range");
   });
 
-  it("Short NWR (5 administered) → NWR signal not evaluated, note incomplete", () => {
+  it("Short NWR (5 administered) → NWR not evaluated, note incomplete, pending (D2)", () => {
     const r = run({ ...emirBase, screening: screening(1, 4, 3, { nwr: 5, sr: 6, comp: 6 }) });
     const nwr = signal(r, "IND-NWR-LOW");
     expect(nwr.evaluated).toBe(false);
     expect(nwr.fired).toBe(false);
     expect(noteIds(r)).toContain("IND-INCOMPLETE");
-    expect(r.route).toBe("more_german");
+    expect(r.route).toBe("pending");
   });
 
   it("Hearing q8 yes → hearing note present, route unchanged", () => {
@@ -119,6 +119,34 @@ describe("PRD §7 required cases", () => {
     expect(noteIds(withHearing)).toContain("IND-HEARING");
     expect(noteIds(without)).not.toContain("IND-HEARING");
     expect(withHearing.route).toBe(without.route);
+  });
+});
+
+describe("D1/D2: sessions ended early", () => {
+  it("ended after 3 items → pending with IND-INCOMPLETE", () => {
+    const r = run({ ageMonths: 60, germanExposureMonths: 60, inSpeechTherapy: false, screening: screening(0, 0, 0, { nwr: 3, sr: 0, comp: 0 }), parent: { answers: TYPICAL } });
+    expect(r.route).toBe("pending");
+    expect(noteIds(r)).toContain("IND-INCOMPLETE");
+    expect(signal(r, "IND-NWR-LOW").evaluated).toBe(false);
+    expect(signal(r, "IND-DE-LOW-LONG").evaluated).toBe(false);
+  });
+
+  it("NWR missing but 2 parent signals → refer", () => {
+    const r = run({ ageMonths: 54, germanExposureMonths: 54, inSpeechTherapy: false, screening: screening(0, 12, 6, { nwr: 0, sr: 6, comp: 6 }), parent: { answers: LENA_ANSWERS } });
+    expect(fired(r)).toEqual(["IND-FAMILY-CONCERN", "IND-HOME-LANG-DEV"]);
+    expect(r.route).toBe("refer");
+    expect(noteIds(r)).toContain("IND-INCOMPLETE");
+  });
+
+  it("NWR missing and one parent signal → recheck, not pending", () => {
+    const r = run({ ...emirBase, screening: screening(0, 4, 3, { nwr: 2, sr: 6, comp: 6 }), parent: { answers: EMIR_ANSWERS } });
+    expect(fired(r)).toEqual(["IND-HOME-LANG-DEV"]);
+    expect(r.route).toBe("recheck");
+  });
+
+  it("German missing, NWR fine, no signals → pending, never more_german", () => {
+    const r = run({ ...emirBase, screening: screening(8, 2, 1, { nwr: 8, sr: 2, comp: 2 }), parent: { answers: TYPICAL } });
+    expect(r.route).toBe("pending");
   });
 });
 

@@ -1,5 +1,8 @@
 {
-  "_meta": { "locale": "en", "master": true },
+  "_meta": {
+    "locale": "en",
+    "master": true
+  },
   "common": {
     "appName": "Echo",
     "tagline": "Language screening for every child",
@@ -23,23 +26,56 @@
     "demo": "Demo"
   },
   "lang": {
-    "de": "German", "en": "English", "tr": "Turkish", "ar": "Arabic", "uk": "Ukrainian",
-    "ru": "Russian", "pl": "Polish", "it": "Italian", "fr": "French", "es": "Spanish"
+    "de": "German",
+    "en": "English",
+    "tr": "Turkish",
+    "ar": "Arabic",
+    "uk": "Ukrainian",
+    "ru": "Russian",
+    "pl": "Polish",
+    "it": "Italian",
+    "fr": "French",
+    "es": "Spanish"
   },
   "route": {
-    "refer": { "label": "Refer for assessment", "meaning": "Several signals point to a possible persistent language difficulty. Recommend that the parents see their pediatrician." },
-    "recheck": { "label": "Re-check in 3 months", "meaning": "One signal fired. Observe closely and repeat the screening in about 3 months." },
-    "more_german": { "label": "Needs more German", "meaning": "German is still developing after a short exposure, the home language looks typical. Offer more German, re-check in 6 months." },
-    "on_track": { "label": "On track", "meaning": "No signals fired. Language development looks typical." },
-    "already_supported": { "label": "Already in therapy", "meaning": "The child is already in speech therapy. Results are shown for information." },
-    "pending": { "label": "Not yet screened", "meaning": "No completed screening yet." },
-    "out_of_range": { "label": "Outside age range", "meaning": "Echo is designed for children aged 3;6 to 5;11." }
+    "refer": {
+      "label": "Refer for assessment",
+      "meaning": "Several signals point to a possible persistent language difficulty. Recommend that the parents see their pediatrician."
+    },
+    "recheck": {
+      "label": "Re-check in 3 months",
+      "meaning": "One signal fired. Observe closely and repeat the screening in about 3 months."
+    },
+    "more_german": {
+      "label": "Needs more German",
+      "meaning": "German is still developing after a short exposure, the home language looks typical. Offer more German, re-check in 6 months."
+    },
+    "on_track": {
+      "label": "On track",
+      "meaning": "No signals fired. Language development looks typical."
+    },
+    "already_supported": {
+      "label": "Already in therapy",
+      "meaning": "The child is already in speech therapy. Results are shown for information."
+    },
+    "pending": {
+      "label": "Not yet screened",
+      "meaning": "No completed screening yet."
+    },
+    "out_of_range": {
+      "label": "Outside age range",
+      "meaning": "Echo is designed for children aged 3;6 to 5;11."
+    }
   },
   "login": {
     "title": "Who is screening today?",
     "subtitle": "Pick your name. This prototype has no passwords."
   },
-  "nav": { "dashboard": "Group", "demo": "Demo controls", "about": "About" },
+  "nav": {
+    "dashboard": "Group",
+    "demo": "Demo controls",
+    "about": "About"
+  },
   "dashboard": {
     "title": "{group}",
     "kpi": {
@@ -49,8 +85,15 @@
       "moreGerman": "Needs more German",
       "parentPending": "Parent checks pending"
     },
-    "filter": { "all": "All", "action": "Action needed", "notScreened": "Not screened" },
-    "badge": { "parentPending": "Parent check pending", "followUpDue": "Follow-up due" },
+    "filter": {
+      "all": "All",
+      "action": "Action needed",
+      "notScreened": "Not screened"
+    },
+    "badge": {
+      "parentPending": "Parent check pending",
+      "followUpDue": "Follow-up due"
+    },
     "guestCard": "Jury try-out",
     "guestHint": "Play the nonword game. Not counted, never gets a route.",
     "empty": "No children match this filter."
@@ -94,7 +137,11 @@
     "micDenied": "Microphone access was denied. You can continue and score yourself.",
     "start": "Start",
     "practice": "Practice",
-    "game": { "nwr": "Echo's space friends", "sr": "Say it back to Echo", "comp": "Find the picture" },
+    "game": {
+      "nwr": "Echo's space friends",
+      "sr": "Say it back to Echo",
+      "comp": "Find the picture"
+    },
     "replay": "Replay",
     "record": "Record",
     "stop": "Stop",
@@ -132,7 +179,12 @@
     "letter": "Family letter",
     "doctor": "Doctor summary"
   },
-  "task": { "nwr": "Nonword repetition", "sr": "Sentence repetition", "comp": "Sentence comprehension", "composite": "German composite" },
+  "task": {
+    "nwr": "Nonword repetition",
+    "sr": "Sentence repetition",
+    "comp": "Sentence comprehension",
+    "composite": "German composite"
+  },
   "ind": {
     "IND-NWR-LOW": {
       "title": "Nonword repetition below threshold",
@@ -150,11 +202,21 @@
       "title": "German still low after 3+ years of exposure",
       "rationale": "German is still weak after three or more years of regular exposure. On its own this is not proof of a disorder, but together with another signal it warrants an assessment."
     },
-    "IND-DE-LOW": { "message": "German is below the age-band threshold. With less than 3 years of German this is expected and is best met with more German input." },
-    "IND-HEARING": { "message": "Parents report frequent ear infections or a hearing problem. A hearing test should come first." },
-    "IND-INTELLIGIBILITY": { "message": "People outside the family rarely understand the child. Pronunciation may need a separate look." },
-    "IND-THERAPY": { "message": "The child is already in speech therapy." },
-    "IND-INCOMPLETE": { "message": "Some tasks were not administered; signals based on them were not evaluated." }
+    "IND-DE-LOW": {
+      "message": "German is below the age-band threshold. With less than 3 years of German this is expected and is best met with more German input."
+    },
+    "IND-HEARING": {
+      "message": "Parents report frequent ear infections or a hearing problem. A hearing test should come first."
+    },
+    "IND-INTELLIGIBILITY": {
+      "message": "People outside the family rarely understand the child. Pronunciation may need a separate look."
+    },
+    "IND-THERAPY": {
+      "message": "The child is already in speech therapy."
+    },
+    "IND-INCOMPLETE": {
+      "message": "Screening incomplete – please repeat. Some tasks were not administered; signals based on them were not evaluated."
+    }
   },
   "parent": {
     "pickLanguage": "Choose your language",
@@ -179,26 +241,94 @@
     "alreadyDone": "These answers were already sent. Thank you!",
     "unverified": "Machine translation, not yet checked by a native speaker.",
     "untranslated": "Not yet translated – shown in English.",
-    "q1": { "text": "When did your child say their first words, in any language?",
-      "opt": { "before_12m": "Before 1 year", "m12_18": "1 to 1½ years", "m18_24": "1½ to 2 years", "after_24m": "After 2 years", "dont_know": "I don't know" } },
-    "q2": { "text": "When did your child first put two words together, like \"more milk\"?",
-      "opt": { "before_24m": "Before 2 years", "m24_30": "2 to 2½ years", "after_30m": "After 2½ years", "not_yet": "Not yet", "dont_know": "I don't know" } },
-    "q3": { "text": "Compared with children of the same age who speak your home language, how does your child speak?",
-      "opt": { "same_or_better": "The same or better", "bit_less": "A bit less", "much_less": "Much less", "dont_know": "I don't know" } },
-    "q4": { "text": "Do people outside the family understand your child in your home language?",
-      "opt": { "mostly": "Mostly", "sometimes": "Sometimes", "rarely": "Rarely", "dont_know": "I don't know" } },
-    "q5": { "text": "Does your child understand you in your home language without gestures, e.g. \"Bring your shoes from the bedroom\"?",
-      "opt": { "easily": "Easily", "sometimes": "Sometimes", "often_not": "Often not", "dont_know": "I don't know" } },
-    "q6": { "text": "Does your child tell you what happened during the day, in any language?",
-      "opt": { "sentences": "Yes, in sentences", "short_phrases": "In short phrases", "hardly": "Hardly", "dont_know": "I don't know" } },
-    "q7": { "text": "Has anyone in the close family had difficulties learning to talk, read or write?",
-      "opt": { "no": "No", "yes": "Yes", "dont_know": "I don't know" } },
-    "q8": { "text": "Has your child often had ear infections or a hearing problem?",
-      "opt": { "no": "No", "yes": "Yes", "dont_know": "I don't know" } },
-    "q9": { "text": "Are you worried about how your child speaks or understands?",
-      "opt": { "not": "Not worried", "bit": "A bit worried", "very": "Very worried" } },
-    "q10": { "text": "Has your child ever seen a speech therapist?",
-      "opt": { "never": "Never", "current": "Yes, right now", "past": "Yes, in the past" } }
+    "q1": {
+      "text": "When did your child say their first words, in any language?",
+      "opt": {
+        "before_12m": "Before 1 year",
+        "m12_18": "1 to 1½ years",
+        "m18_24": "1½ to 2 years",
+        "after_24m": "After 2 years",
+        "dont_know": "I don't know"
+      }
+    },
+    "q2": {
+      "text": "When did your child first put two words together, like \"more milk\"?",
+      "opt": {
+        "before_24m": "Before 2 years",
+        "m24_30": "2 to 2½ years",
+        "after_30m": "After 2½ years",
+        "not_yet": "Not yet",
+        "dont_know": "I don't know"
+      }
+    },
+    "q3": {
+      "text": "Compared with children of the same age who speak your home language, how does your child speak?",
+      "opt": {
+        "same_or_better": "The same or better",
+        "bit_less": "A bit less",
+        "much_less": "Much less",
+        "dont_know": "I don't know"
+      }
+    },
+    "q4": {
+      "text": "Do people outside the family understand your child in your home language?",
+      "opt": {
+        "mostly": "Mostly",
+        "sometimes": "Sometimes",
+        "rarely": "Rarely",
+        "dont_know": "I don't know"
+      }
+    },
+    "q5": {
+      "text": "Does your child understand you in your home language without gestures, e.g. \"Bring your shoes from the bedroom\"?",
+      "opt": {
+        "easily": "Easily",
+        "sometimes": "Sometimes",
+        "often_not": "Often not",
+        "dont_know": "I don't know"
+      }
+    },
+    "q6": {
+      "text": "Does your child tell you what happened during the day, in any language?",
+      "opt": {
+        "sentences": "Yes, in sentences",
+        "short_phrases": "In short phrases",
+        "hardly": "Hardly",
+        "dont_know": "I don't know"
+      }
+    },
+    "q7": {
+      "text": "Has anyone in the close family had difficulties learning to talk, read or write?",
+      "opt": {
+        "no": "No",
+        "yes": "Yes",
+        "dont_know": "I don't know"
+      }
+    },
+    "q8": {
+      "text": "Has your child often had ear infections or a hearing problem?",
+      "opt": {
+        "no": "No",
+        "yes": "Yes",
+        "dont_know": "I don't know"
+      }
+    },
+    "q9": {
+      "text": "Are you worried about how your child speaks or understands?",
+      "opt": {
+        "not": "Not worried",
+        "bit": "A bit worried",
+        "very": "Very worried"
+      }
+    },
+    "q10": {
+      "text": "Has your child ever seen a speech therapist?",
+      "opt": {
+        "never": "Never",
+        "current": "Yes, right now",
+        "past": "Yes, in the past"
+      }
+    }
   },
   "letter": {
     "greeting": "Dear parents of {childName},",
@@ -232,11 +362,15 @@
       "together": "Reading, talking and playing together helps every child's language."
     },
     "signature": "{teacherName}, {kitaName}, {date}",
-    "audio": { "childName": "your child", "homeLanguage": "your home language" },
+    "audio": {
+      "childName": "your child",
+      "homeLanguage": "your home language"
+    },
     "title": "Letter to the family",
     "print": "Print",
     "play": "Play audio",
-    "pickLanguage": "Letter language"
+    "pickLanguage": "Letter language",
+    "disclaimer": "This is a screening, not a diagnosis. If you are worried, please talk to us."
   },
   "coaching": {
     "w1": {

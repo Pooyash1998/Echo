@@ -91,3 +91,29 @@ class TestScore:
     def test_one_insertion_allowed(self):
         s = score(list("tiku"), list("tiksu"))
         assert s["ppc"] == 1.0 and s["suggestedCorrect"] is True
+
+
+class TestD8Affricates:
+    def test_voiceless_affricates_map_to_t(self):
+        assert [normalize_phone(p) for p in ["tɕ", "ʨ", "ts", "tʃ", "tʂ"]] == ["t"] * 5
+
+    def test_aspirated_affricate(self):
+        assert normalize_phone("tɕʰ") == "t"
+        assert normalize_phone("tsʰ") == "t"
+
+    def test_voiced_affricates_only_with_merge(self):
+        assert normalize_phone("dʒ", True) == "t"
+        assert normalize_phone("dʒ", False) == "dʒ"
+
+    def test_vowels_stay_strict(self):
+        assert [normalize_phone(p) for p in ["o", "e", "ə", "oː"]] == ["o", "e", "ə", "o"]
+
+    def test_tiku_with_affricate_and_aspiration_matches(self):
+        s = score(list("tiku"), normalize_phones(["tɕ", "i", "kʰ", "u"]))
+        assert [a["op"] for a in s["alignment"]] == ["match"] * 4
+        assert s["ppc"] == 1.0 and s["suggestedCorrect"] is True
+
+    def test_real_error_still_counts(self):
+        # The macOS voice heard "tɕ i kʰ o": the o is a real mismatch.
+        s = score(list("tiku"), normalize_phones(["tɕ", "i", "kʰ", "o"]))
+        assert s["ppc"] == 0.75 and s["suggestedCorrect"] is False

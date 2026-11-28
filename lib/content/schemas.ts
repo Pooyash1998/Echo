@@ -131,6 +131,7 @@ export const CachedScoresSchema = z.object({ nwr: z.record(z.string(), NwrScoreS
 // ---------- letters.json / coaching.json ----------
 export const LettersSchema = z.object({
   version: z.string(),
+  disclaimerKey: z.string(),
   variables: z.array(z.string()),
   routes: z.record(
     z.enum(["refer", "recheck", "more_german", "on_track"]),

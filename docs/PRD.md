@@ -221,7 +221,7 @@ Each requirement has an ID for commits and tests. "Accept" lines are the accepta
 
 ### M7. Decision engine (P0)
 
-- **FR-7.1** A pure function `evaluate(input, indicatorSet) → EvaluationResult` with no I/O (section 7).
+- **FR-7.1** A pure function `evaluate(input, indicatorSet, questionnaire) → EvaluationResult` with no I/O (section 7; D3).
 - **FR-7.2** All thresholds, age bands and routes come from the indicator JSON; nothing is hard-coded.
 - **FR-7.3** Recompute whenever a session completes, a parent check arrives or the profile changes. Store each result with `indicatorSetVersion`.
 - **FR-7.4** Unit tests cover the four demo children and the edge cases in section 7.
@@ -278,7 +278,7 @@ Each requirement has an ID for commits and tests. "Accept" lines are the accepta
 
 - **FR-16.1** `scripts/translate.ts`: an LLM translates the German and English master strings into tr, ar and uk and marks each string `"verified": false` until a native speaker checks it.
 - **FR-16.2** `scripts/tts.ts`: generates one mp3 per string per language into `public/audio/{lang}/{key}.mp3`. The browser's speech synthesis is the fallback.
-- **FR-16.3** `scripts/seed.ts`: loads `content/seed.json` into the database.
+- **FR-16.3** `prisma/seed.ts`: loads `content/seed.json` into the database (D6).
 
 ## 6. Screens and UX
 
@@ -313,6 +313,7 @@ The teacher app is designed for a tablet in landscape (1024 × 768 first), the p
 | `on_track` | Green | `CheckCircle2` | Unauffällig | On track |
 | `already_supported` | Purple | `HeartHandshake` | Bereits in Sprachtherapie | Already in therapy |
 | `pending` | Grey | `CircleDashed` | Noch nicht gescreent | Not yet screened |
+| `out_of_range` | Grey | `CircleSlash` | Außerhalb des Altersbereichs | Outside age range |
 
 "Needs more German" is deliberately blue, not a warning colour: it is an opportunity, not a problem.
 
@@ -350,6 +351,8 @@ The teacher app is designed for a tablet in landscape (1024 × 768 first), the p
 No single measure decides: Echo counts four risk signals and refers only when two or more fire. German-only weakness in a child with little German exposure leads to "Needs more German", never to a referral. All numbers below are **prototype placeholders** that live in the indicator JSON (appendix A.2).
 
 ### Inputs
+
+Signature: `evaluate(input: EvaluationInput, indicatorSet: IndicatorSet, questionnaire: Questionnaire): EvaluationResult`. The questionnaire supplies the option points (appendix A.3) (D3).
 
 ```ts
 type EvaluationInput = {
@@ -397,11 +400,12 @@ Context checks that are not signals: `IND-DE-LOW` (German composite below thresh
 ### Routing (first matching rule wins)
 
 1. Child in speech therapy (profile flag or q10 "current") → `already_supported`. Signals are still shown for information.
-2. No completed screening → `pending`.
+2. No completed screening → `pending`. A session ended early counts as screened; signals without enough items are not evaluated and the note `IND-INCOMPLETE` is added (D1).
 3. Two or more signals → `refer`.
 4. Exactly one signal → `recheck`, re-check in 3 months.
-5. `IND-DE-LOW` and exposure below 36 months → `more_german`, re-check in 6 months.
-6. Otherwise → `on_track`.
+5. No signal fired **and** the NWR check or the German check was not evaluated → `pending` with note `IND-INCOMPLETE` ("Screening unvollständig – bitte wiederholen"). Missing data can raise concern but never produce `on_track` (D2).
+6. `IND-DE-LOW` and exposure below 36 months → `more_german`, re-check in 6 months.
+7. Otherwise → `on_track`.
 
 If the parent check is missing, the result carries `provisional: true` and the UI shows "vorläufig – Elternfragebogen fehlt". A provisional `on_track` must prompt the teacher to send the parent check.
 
@@ -414,7 +418,9 @@ flowchart TD
   C -- yes --> D{How many risk signals?}
   D -- 2 or more --> R3[refer]
   D -- exactly 1 --> R4[recheck: 3 months]
-  D -- none --> E{German low AND exposure < 36 months?}
+  D -- none --> M{NWR or German check not evaluated?}
+  M -- yes --> R7[pending + IND-INCOMPLETE]
+  M -- no --> E{German low AND exposure < 36 months?}
   E -- yes --> R5[more_german: re-check 6 months]
   E -- no --> R6[on_track]
 ```
@@ -457,7 +463,9 @@ type EvaluationResult = {
 | Noah | 60 months, German only, NWR 8, SR 11, Comp 6, no concerns | `on_track` |
 | In therapy | any scores, `inSpeechTherapy` true | `already_supported` |
 | Too young | 41 months | `out_of_range` |
-| Short NWR | only 5 NWR items administered | NWR signal not evaluated; note "incomplete" |
+| Short NWR | only 5 NWR items administered | NWR signal not evaluated; note "incomplete"; `pending` (D2) |
+| Ended after 3 items | 3 NWR, 0 SR, 0 Comp administered | `pending`, note "incomplete" (D2) |
+| NWR missing, 2 parent signals | 0 NWR items, home-language and family signals fire | `refer` (D2) |
 | Hearing | q8 "yes" | hearing note present, route unchanged |
 
 ## 8. Content
@@ -546,6 +554,8 @@ Variables: `{childName}`, `{homeLanguage}`, `{teacherName}`, `{kitaName}`, `{dat
 **Needs more German (EN):** … {childName} is learning German right now. That is completely normal for children with two languages. Your answers show that {childName} is developing well in {homeLanguage}. Keep speaking {homeLanguage} at home; it helps with German too. The Kita will support {childName}'s German, for example in the Vorkurs Deutsch. We will look again in about 6 months.
 
 **On track (DE / EN):** … Alles im Rahmen. Gemeinsam lesen, erzählen und spielen hilft jeder Sprachentwicklung. / Everything looks on track. Reading, talking and playing together helps every child's language.
+
+**Disclaimer on every letter, including On track (D5):** "Das ist ein Screening, keine Diagnose. Wenn Sie sich Sorgen machen, sprechen Sie mit uns." / "This is a screening, not a diagnosis. If you are worried, please talk to us."
 
 ### 8.6 Doctor summary (German, one A4 page)
 
@@ -741,7 +751,7 @@ type SentenceScore = {
 
 1. Decode with ffmpeg to a 16 kHz mono WAV in a temp file; trim leading and trailing silence (pydub, about -40 dBFS).
 2. Run Allosaurus once at startup (`read_recognizer()`), then `model.recognize(path, 'ipa')`; split on spaces.
-3. Normalise each phone: strip length marks and diacritics; vowels `a ɑ ä æ ɐ ʌ → a`, `i ɪ ɨ → i`, `u ʊ ʉ ɯ → u` (keep `o e ə` distinct so real errors still count); `ɫ ʎ → l`; drop `ʔ` and `h` at the edges. With `MERGE_VOICING=true` (default) also map `p→b`, `d→t`, `g→k`, `z→s`, because recognisers are unreliable on voicing across languages.
+3. Normalise each phone: strip length marks, aspiration (ʰ) and other diacritics first; map affricates `tɕ ʨ ts tʃ tʂ → t` (with `MERGE_VOICING`, voiced `dʑ dz dʒ → t` too) (D8); vowels `a ɑ ä æ ɐ ʌ → a`, `i ɪ ɨ → i`, `u ʊ ʉ ɯ → u` (keep `o e ə` distinct so real errors still count); `ɫ ʎ → l`; drop `ʔ` and `h` at the edges. With `MERGE_VOICING=true` (default) also map `p→b`, `d→t`, `g→k`, `z→s`, because recognisers are unreliable on voicing across languages.
 4. Levenshtein alignment with backtrace (substitution, deletion and insertion cost 1).
 5. `ppc = matches / len(target)`; `suggestedCorrect = ppc ≥ 0.85 and insertions ≤ 1`.
 
@@ -788,7 +798,7 @@ echo/
     scoring/     proxy.ts cached.ts
     db.ts  i18n.ts  dates.ts
   messages/      de.json en.json tr.json ar.json uk.json
-  prisma/        schema.prisma  seed.ts
+  prisma/        schema.prisma  seed.ts   # FR-16.3 (D6)
   public/audio/  {lang}/{key}.mp3   stimuli/nwr/*.mp3   stimuli/sr/*.mp3   stimuli/comp/*.mp3
   content/       items.json questionnaire.json letters.json coaching.json
                  indicators/echo-v1.json seed.json cached-scores.json
@@ -1022,7 +1032,7 @@ Audio paths are derived: `/audio/stimuli/{task}/{id}.mp3`. Scene IDs map to Reac
     { "id": "IND-HEARING", "message_en": "Parents report frequent ear infections or a hearing problem. A hearing test should come first." },
     { "id": "IND-INTELLIGIBILITY", "message_en": "People outside the family rarely understand the child. Pronunciation may need a separate look." },
     { "id": "IND-THERAPY", "message_en": "The child is already in speech therapy." },
-    { "id": "IND-INCOMPLETE", "message_en": "Some tasks were not administered; signals based on them were not evaluated." }
+    { "id": "IND-INCOMPLETE", "message_en": "Screening incomplete – please repeat. Some tasks were not administered; signals based on them were not evaluated." }
   ]
 }
 ```
@@ -1126,3 +1136,18 @@ Age in months is `(demoYear − birthYear) × 12 + (demoMonth − birthMonth)`, 
 ```
 
 Fill one entry per NWR item; the UI labels cached results "cached".
+
+## Decision log
+
+Decisions taken during the build. Each one is patched into the section it affects.
+
+| ID | Decision | Replaces |
+| --- | --- | --- |
+| D1 | A session ended early counts as screened. Signals without enough items are not evaluated and the note `IND-INCOMPLETE` is added. | §7 rule 2 read literally ("no completed screening → pending"), which conflicted with FR-4.7 |
+| D2 | New routing rule after "exactly one signal": no signal fired and the NWR or German check not evaluated → `pending` with `IND-INCOMPLETE` ("Screening unvollständig – bitte wiederholen"). Missing data never produces `on_track`. | Fall-through to `more_german` / `on_track` with incomplete data; "Short NWR" test expectation |
+| D3 | `evaluate(input, indicatorSet, questionnaire)`; option points come from the questionnaire. | `evaluate(input, indicatorSet)` in FR-7.1 and §7 |
+| D4 | `out_of_range`: grey, `CircleSlash`, "Außerhalb des Altersbereichs" / "Outside age range". | No style for `out_of_range` in §6 |
+| D5 | Every family letter, including On track, carries "Das ist ein Screening, keine Diagnose. Wenn Sie sich Sorgen machen, sprechen Sie mit uns." | Disclaimer only implied by the copy rules; missing from the On-track letter |
+| D6 | The seed script lives at `prisma/seed.ts`. | `scripts/seed.ts` in FR-16.3 |
+| D7 | Prisma 6 (Prisma 7 removes `datasource.url`, so §9.1 would not be verbatim); flat ESLint config with typescript-eslint, react-hooks and @next/eslint-plugin-next. | Unpinned Prisma; `eslint-config-next` via FlatCompat (broken with the current plugin) |
+| D8 | Phone normalisation strips aspiration and other diacritics first, maps affricates `tɕ ʨ ts tʃ tʂ → t` (voiced ones too when `MERGE_VOICING=true`), keeps vowels strict (`o e ə` distinct). Re-test with the real stimulus recordings. | §9.3 normalisation map without affricates |

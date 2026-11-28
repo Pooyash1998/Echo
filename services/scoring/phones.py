@@ -20,6 +20,10 @@ VOWEL_MAP = {
     "u": "u", "ʊ": "u", "ʉ": "u", "ɯ": "u",
 }
 CONSONANT_MAP = {"ɫ": "l", "ʎ": "l"}
+# D8: recognisers often hear /t/ before a high vowel as an affricate (e.g. "tɕ i" for "ti").
+AFFRICATE_MAP = {"tɕ": "t", "ʨ": "t", "ts": "t", "ʦ": "t", "tʃ": "t", "ʧ": "t", "tʂ": "t"}
+# Voiced affricates collapse the same way, but only when voicing is merged.
+VOICED_AFFRICATE_MAP = {"dʑ": "t", "ʥ": "t", "dz": "t", "ʣ": "t", "dʒ": "t", "ʤ": "t", "dʐ": "t"}
 # Voicing is unreliable across languages in phone recognisers (PRD §9.3).
 VOICING_MAP = {"p": "b", "d": "t", "g": "k", "ɡ": "k", "z": "s"}
 EDGE_DROP = {"ʔ", "h"}
@@ -33,12 +37,12 @@ def merge_voicing_default() -> bool:
 
 
 def normalize_phone(phone: str, merge_voicing: bool = True) -> str:
-    """Strip length marks and diacritics, then map to the target inventory."""
+    """Strip length marks, aspiration and other diacritics first, then map to the target inventory."""
     p = "".join(ch for ch in phone if ch not in LENGTH_MARKS)
-    # NFD splits base letters from combining diacritics (e.g. ã -> a + ◌̃).
-    # ä is mapped explicitly before decomposition so it stays an /a/.
+    # ä is an /a/; map it before NFD would split it into a + diaeresis.
     if p in VOWEL_MAP:
         return VOWEL_MAP[p]
+    # NFD splits base letters from combining diacritics (e.g. ã -> a + ◌̃).
     p = "".join(ch for ch in unicodedata.normalize("NFD", p) if not unicodedata.combining(ch))
     # Modifier letters such as ʰ ʲ ʷ are diacritics in IPA but not "combining".
     p = "".join(ch for ch in p if unicodedata.category(ch) != "Lm")
@@ -46,6 +50,10 @@ def normalize_phone(phone: str, merge_voicing: bool = True) -> str:
         return ""
     if p in VOWEL_MAP:
         return VOWEL_MAP[p]
+    if p in AFFRICATE_MAP:
+        return AFFRICATE_MAP[p]
+    if merge_voicing and p in VOICED_AFFRICATE_MAP:
+        return VOICED_AFFRICATE_MAP[p]
     if p in CONSONANT_MAP:
         return CONSONANT_MAP[p]
     if merge_voicing and p in VOICING_MAP:
