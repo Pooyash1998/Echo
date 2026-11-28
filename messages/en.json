@@ -74,7 +74,8 @@
   "nav": {
     "dashboard": "Group",
     "demo": "Demo controls",
-    "about": "About"
+    "about": "About",
+    "settings": "Settings"
   },
   "dashboard": {
     "title": "{group}",
@@ -495,5 +496,26 @@
     "nextStepsText": "Please consider an assessment for a developmental language disorder, including a hearing test; if appropriate, a prescription for speech therapy or referral to an SPZ/pediatric audiology.",
     "footer": "Echo is a non-validated screening prototype and does not replace diagnostics.",
     "savePdf": "Save as PDF"
+  },
+  "settings": {
+    "title": "Indicator set (Galatea)",
+    "activeNow": "Active",
+    "intro": "Upload a new indicator set exported from Galatea. Echo validates the file, shows changed thresholds and which routes would change. Only after \"Apply\" are all children re-evaluated; earlier versions are kept.",
+    "upload": "Upload JSON file",
+    "loadSample": "Load sample (v1.1-demo)",
+    "restore": "Restore version {version}",
+    "file": "File",
+    "invalid": "File is not a valid indicator set",
+    "notJson": "The file is not valid JSON.",
+    "networkError": "Server unreachable.",
+    "preview": "Preview: {from} → {to}",
+    "applied": "Version {version} is active. All children were re-evaluated.",
+    "diff": "Changed thresholds",
+    "noDiff": "No thresholds changed.",
+    "routeChanges": "Routes that change ({n})",
+    "apply": "Apply version {version}",
+    "history": "Versions",
+    "builtIn": "built in",
+    "active": "active"
   }
 }

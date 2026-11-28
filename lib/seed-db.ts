@@ -8,6 +8,8 @@ import { newToken, tokenExpiry } from "@/lib/tokens";
 
 /** Wipe and rebuild the demo database. Results come from the engine, never hard-coded. */
 export async function resetDatabase(db: PrismaClient) {
+  // Seed routes are asserted against the built-in indicator set; uploads stay in history, inactive.
+  await db.indicatorSetVersion.updateMany({ data: { active: false } });
   await db.$transaction([
     db.followUp.deleteMany(),
     db.result.deleteMany(),

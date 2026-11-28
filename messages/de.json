@@ -74,7 +74,8 @@
   "nav": {
     "dashboard": "Gruppe",
     "demo": "Demo-Steuerung",
-    "about": "Über"
+    "about": "Über",
+    "settings": "Einstellungen"
   },
   "dashboard": {
     "title": "{group}",
@@ -495,5 +496,26 @@
     "nextStepsText": "Bitte Abklärung hinsichtlich einer Sprachentwicklungsstörung erwägen, inkl. Hörprüfung; ggf. Heilmittelverordnung Sprachtherapie oder Vorstellung SPZ/Pädaudiologie.",
     "footer": "Echo ist ein nicht validierter Screening-Prototyp und ersetzt keine Diagnostik.",
     "savePdf": "Als PDF speichern"
+  },
+  "settings": {
+    "title": "Indikatorset (Galatea)",
+    "activeNow": "Aktiv",
+    "intro": "Laden Sie einen neuen Indikatorset-Export aus Galatea hoch. Echo prüft die Datei, zeigt geänderte Schwellen und welche Routen sich ändern würden. Erst nach „Übernehmen“ werden alle Kinder neu bewertet; frühere Versionen bleiben erhalten.",
+    "upload": "JSON-Datei hochladen",
+    "loadSample": "Beispiel laden (v1.1-demo)",
+    "restore": "Version {version} wiederherstellen",
+    "file": "Datei",
+    "invalid": "Datei ist kein gültiges Indikatorset",
+    "notJson": "Die Datei ist kein gültiges JSON.",
+    "networkError": "Server nicht erreichbar.",
+    "preview": "Vorschau: {from} → {to}",
+    "applied": "Version {version} ist aktiv. Alle Kinder wurden neu bewertet.",
+    "diff": "Geänderte Schwellen",
+    "noDiff": "Keine Schwellen geändert.",
+    "routeChanges": "Routen, die sich ändern ({n})",
+    "apply": "Version {version} übernehmen",
+    "history": "Versionen",
+    "builtIn": "eingebaut",
+    "active": "aktiv"
   }
 }

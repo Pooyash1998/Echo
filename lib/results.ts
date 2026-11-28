@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { indicatorSet, items, questionnaire } from "@/lib/content/load";
+import { items, questionnaire } from "@/lib/content/load";
+import { getIndicatorSetByVersion } from "@/lib/indicators";
 import { RouteSchema } from "@/lib/content/schemas";
 import { db } from "@/lib/db";
 import { EvaluationResultSchema } from "@/lib/engine/schema";
@@ -21,7 +22,8 @@ export async function getResultView(id: string) {
   ]);
   const teacher = session ? await db.teacher.findUnique({ where: { id: session.teacherId } }) : null;
   const screening = session ? screeningFromResponses(session.responses, items, session.status === "complete") : null;
-  const band = indicatorSet.ageBands.find((b) => b.id === evaluation.measures.ageBand) ?? null;
+  const resultSet = await getIndicatorSetByVersion(r.indicatorSetVersion);
+  const band = resultSet.ageBands.find((b) => b.id === evaluation.measures.ageBand) ?? null;
   const answers = parseJson(AnswersSchema, parentCheck?.answers);
   const openCheck = await db.parentCheck.findFirst({ where: { childId: r.childId, completedAt: null, expiresAt: { gt: new Date() } } });
 

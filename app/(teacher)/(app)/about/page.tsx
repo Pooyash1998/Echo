@@ -1,8 +1,9 @@
 import { getTranslations } from "next-intl/server";
-import { indicatorSet } from "@/lib/content/load";
+import { getActiveIndicatorSet } from "@/lib/indicators";
 
 export default async function AboutPage() {
   const t = await getTranslations();
+  const indicatorSet = await getActiveIndicatorSet();
   return (
     <div className="prose max-w-2xl">
       <h1 className="text-2xl font-semibold">{t("common.about")}</h1>

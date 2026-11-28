@@ -23,6 +23,7 @@ export async function TopBar({ kitaName, groupName, teacherName }: Props) {
         <nav className="ms-auto flex items-center gap-1 text-sm">
           <Link className="rounded-md px-3 py-2 hover:bg-slate-100" href="/dashboard">{t("nav.dashboard")}</Link>
           {isDemoMode() && <Link className="rounded-md px-3 py-2 hover:bg-slate-100" href="/demo">{t("nav.demo")}</Link>}
+          <Link className="rounded-md px-3 py-2 hover:bg-slate-100" href="/settings">{t("nav.settings")}</Link>
           <Link className="rounded-md px-3 py-2 hover:bg-slate-100" href="/about">{t("nav.about")}</Link>
           <form action={setTeacherLocale}>
             <input type="hidden" name="locale" value={locale === "de" ? "en" : "de"} />

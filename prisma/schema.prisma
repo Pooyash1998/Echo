@@ -116,3 +116,13 @@ model FollowUp {
   note      String?
   updatedAt DateTime @updatedAt
 }
+
+// FR-13.3 (additive to PRD §9.1): uploaded indicator sets. The file content/indicators/echo-v1.json
+// is the built-in default; at most one row is active and overrides it.
+model IndicatorSetVersion {
+  id        String   @id @default(cuid())
+  version   String   @unique
+  json      String
+  active    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
