@@ -128,12 +128,12 @@ PUBLIC_BASE_URL="https://<your-tunnel>.trycloudflare.com"   # used for QR links
 DEMO_MODE=true                 # enables /demo, guest card, demoDate from content/seed.json
 DEMO_CACHED_SCORING=false      # force cached AI suggestions
 LLM_API_KEY=...                # scripts/ only
-TTS_API_KEY=...                # scripts/ only
+ELEVENLABS_API_KEY=...         # scripts/ only (TTS_PROVIDER=elevenlabs); TTS_API_KEY is accepted as an alias
 WHISPER_MODEL=small            # scoring service
 MERGE_VOICING=true             # scoring service
 ```
 
-Never read `LLM_API_KEY` or `TTS_API_KEY` from anything under `app/` or `lib/`.
+Never read `LLM_API_KEY`, `ELEVENLABS_API_KEY` or `TTS_API_KEY` from anything under `app/` or `lib/`.
 
 ---
 

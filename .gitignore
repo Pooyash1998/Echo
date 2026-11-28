@@ -50,3 +50,6 @@ __pycache__/
 .pytest_cache/
 !.env.example
 .next-build/
+
+# local test material (benchmark recordings)
+/tmp/

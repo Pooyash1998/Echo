@@ -474,7 +474,7 @@ All items below are final for the prototype. Nonwords and translations must be c
 
 ### 8.1 Nonword repetition (Game 1)
 
-Built only from consonant-vowel syllables with /b t k m n l s/ and /a i u/, which exist in German, Turkish, Arabic, Ukrainian and English. This follows the LITMUS quasi-universal principle. /p/ is avoided because Arabic lacks it. Stimuli are recorded by a team member with even stress, one syllable about every 250 ms, saved to `public/audio/stimuli/nwr/{id}.mp3`.
+Built only from consonant-vowel syllables with /b t k m n l s/ and /a i u/, which exist in German, Turkish, Arabic, Ukrainian and English. This follows the LITMUS quasi-universal principle. /p/ is avoided because Arabic lacks it. Stimuli are recorded by a team member with even stress, one syllable about every 250 ms, saved to `public/audio/stimuli/nwr/{id}.mp3`. TTS may only replace a recording if `/nwr` validates it (D13).
 
 | ID | Item | Syllables | Target phones |
 | --- | --- | --- | --- |
@@ -1158,3 +1158,4 @@ Decisions taken during the build. Each one is patched into the section it affect
 | D9 | Teacher-facing indicator texts never mention "Störung"/"disorder". Each indicator has `rationale` (plain, teacher) and `rationaleClinical` (doctor summary only); `echo-v1.json` carries `rationale_en` (plain) and `rationale_clinical_en`. A test fails on "Störung", "DLD" or "disorder" in any teacher- or parent-facing string. | Clinical rationale shown in the teacher's why panel |
 | D10 | German (and English) letter audio uses dedicated grammatical scripts (`letter.<route>.audio`; refer also `audioMultilingual` → `letter_refer_multi.mp3`), never name substitution. tr/ar/uk keep substitution with sentence-start capitalisation; known caveats go to the native-speaker check. | Name substitution with "Ihr Kind" in every locale |
 | D11 | Arabic uses the generic masculine for the child; left for the native-speaker check. | Open question on Arabic gender agreement |
+| D13 | Nonword stimuli may be TTS-generated (`pnpm content:tts --nwr`) only if our own `/nwr` validates the clip at ppc = 1.0 with a "correct" suggestion; otherwise a person records it. 2026-11-28 attempt: 0/9 passed, so all nine are human recordings. | §8.1 "recorded by a team member" with no TTS route |
