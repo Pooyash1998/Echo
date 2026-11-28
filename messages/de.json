@@ -177,7 +177,13 @@
     "parentStatus": "Elternfragebogen",
     "recheckIn": "Wiederholung in {n} Monaten",
     "letter": "Elternbrief",
-    "doctor": "Information für die Ärztin"
+    "doctor": "Information für die Ärztin",
+    "noSignals": "Es wurde kein Hinweis ausgelöst.",
+    "measured": "Gemessen",
+    "thresholdShort": "Schwelle",
+    "administered": "Durchgeführt",
+    "exposure": "bei {n} Monaten Deutschkontakt",
+    "sendParentCheck": "Vorläufig unauffällig: Bitte den Elternfragebogen schicken, bevor Sie das Ergebnis besprechen."
   },
   "task": {
     "nwr": "Nichtwörter nachsprechen",

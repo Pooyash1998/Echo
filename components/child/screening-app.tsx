@@ -194,9 +194,7 @@ export function ScreeningApp({ child, audioFiles }: Props) {
         body: JSON.stringify({ endedEarly: endedEarly.current }),
       });
       const done = CompleteSchema.parse(await res.json());
-      // TODO(M4, FR-8.1): go to `/results/${done.resultId}` once the result page exists.
-      void done;
-      router.push(child.isGuest ? "/dashboard" : `/children/${child.id}`);
+      router.push(done.resultId ? `/results/${done.resultId}` : child.isGuest ? "/dashboard" : `/children/${child.id}`);
     } catch {
       setError(t("finished"));
       setPhase("celebrate");

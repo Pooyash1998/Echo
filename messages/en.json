@@ -177,7 +177,13 @@
     "parentStatus": "Parent check",
     "recheckIn": "Re-check in {n} months",
     "letter": "Family letter",
-    "doctor": "Doctor summary"
+    "doctor": "Doctor summary",
+    "noSignals": "No signal fired.",
+    "measured": "Measured",
+    "thresholdShort": "Threshold",
+    "administered": "Administered",
+    "exposure": "at {n} months of German exposure",
+    "sendParentCheck": "Provisionally on track: please send the parent check before discussing the result."
   },
   "task": {
     "nwr": "Nonword repetition",
