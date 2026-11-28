@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { Play, Sparkles, X } from "lucide-react";
+import { Loader2, Play, Sparkles, X } from "lucide-react";
 import type { Task } from "@/lib/content/schemas";
 import { playOrSpeak, stopAudio } from "@/lib/audio/play";
 import { ClipRecorder, extensionFor } from "@/lib/audio/recorder";
@@ -13,6 +13,7 @@ import { buildSteps, CompleteSchema, SessionSchema, StartSchema, stepKey, type S
 import { cn } from "@/lib/utils";
 import { AiResponseSchema, SentenceResponseSchema, type AiState } from "./ai-chip";
 import { EchoBat } from "./echo-bat";
+import { EchoRings } from "./echo-rings";
 import { Scene } from "./scenes";
 import { SpaceFriend } from "./space-friend";
 import { TeacherBar } from "./teacher-bar";
@@ -33,6 +34,7 @@ const GAME_BG: Record<Task, string> = {
 
 export function ScreeningApp({ child, audioFiles }: Props) {
   const t = useTranslations("screen");
+  const tCommon = useTranslations("common");
   const router = useRouter();
   const tasks: Task[] = useMemo(() => (child.isGuest ? ["nwr"] : ["nwr", "sr", "comp"]), [child.isGuest]);
 
@@ -46,6 +48,8 @@ export function ScreeningApp({ child, audioFiles }: Props) {
   const [pendingSaves, setPendingSaves] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [ai, setAi] = useState<AiState>({ kind: "idle" });
+  const [speaking, setSpeaking] = useState(false);
+  const playSeq = useRef(0);
   const streamRef = useRef<MediaStream | null>(null);
   const recorderRef = useRef<ClipRecorder | null>(null);
   const endedEarly = useRef(false);
@@ -67,7 +71,14 @@ export function ScreeningApp({ child, audioFiles }: Props) {
     (s: Step | undefined) => {
       if (!s) return;
       // NWR nonwords are spoken slowly and evenly (~250 ms per syllable, PRD §8.1).
-      void playOrSpeak({ url: audioUrl(s), text: s.item.text, lang: "de", rate: s.task === "nwr" ? 0.6 : 0.85 });
+      const seq = ++playSeq.current;
+      setSpeaking(true);
+      // Safety stop: speech synthesis sometimes never fires onend, and rings must not spin forever.
+      const fallback = setTimeout(() => seq === playSeq.current && setSpeaking(false), 6000);
+      void playOrSpeak({ url: audioUrl(s), text: s.item.text, lang: "de", rate: s.task === "nwr" ? 0.6 : 0.85 }).finally(() => {
+        clearTimeout(fallback);
+        if (seq === playSeq.current) setSpeaking(false);
+      });
     },
     [audioUrl],
   );
@@ -280,7 +291,7 @@ export function ScreeningApp({ child, audioFiles }: Props) {
   // ---------- consent checkpoint (teacher-facing, FR-4.1) ----------
   if (phase === "consent" || phase === "loading") {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center overflow-auto bg-slate-100 p-6">
+      <div className="child-mode fixed inset-0 z-50 flex items-center justify-center overflow-auto bg-slate-100 p-6">
         <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl">
           <div className="flex items-center gap-3">
             <EchoBat className="size-14" />
@@ -308,7 +319,13 @@ export function ScreeningApp({ child, audioFiles }: Props) {
               disabled={!child.consentScreening || phase === "loading"}
               className="h-14 flex-1 rounded-xl bg-indigo-600 text-lg font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
             >
-              {phase === "loading" ? "…" : t("start")}
+              {phase === "loading" ? (
+                <span className="inline-flex items-center gap-2">
+                  <Loader2 className="size-5 animate-spin" aria-hidden /> {tCommon("loading")}
+                </span>
+              ) : (
+                t("start")
+              )}
             </button>
           </div>
         </div>
@@ -320,7 +337,7 @@ export function ScreeningApp({ child, audioFiles }: Props) {
   const dark = task === "nwr";
 
   return (
-    <div className={cn("fixed inset-0 z-50 flex flex-col bg-gradient-to-b", GAME_BG[task])}>
+    <div className={cn("child-mode fixed inset-0 z-50 flex flex-col bg-gradient-to-b", GAME_BG[task])}>
       <button onClick={exit} aria-label={t("exit")} className={cn("absolute end-3 top-3 z-10 rounded-full p-3 opacity-50 hover:opacity-100", dark ? "text-white" : "text-slate-800")}>
         <X className="size-6" />
       </button>
@@ -336,8 +353,8 @@ export function ScreeningApp({ child, audioFiles }: Props) {
             className="flex flex-col items-center gap-6"
             aria-label={t("start")}
           >
-            <EchoBat className="size-56 animate-[bounce_2s_ease-in-out_infinite]" />
-            <span className="flex size-28 items-center justify-center rounded-full bg-white/90 shadow-xl">
+            <EchoBat className="size-56" animate />
+            <span className="flex size-32 items-center justify-center rounded-full bg-white/90 shadow-xl transition active:scale-95">
               <Play className="size-14 translate-x-1 text-indigo-700" />
             </span>
           </button>
@@ -345,14 +362,18 @@ export function ScreeningApp({ child, audioFiles }: Props) {
 
         {phase === "item" && step?.task === "nwr" && (
           <div className="flex items-center gap-10">
-            <EchoBat className="hidden size-40 sm:block" mood="listening" />
-            <SpaceFriend key={step.item.id} seed={step.item.id} className="size-72 animate-[bounce_3s_ease-in-out_infinite] drop-shadow-2xl" />
+            <EchoBat className="hidden size-40 sm:block" mood="listening" animate />
+            <button onClick={() => play(step)} className="relative" aria-label={t("replay")}>
+              <EchoRings active={speaking} />
+              <SpaceFriend key={step.item.id} seed={step.item.id} className="echo-pop size-72 drop-shadow-2xl" />
+            </button>
           </div>
         )}
 
         {phase === "item" && step?.task === "sr" && (
-          <button onClick={() => play(step)} className="flex flex-col items-center" aria-label={t("replay")}>
-            <EchoBat className="size-72 drop-shadow-xl" mood="listening" />
+          <button onClick={() => play(step)} className="relative flex flex-col items-center" aria-label={t("replay")}>
+            <EchoRings active={speaking} color="rgba(99,102,241,0.45)" />
+            <EchoBat className="size-72 drop-shadow-xl" mood={speaking ? "happy" : "listening"} animate />
           </button>
         )}
 
@@ -362,7 +383,7 @@ export function ScreeningApp({ child, audioFiles }: Props) {
               <button
                 key={scene}
                 onClick={() => answer({ administered: true, teacherScore: scene === step.item.target ? 1 : 0, selectedOption: scene })}
-                className="min-h-24 min-w-24 rounded-3xl border-4 border-white bg-white/80 p-2 shadow-lg transition active:scale-95"
+                className="echo-pop min-h-24 min-w-24 rounded-3xl border-4 border-white bg-white/80 p-2 shadow-lg transition active:scale-95"
               >
                 <Scene id={scene} />
               </button>
@@ -373,14 +394,18 @@ export function ScreeningApp({ child, audioFiles }: Props) {
         {phase === "celebrate" && (
           <div className="flex flex-col items-center gap-6">
             <div className="relative">
-              <EchoBat className="size-56" />
-              <span className="absolute -end-6 -top-4 text-7xl" aria-hidden>⭐</span>
+              <EchoBat className="size-56" animate />
+              <span className="echo-pop absolute -end-6 -top-4 text-7xl" style={{ animationDelay: "0.3s" }} aria-hidden>⭐</span>
             </div>
-            <span className="text-6xl" aria-hidden>🎉🌟🎈</span>
+            <div className="flex gap-4 text-6xl" aria-hidden>
+              {["🎉", "🌟", "🎈"].map((e, i) => (
+                <span key={e} className="echo-pop" style={{ animationDelay: `${0.5 + i * 0.2}s` }}>{e}</span>
+              ))}
+            </div>
           </div>
         )}
 
-        {phase === "finishing" && <EchoBat className="size-40 animate-pulse" />}
+        {phase === "finishing" && <EchoBat className="size-40" animate />}
 
         {sparkle && (
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-white/10" aria-live="polite">

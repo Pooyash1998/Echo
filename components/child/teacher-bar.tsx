@@ -24,7 +24,7 @@ type Props = {
   onStopRecording: () => void;
 };
 
-const base = "inline-flex h-12 min-w-12 items-center justify-center gap-1.5 rounded-xl px-4 text-sm font-semibold transition active:scale-95 disabled:opacity-40";
+const base = "inline-flex h-12 min-w-12 items-center justify-center gap-1.5 rounded-xl px-4 text-sm font-semibold transition active:scale-95 disabled:opacity-40 md:h-14 md:text-base";
 
 /** Visually quiet bottom bar; the teacher's tap is the score (CLAUDE.md rule 4). */
 export function TeacherBar({ phase, step, pendingSaves, audioOn, error, onReplay, onScore, onSkip, onEndGame, onFinish, ai, canRecord, onRecord, onStopRecording }: Props) {

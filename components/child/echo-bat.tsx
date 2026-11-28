@@ -1,12 +1,14 @@
-type Props = { className?: string; mood?: "happy" | "listening" };
+import { cn } from "@/lib/utils";
+
+type Props = { className?: string; mood?: "happy" | "listening"; animate?: boolean };
 
 /** Echo the bat: an original, simple SVG (round body, big ears, dot eyes). */
-export function EchoBat({ className, mood = "happy" }: Props) {
+export function EchoBat({ className, mood = "happy", animate = false }: Props) {
   return (
-    <svg viewBox="0 0 120 120" className={className} role="img" aria-label="Echo">
+    <svg viewBox="0 0 120 120" className={cn(animate && "echo-float", className)} role="img" aria-label="Echo">
       {/* wings */}
-      <path d="M20 62 Q2 50 6 78 Q16 70 22 80 Q28 70 34 78 L40 62 Z" fill="#6d5bd0" />
-      <path d="M100 62 Q118 50 114 78 Q104 70 98 80 Q92 70 86 78 L80 62 Z" fill="#6d5bd0" />
+      <path className={animate ? "echo-wing-left" : undefined} d="M20 62 Q2 50 6 78 Q16 70 22 80 Q28 70 34 78 L40 62 Z" fill="#6d5bd0" />
+      <path className={animate ? "echo-wing-right" : undefined} d="M100 62 Q118 50 114 78 Q104 70 98 80 Q92 70 86 78 L80 62 Z" fill="#6d5bd0" />
       {/* ears */}
       <path d="M36 40 L30 8 L54 30 Z" fill="#7c6ae0" />
       <path d="M84 40 L90 8 L66 30 Z" fill="#7c6ae0" />
