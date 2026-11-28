@@ -10,9 +10,11 @@ Echo is a tablet web app for Kita teachers. In about 10 minutes it screens every
 
 | | |
 | --- | --- |
-| **7.6 %** | of children have developmental language disorder (Norbury et al., 2016) |
-| **≈ 2 children** | in every Kita group of 26 (7.6 % × 26) |
-| **1 question** | teachers cannot answer today: *"Is it the language disorder, or is it just German?"* |
+| **7.58 %** | of children have developmental language disorder ([Norbury et al. 2016, *J Child Psychol Psychiatry* 57:1247–1257](https://pmc.ncbi.nlm.nih.gov/articles/PMC5082564)) |
+| **22 %** | of Kita children in Germany mainly speak another language at home, 2024 ([Deutscher Bildungsserver](https://www.bildungsserver.de/elementarbildung/fruehe-mehrsprachigkeit-6195-de.html)) |
+| **~24,000** | Bavarian children were obliged to attend Vorkurs Deutsch after the 2025 mandatory language test, which measures German, not language disorders ([Bayerischer Landtag, Drs. 19/7824](https://www.bayern.landtag.de/www/ElanTextAblage_WP19/Drucksachen/Schriftliche%20Anfragen/19_0007824.pdf)) |
+
+*That is about two children with DLD in every Kita group of 26.*
 
 Children with another home language are both over-referred ("their German is weak") and under-referred ("it's just German, wait and see"). Echo looks at **all** of a child's languages.
 
@@ -57,7 +59,7 @@ flowchart LR
 
 ## The decision engine
 
-No single test decides. Echo counts four **risk signals**, each defined in a versioned indicator set (`content/indicators/echo-v1.json`, shaped like an expert-consensus export):
+No single test decides. Echo counts four **risk signals**, each defined in a versioned indicator set (`content/indicators/echo-v1.json`, in the export format of Galatea, the owner's B.Sc. thesis platform at TUM):
 
 | Signal | Fires when |
 | --- | --- |
@@ -158,4 +160,4 @@ Optional: `STORY_ENABLED=true` and `pnpm story:precompute` for the experimental 
 
 ## Credits
 
-Built at hackaTUM 2026. Echo builds on research from the owner's B.Sc. thesis at TUM on expert consensus for DLD indicators. Echo the bat, the space friends and all scenes are original. No real children's data is used; all children in the demo are fictional.
+Built at hackaTUM 2026. Echo builds on research from the owner's B.Sc. thesis at TUM on expert consensus for DLD indicators; its indicator sets follow the export format of Galatea, the owner's B.Sc. thesis platform at TUM. Echo the bat, the space friends and all scenes are original. No real children's data is used; all children in the demo are fictional.

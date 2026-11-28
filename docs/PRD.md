@@ -944,7 +944,7 @@ Build the P0 path first and integrate at 23:00; nothing from P1 starts before Em
 - [ ] Team size and role owners?
 - [ ] Which LLM and TTS APIs and keys are available?
 - [ ] Who checks Turkish, Arabic and Ukrainian strings?
-- [ ] Supervisor's permission to mention GADES and Galatea?
+- [x] Naming the thesis platform: resolved; call it "Galatea, the owner's B.Sc. thesis platform at TUM".
 - [ ] Charity confirmed with the IMC team?
 - [ ] Final product name: Echo?
 
