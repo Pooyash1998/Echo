@@ -99,6 +99,12 @@ export async function resetDatabase(db: PrismaClient) {
     },
   });
 
+  // FR-11.2 demo: Lena's referral letter went out a month ago and nobody has checked in yet.
+  const lena = await db.child.findFirst({ where: { firstName: "Lena", isGuest: false }, include: { results: { orderBy: { createdAt: "desc" }, take: 1 } } });
+  if (lena?.results[0]?.route === "refer") {
+    await db.followUp.create({ data: { childId: lena.id, resultId: lena.results[0].id, status: "letter_given", dueAt: new Date(now.getTime() - 2 * 24 * 3600 * 1000) } });
+  }
+
   if (mismatches.length) throw new Error(`Seed routes do not match expectedRoute:\n${mismatches.join("\n")}`);
   return { children: await db.child.count({ where: { isGuest: false } }) };
 }

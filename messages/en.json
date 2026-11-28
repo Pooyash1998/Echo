@@ -73,9 +73,10 @@
   },
   "nav": {
     "dashboard": "Group",
-    "demo": "Demo controls",
+    "demo": "Demo",
     "about": "About",
-    "settings": "Settings"
+    "settings": "Settings",
+    "followups": "Follow-ups"
   },
   "dashboard": {
     "title": "{group}",
@@ -89,7 +90,8 @@
     "filter": {
       "all": "All",
       "action": "Action needed",
-      "notScreened": "Not screened"
+      "notScreened": "Not screened",
+      "followUpDue": "Follow-up due"
     },
     "badge": {
       "parentPending": "Parent check pending",
@@ -517,5 +519,24 @@
     "history": "Versions",
     "builtIn": "built in",
     "active": "active"
+  },
+  "followups": {
+    "title": "Follow-ups",
+    "intro": "Referred children: check in with the parents after about 4 weeks and record the status.",
+    "child": "Child",
+    "route": "Route",
+    "status": "Status",
+    "dueAt": "Check in on",
+    "due": "due",
+    "start": "Start follow-up (4 weeks)",
+    "startedUntil": "Follow-up until {date}",
+    "empty": "No referred children.",
+    "statusLabel": {
+      "letter_given": "Letter given",
+      "appointment_booked": "Appointment booked",
+      "seen_by_doctor": "Seen by doctor",
+      "in_therapy": "In therapy",
+      "no_response": "No response"
+    }
   }
 }

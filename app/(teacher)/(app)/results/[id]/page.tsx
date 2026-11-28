@@ -6,6 +6,8 @@ import { ArrowLeft, FileText, Mail, Play } from "lucide-react";
 import { ParentAnswers } from "@/components/teacher/parent-answers";
 import { ParentCheckQr } from "@/components/teacher/parent-check-qr";
 import { QrButton } from "@/components/teacher/qr-button";
+import { StartFollowUp } from "@/components/teacher/start-followup";
+import { db } from "@/lib/db";
 import { publicBaseUrl } from "@/lib/parent-checks";
 import { newToken } from "@/lib/tokens";
 import { ResultLive } from "@/components/teacher/result-live";
@@ -50,6 +52,14 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
           <Link href={`/results/${view.id}/doctor`} className={`${btn} border bg-white hover:bg-slate-50`}>
             <FileText className="size-5" aria-hidden /> {t("result.doctor")}
           </Link>
+        )}
+        {route === "refer" && (
+          <StartFollowUp
+            childId={view.child.id}
+            resultId={view.id}
+            existingDueAt={(await db.followUp.findFirst({ where: { childId: view.child.id }, orderBy: { updatedAt: "desc" } }))?.dueAt.toISOString() ?? null}
+            className={`${btn} border bg-white hover:bg-slate-50`}
+          />
         )}
         {route === "refer" && (
           // M12: generic cards, so the token is a fresh link ID with no child data behind it.

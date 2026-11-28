@@ -73,9 +73,10 @@
   },
   "nav": {
     "dashboard": "Gruppe",
-    "demo": "Demo-Steuerung",
+    "demo": "Demo",
     "about": "Über",
-    "settings": "Einstellungen"
+    "settings": "Einstellungen",
+    "followups": "Nachfragen"
   },
   "dashboard": {
     "title": "{group}",
@@ -89,7 +90,8 @@
     "filter": {
       "all": "Alle",
       "action": "Handlungsbedarf",
-      "notScreened": "Nicht gescreent"
+      "notScreened": "Nicht gescreent",
+      "followUpDue": "Nachfrage fällig"
     },
     "badge": {
       "parentPending": "Elternfragebogen offen",
@@ -517,5 +519,24 @@
     "history": "Versionen",
     "builtIn": "eingebaut",
     "active": "aktiv"
+  },
+  "followups": {
+    "title": "Nachfragen",
+    "intro": "Überwiesene Kinder: Fragen Sie nach etwa 4 Wochen bei den Eltern nach und halten Sie den Stand fest.",
+    "child": "Kind",
+    "route": "Route",
+    "status": "Stand",
+    "dueAt": "Nachfrage am",
+    "due": "fällig",
+    "start": "Nachfrage starten (4 Wochen)",
+    "startedUntil": "Nachfrage bis {date}",
+    "empty": "Keine überwiesenen Kinder.",
+    "statusLabel": {
+      "letter_given": "Brief übergeben",
+      "appointment_booked": "Termin vereinbart",
+      "seen_by_doctor": "Beim Arzt gewesen",
+      "in_therapy": "In Therapie",
+      "no_response": "Keine Rückmeldung"
+    }
   }
 }

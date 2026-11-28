@@ -11,7 +11,7 @@ import { ChildCard } from "./child-card";
 import { KpiRow } from "./kpi-row";
 import { ROUTE_STYLE } from "./route-chip";
 
-type Filter = "all" | "action" | "notScreened";
+type Filter = "all" | "action" | "notScreened" | "followUpDue";
 const parse = (v: unknown) => DashboardSchema.parse(v);
 
 export function DashboardView({ initial, groupName, demoMode }: { initial: DashboardData; groupName: string; demoMode: boolean }) {
@@ -23,7 +23,7 @@ export function DashboardView({ initial, groupName, demoMode }: { initial: Dashb
   const cards = useMemo(() => {
     const kids = data.cards.filter((c) => !c.isGuest);
     const filtered = kids.filter((c) =>
-      filter === "all" ? true : filter === "action" ? c.route === "refer" || c.route === "recheck" || c.badges.followUpDue : c.route === "pending",
+      filter === "all" ? true : filter === "action" ? c.route === "refer" || c.route === "recheck" || c.badges.followUpDue : filter === "followUpDue" ? c.badges.followUpDue : c.route === "pending",
     );
     return filtered.sort((a, b) => ROUTE_STYLE[a.route].severity - ROUTE_STYLE[b.route].severity || a.firstName.localeCompare(b.firstName, "de"));
   }, [data.cards, filter]);
@@ -33,7 +33,7 @@ export function DashboardView({ initial, groupName, demoMode }: { initial: Dashb
       <h1 className="text-2xl font-semibold">{t("title", { group: groupName })}</h1>
       <KpiRow kpis={data.kpis} />
       <div className="flex gap-2" role="tablist">
-        {(["all", "action", "notScreened"] as const).map((f) => (
+        {(["all", "action", "notScreened", "followUpDue"] as const).map((f) => (
           <button
             key={f}
             role="tab"
