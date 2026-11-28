@@ -141,7 +141,7 @@ cloudflared tunnel --url http://localhost:3000
 pnpm preflight        # green/yellow/red checklist: scoring, DB, tunnel, audio, translations
 ```
 
-Open `/login` → *Sabine K.* · `/demo` resets the data and shows Emir's parent-check QR.
+Open `/login` → *Sabine K.* · `/demo` resets the data and shows Emir's parent-check QR · morning checklist and fallbacks: [docs/RUNBOOK.md](docs/RUNBOOK.md).
 
 Tests: `pnpm test` (engine, seed, content and copy rules) · `pnpm typecheck` · `pnpm lint` · `cd services/scoring && .venv/bin/python -m pytest`.
 
