@@ -15,6 +15,7 @@ import tr from "../messages/tr.json";
 import ar from "../messages/ar.json";
 import uk from "../messages/uk.json";
 import { allAudioJobs, nwrStimulusPaths } from "../lib/audio-scripts";
+import { TtsCacheSchema, type TtsCache } from "../lib/audio/tts-cache";
 import { seed, indicatorSet } from "../lib/content/load";
 import { loadMessages } from "../lib/messages";
 
@@ -172,6 +173,14 @@ function looksLikeMp3(file: string): boolean {
   }
 }
 
+function loadTtsCache(): TtsCache {
+  try {
+    return TtsCacheSchema.parse(JSON.parse(fs.readFileSync(path.join(process.cwd(), "content", "tts-cache.json"), "utf8")));
+  } catch {
+    return { version: 1, clips: {}, nwr: {} };
+  }
+}
+
 function checkAudioFiles() {
   const all: string[] = [];
   const walk = (dir: string) => {
@@ -198,8 +207,11 @@ function checkAudioFiles() {
 }
 
 function checkAudio() {
+  const cache = loadTtsCache();
   const missingNwr = nwrStimulusPaths().filter((p) => !fs.existsSync(path.join(AUDIO, `${p}.mp3`)));
-  add(missingNwr.length ? "warn" : "ok", "NWR stimulus recordings", missingNwr.length ? `missing ${missingNwr.length}/9: ${missingNwr.map((p) => p.split("/").pop()).join(" ")} (browser speech fallback)` : "9/9 recorded");
+  const ttsNwr = nwrStimulusPaths().filter((p) => !missingNwr.includes(p) && cache.clips[p]).length;
+  const nwrSource = `${9 - missingNwr.length - ttsNwr} recorded, ${ttsNwr} TTS validated by /nwr`;
+  add(missingNwr.length ? "warn" : "ok", "NWR stimulus recordings", missingNwr.length ? `missing ${missingNwr.length}/9: ${missingNwr.map((p) => p.split("/").pop()).join(" ")} (browser speech fallback) · ${nwrSource}` : `9/9 present · ${nwrSource}`);
   const jobs = allAudioJobs({ de, en, tr, ar, uk } as unknown as Record<string, Record<string, unknown>>);
   const byKind = new Map<string, { total: number; missing: string[] }>();
   for (const j of jobs) {
@@ -213,6 +225,9 @@ function checkAudio() {
   add(missingTotal ? "warn" : "ok", "TTS audio files", missingTotal ? `${jobs.length - missingTotal}/${jobs.length} present — run pnpm content:tts (browser speech fallback until then)` : `${jobs.length}/${jobs.length}`);
   for (const [k, e] of byKind) if (e.missing.length && e.missing.length < e.total) add("warn", `  audio ${k}`, `missing ${e.missing.length}/${e.total}, e.g. ${e.missing[0]}`);
   if (VERBOSE) for (const e of byKind.values()) for (const m of e.missing) add("warn", "  missing", `public/audio/${m}.mp3`);
+  // A clip whose source text changed since it was generated still plays the old wording.
+  const stale = jobs.filter((j) => cache.clips[j.rel] && cache.clips[j.rel].text !== j.text && fs.existsSync(path.join(AUDIO, `${j.rel}.mp3`))).map((j) => j.rel);
+  if (stale.length) add("warn", "TTS clips out of date", `${stale.length} clip(s) no longer match their text, e.g. ${stale[0]} → pnpm content:tts`);
   checkAudioFiles();
 }
 

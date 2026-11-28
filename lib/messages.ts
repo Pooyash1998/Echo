@@ -36,6 +36,11 @@ function verifiedMap(t: Tree): Record<string, boolean> {
   return parsed.success ? (parsed.data.verified ?? {}) : {};
 }
 
+/** Verified flags from a locale's `_meta` block (de/en are the masters, so everything there counts as verified). */
+export function verifiedKeys(locale: ParentLocale): Record<string, boolean> | "master" {
+  return MASTER.includes(locale) ? "master" : verifiedMap(RAW[locale]);
+}
+
 /** D10: dedicated letter audio scripts exist only in the de/en masters; other locales substitute. */
 export const isMasterOnlyKey = (k: string) => /^letter\.\w+\.audio(Multilingual)?$/.test(k);
 

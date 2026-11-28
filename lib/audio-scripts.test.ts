@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import de from "@/messages/de.json";
 import tr from "@/messages/tr.json";
 import uk from "@/messages/uk.json";
-import { letterAudioFileKey, letterAudioText, parentAudioEntries } from "./audio-scripts";
+import en from "@/messages/en.json";
+import { allAudioJobs, letterAudioFileKey, letterAudioText, nwrJobs, parentAudioEntries, syllabify } from "./audio-scripts";
 
 const asTree = (m: unknown) => m as Record<string, unknown>;
 
@@ -52,5 +53,21 @@ describe("D10: dedicated de/en letter audio", () => {
 
   it("substituted locales start sentences with a capital letter", () => {
     expect(letterAudioText(asTree(tr), "more_german", true)).toContain("Çocuğunuz şu anda Almanca öğreniyor.");
+  });
+});
+
+describe("TTS review metadata", () => {
+  it("nonwords are spelled as even consonant-vowel syllables", () => {
+    expect(syllabify(["t", "u", "n", "a", "b", "i", "k", "u"])).toBe("tu-na-bi-ku");
+    expect(nwrJobs().map((n) => n.text)).toContain("ti-ku");
+    expect(nwrJobs()).toHaveLength(9);
+  });
+
+  it("every clip names the message keys its text is built from", () => {
+    const jobs = allAudioJobs({ de: asTree(de), en: asTree(en), tr: asTree(tr), uk: asTree(uk) });
+    for (const j of jobs) if (j.kind !== "stimulus") expect(j.keys.length, j.rel).toBeGreaterThan(0);
+    const trRefer = jobs.find((j) => j.rel === "tr/letter_refer");
+    expect(trRefer?.keys).toContain("letter.disclaimer");
+    expect(jobs.find((j) => j.rel === "de/letter_refer_multi")?.keys).toEqual(["letter.refer.audioMultilingual"]);
   });
 });

@@ -145,7 +145,7 @@ Open `/login` → *Sabine K.* · `/demo` resets the data and shows Emir's parent
 
 Tests: `pnpm test` (engine, seed, content and copy rules) · `pnpm typecheck` · `pnpm lint` · `cd services/scoring && .venv/bin/python -m pytest`.
 
-Optional: `STORY_ENABLED=true` and `pnpm story:precompute` for the experimental story retell · build-time content: `pnpm content:tts` (needs `TTS_API_KEY`; the browser's speech synthesis is the fallback) · `pnpm content:translate` (translation status report).
+Optional: `STORY_ENABLED=true` and `pnpm story:precompute` for the experimental story retell · build-time content: `pnpm content:tts` (ElevenLabs, `ELEVENLABS_API_KEY` in `.env.local`; privacy check and credit plan before anything is sent, hash cache in `content/tts-cache.json`, `--dry-run` to preview; the browser's speech synthesis is the fallback; afterwards `pnpm build`) · `pnpm content:translate` (translation status report).
 
 ## Repository map
 
@@ -160,4 +160,4 @@ Optional: `STORY_ENABLED=true` and `pnpm story:precompute` for the experimental 
 
 ## Credits
 
-Built at hackaTUM 2026. Echo builds on research from the owner's B.Sc. thesis at TUM on expert consensus for DLD indicators; its indicator sets follow the export format of Galatea, the owner's B.Sc. thesis platform at TUM. Echo the bat, the space friends and all scenes are original. No real children's data is used; all children in the demo are fictional.
+Built at hackaTUM 2026. Echo builds on research from the owner's B.Sc. thesis at TUM on expert consensus for DLD indicators; its indicator sets follow the export format of Galatea, the owner's B.Sc. thesis platform at TUM. Echo the bat, the space friends and all scenes are original. Audio: ElevenLabs text-to-speech with the stock voice "Sarah", generated at build time from generic text. No real children's data is used; all children in the demo are fictional.

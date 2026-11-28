@@ -77,14 +77,23 @@ export function stimulusEntries(): Array<{ path: string; text: string }> {
   return [...itemsJson.sr.map((i) => ({ path: `stimuli/sr/${i.id}`, text: i.text })), ...itemsJson.comp.map((i) => ({ path: `stimuli/comp/${i.id}`, text: i.text }))];
 }
 
-export type AudioJob = { rel: string; text: string; locale: string; kind: "parent" | "letter" | "coaching" | "stimulus" };
+/** `keys`: the message keys the text is built from, so a review list can show their verified flags. */
+export type AudioJob = { rel: string; text: string; locale: string; kind: "parent" | "letter" | "coaching" | "stimulus"; keys: string[] };
+
+/** Message keys letterAudioText() reads for this route/variant (dedicated D10 script, or the letter lines). */
+export function letterAudioKeys(messages: Tree, route: LetterRoute, multilingual: boolean): string[] {
+  const dedicated = dedicatedKey(route, multilingual);
+  if (get(messages, dedicated)) return [dedicated];
+  const lines = lettersJson.routes[route].lines.filter((l) => multilingual || !("multilingual" in l && l.multilingual));
+  return [...lines.map((l) => (l.key === "letter.greeting" ? "letter.audio.greeting" : l.key)), "letter.audio.childName", "letter.audio.homeLanguage", lettersJson.disclaimerKey];
+}
 
 /** Every audio file the demo can use, as public/audio/<rel>.mp3 (shared by tts.ts and preflight). */
 export function allAudioJobs(locales: Record<string, Tree>, only?: string[]): AudioJob[] {
   const jobs: AudioJob[] = [];
   for (const [locale, messages] of Object.entries(locales)) {
     if (only && !only.includes(locale)) continue;
-    for (const e of parentAudioEntries(messages)) jobs.push({ rel: `${locale}/${e.key}`, text: e.text, locale, kind: e.key.startsWith("coaching.") ? "coaching" : "parent" });
+    for (const e of parentAudioEntries(messages)) jobs.push({ rel: `${locale}/${e.key}`, text: e.text, locale, kind: e.key.startsWith("coaching.") ? "coaching" : "parent", keys: [e.key] });
     // tr/ar/uk letters go to multilingual families. de/en get both variants where they differ (D10).
     for (const route of Object.keys(lettersJson.routes) as LetterRoute[]) {
       const variants = locale === "de" || locale === "en" ? [false, true] : [true];
@@ -93,13 +102,36 @@ export function allAudioJobs(locales: Record<string, Tree>, only?: string[]): Au
         const rel = `${locale}/${letterAudioFileKey(messages, route, multi)}`;
         if (seen.has(rel)) continue;
         seen.add(rel);
-        jobs.push({ rel, text: letterAudioText(messages, route, multi, locale), locale, kind: "letter" });
+        jobs.push({ rel, text: letterAudioText(messages, route, multi, locale), locale, kind: "letter", keys: letterAudioKeys(messages, route, multi) });
       }
     }
   }
-  if (!only || only.includes("de")) for (const st of stimulusEntries()) jobs.push({ rel: st.path, text: st.text, locale: "de", kind: "stimulus" });
+  if (!only || only.includes("de")) for (const st of stimulusEntries()) jobs.push({ rel: st.path, text: st.text, locale: "de", kind: "stimulus", keys: [] });
   return jobs;
 }
 
-/** NWR stimuli are recorded by a person, never generated (PRD §8.1). */
+/** NWR stimuli are meant to be recorded by a person (PRD §8.1); see nwrJobs() for the TTS experiment. */
 export const nwrStimulusPaths = () => itemsJson.nwr.map((i) => `stimuli/nwr/${i.id}`);
+
+/** "tunabiku" -> "tu-na-bi-ku": one consonant-vowel syllable per chunk, so TTS stresses them evenly. */
+export function syllabify(phones: string[]): string {
+  const out: string[] = [];
+  let cur = "";
+  for (const p of phones) {
+    cur += p;
+    if (/^[aeiou]$/.test(p)) {
+      out.push(cur);
+      cur = "";
+    }
+  }
+  if (cur) out.push(cur);
+  return out.join("-");
+}
+
+/**
+ * Experimental TTS nonwords (user request, 2026-11-28): a file is kept only if our own /nwr hears
+ * every phone (ppc = 1.0, suggestedCorrect); otherwise it stays missing for a human recording.
+ */
+export function nwrJobs(): Array<{ id: string; rel: string; phones: string[]; text: string }> {
+  return itemsJson.nwr.map((i) => ({ id: i.id, rel: `stimuli/nwr/${i.id}`, phones: i.phones, text: syllabify(i.phones) }));
+}

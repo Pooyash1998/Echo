@@ -67,6 +67,9 @@ const GENERATED: GenSpec[] = [
   { firstName: "Sofiia", lastInitial: "", languages: ["uk", "de"], ageMonths: 0, kind: "on_track" },
 ];
 
+/** Every fictional first name in the demo data (the TTS privacy check refuses texts containing one). */
+export const generatedFirstNames = () => GENERATED.map((g) => g.firstName);
+
 export function buildSeedChildren(seed: Seed, rngSeed = 20261129): SeedChildRecord[] {
   const rnd = mulberry32(rngSeed);
   const demoYm = seed.demoDate.slice(0, 7);

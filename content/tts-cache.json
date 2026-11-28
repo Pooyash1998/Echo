@@ -1,0 +1,3148 @@
+{
+  "version": 1,
+  "clips": {
+    "ar/coaching.w1.explanation": {
+      "hash": "33a215da33aeae9b",
+      "text": "العبوا ما يختاره طفلكم. تحدثوا عمّا يفعله بجمل قصيرة. انتظروا وامنحوه وقتًا للإجابة. علّقوا أكثر واسألوا أقل.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 109,
+      "generatedAt": "2026-11-28T22:21:08.224Z"
+    },
+    "ar/coaching.w1.mission": {
+      "hash": "793b6edf1ec147e2",
+      "text": "اليوم: 5 دقائق من اللعب تعلّقون فيها فقط، دون أسئلة.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 52,
+      "generatedAt": "2026-11-28T22:21:08.908Z"
+    },
+    "ar/coaching.w1.strategy": {
+      "hash": "e5374e0fd342da3d",
+      "text": "اتبعوا اهتمام طفلكم",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 19,
+      "generatedAt": "2026-11-28T22:21:07.057Z"
+    },
+    "ar/coaching.w2.explanation": {
+      "hash": "a1624ee56cfc40e3",
+      "text": "عندما يقول طفلكم شيئًا، كرروه بشكل صحيح وأضيفوا كلمة واحدة: \"سيارة!\" تصبح \"نعم، سيارة حمراء.\" لا تطلبوا من طفلكم أن يكرر.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 121,
+      "generatedAt": "2026-11-28T22:21:10.469Z"
+    },
+    "ar/coaching.w2.mission": {
+      "hash": "8bdc1b9b76fec3a0",
+      "text": "اليوم: وسّعوا خمس جمل من جمل طفلكم.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 35,
+      "generatedAt": "2026-11-28T22:21:11.001Z"
+    },
+    "ar/coaching.w2.strategy": {
+      "hash": "64b4da0073ffdf8a",
+      "text": "أضيفوا كلمة واحدة",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 17,
+      "generatedAt": "2026-11-28T22:21:09.222Z"
+    },
+    "ar/letter_more_german": {
+      "hash": "5a8a7261dadf947f",
+      "text": "أولياء الأمور الأعزاء، لعبنا في الروضة لعبة لغوية مع طفلكم. يتعلم طفلكم الألمانية الآن. هذا أمر طبيعي تمامًا عند الأطفال الذين يتكلمون لغتين. تُظهر إجاباتكم أن طفلكم يتطور جيدًا في اللغة العربية. استمروا في التحدث باللغة العربية في البيت؛ هذا يساعد في تعلم الألمانية أيضًا. ستدعم الروضة طفلكم في تعلم الألمانية، مثلًا في دورة Vorkurs Deutsch. سننظر مرة أخرى بعد حوالي 6 أشهر. هذا فحص أولي وليس تشخيصًا. إذا كنتم قلقين، تحدثوا معنا.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 431,
+      "generatedAt": "2026-11-28T22:21:05.016Z"
+    },
+    "ar/letter_on_track": {
+      "hash": "3ba0adcc27ee47f2",
+      "text": "أولياء الأمور الأعزاء، لعبنا في الروضة لعبة لغوية مع طفلكم. كل شيء على ما يرام. القراءة والكلام واللعب معًا يساعد لغة كل طفل. هذا فحص أولي وليس تشخيصًا. إذا كنتم قلقين، تحدثوا معنا.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 181,
+      "generatedAt": "2026-11-28T22:21:06.686Z"
+    },
+    "ar/letter_recheck": {
+      "hash": "ea6fe53c1cc0d6cc",
+      "text": "أولياء الأمور الأعزاء، لعبنا في الروضة لعبة لغوية مع طفلكم. كانت بعض المهام لا تزال صعبة قليلًا على طفلكم. قد يكون لذلك أسباب كثيرة. سنعيد اللعبة بعد حوالي 3 أشهر، وحتى ذلك الحين سننتبه جيدًا إلى اللغة. إذا كنتم قلقين، تحدثوا معنا أو مع طبيب الأطفال. هذا فحص أولي وليس تشخيصًا. إذا كنتم قلقين، تحدثوا معنا.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 306,
+      "generatedAt": "2026-11-28T22:21:01.409Z"
+    },
+    "ar/letter_refer": {
+      "hash": "20a51ef46d8914e1",
+      "text": "أولياء الأمور الأعزاء، لعبنا في الروضة لعبة لغوية مع طفلكم. كانت بعض المهام أصعب على طفلكم مما هي على معظم الأطفال في نفس العمر. تُظهر إجاباتكم أن الأمر لا يتعلق بالألمانية فقط، بل باللغة العربية أيضًا. هذا ليس تشخيصًا. لكن يجب أن ينظر مختص عن قرب إلى لغة طفلكم. يرجى حجز موعد عند طبيب الأطفال وإحضار هذه الرسالة والورقة الخاصة بالطبيب. يدفع التأمين الصحي تكاليف علاج النطق (Logopädie) إذا وصفه الطبيب. استمروا في التحدث باللغة العربية في البيت. هذا يساعد في تعلم الألمانية أيضًا. إذا كانت لديكم أسئلة، تحدثوا معي بكل سرور. هذا فحص أولي وليس تشخيصًا. إذا كنتم قلقين، تحدثوا معنا.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 579,
+      "generatedAt": "2026-11-28T22:20:58.437Z"
+    },
+    "ar/parent.homeLanguageHint": {
+      "hash": "4ba90ab4b72c417f",
+      "text": "\"لغة العائلة\" هي اللغة التي تتحدثون بها أكثر مع طفلكم.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 54,
+      "generatedAt": "2026-11-28T22:20:32.988Z"
+    },
+    "ar/parent.intro": {
+      "hash": "076f851f5f2dbedd",
+      "text": "تستخدم روضتكم لعبة لغوية قصيرة. تساعدنا هذه الأسئلة العشرة عن لغة طفلكم في البيت على فهم طفلكم بشكل أفضل. تستغرق حوالي 5 دقائق. تبقى إجاباتكم لدى الروضة.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 153,
+      "generatedAt": "2026-11-28T22:20:32.278Z"
+    },
+    "ar/parent.introTitle": {
+      "hash": "848236828e7a4e45",
+      "text": "مرحبًا! بعض الأسئلة عن طفلكم",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 28,
+      "generatedAt": "2026-11-28T22:20:30.757Z"
+    },
+    "ar/parent.q1.opt.after_24m": {
+      "hash": "986f8e3db569a64e",
+      "text": "بعد عمر سنتين",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 13,
+      "generatedAt": "2026-11-28T22:20:37.396Z"
+    },
+    "ar/parent.q1.opt.before_12m": {
+      "hash": "2180091f67e04a3c",
+      "text": "قبل عمر سنة",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 11,
+      "generatedAt": "2026-11-28T22:20:36.244Z"
+    },
+    "ar/parent.q1.opt.dont_know": {
+      "hash": "22884bd8542a1cf3",
+      "text": "لا أعرف",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 7,
+      "generatedAt": "2026-11-28T22:20:37.651Z"
+    },
+    "ar/parent.q1.opt.m12_18": {
+      "hash": "cedf4c185db35eee",
+      "text": "بين سنة وسنة ونصف",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 17,
+      "generatedAt": "2026-11-28T22:20:36.655Z"
+    },
+    "ar/parent.q1.opt.m18_24": {
+      "hash": "cb0eff7dda42cc97",
+      "text": "بين سنة ونصف وسنتين",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 19,
+      "generatedAt": "2026-11-28T22:20:37.081Z"
+    },
+    "ar/parent.q1.text": {
+      "hash": "69d3044bae4dced0",
+      "text": "متى قال طفلكم كلماته الأولى، بأي لغة كانت؟",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 42,
+      "generatedAt": "2026-11-28T22:20:35.944Z"
+    },
+    "ar/parent.q10.opt.current": {
+      "hash": "9f772c563cc96d8d",
+      "text": "نعم، حاليًا",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 11,
+      "generatedAt": "2026-11-28T22:20:53.550Z"
+    },
+    "ar/parent.q10.opt.never": {
+      "hash": "b63dba6d13951a9f",
+      "text": "أبدًا",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 5,
+      "generatedAt": "2026-11-28T22:20:53.220Z"
+    },
+    "ar/parent.q10.opt.past": {
+      "hash": "9a309e6c7f1d0a88",
+      "text": "نعم، في الماضي",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 14,
+      "generatedAt": "2026-11-28T22:20:53.886Z"
+    },
+    "ar/parent.q10.text": {
+      "hash": "3b6460302d929de0",
+      "text": "هل زار طفلكم أخصائي نطق وتخاطب (Logopädie) من قبل؟",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 50,
+      "generatedAt": "2026-11-28T22:20:52.992Z"
+    },
+    "ar/parent.q2.opt.after_30m": {
+      "hash": "8afa4aee003af81b",
+      "text": "بعد عمر سنتين ونصف",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 18,
+      "generatedAt": "2026-11-28T22:20:39.383Z"
+    },
+    "ar/parent.q2.opt.before_24m": {
+      "hash": "5b93ee3ce29d47f5",
+      "text": "قبل عمر سنتين",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 13,
+      "generatedAt": "2026-11-28T22:20:38.620Z"
+    },
+    "ar/parent.q2.opt.dont_know": {
+      "hash": "22884bd8542a1cf3",
+      "text": "لا أعرف",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 7,
+      "generatedAt": "2026-11-28T22:20:39.954Z"
+    },
+    "ar/parent.q2.opt.m24_30": {
+      "hash": "46bf3eb514695de3",
+      "text": "بين سنتين وسنتين ونصف",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 21,
+      "generatedAt": "2026-11-28T22:20:39.043Z"
+    },
+    "ar/parent.q2.opt.not_yet": {
+      "hash": "a41bca59255c6c81",
+      "text": "ليس بعد",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 7,
+      "generatedAt": "2026-11-28T22:20:39.625Z"
+    },
+    "ar/parent.q2.text": {
+      "hash": "05100ee86208e8a4",
+      "text": "متى ربط طفلكم كلمتين معًا لأول مرة، مثل \"حليب أكثر\"؟",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 52,
+      "generatedAt": "2026-11-28T22:20:38.317Z"
+    },
+    "ar/parent.q3.opt.bit_less": {
+      "hash": "06b886f4389818ac",
+      "text": "أقل قليلًا",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 10,
+      "generatedAt": "2026-11-28T22:20:41.617Z"
+    },
+    "ar/parent.q3.opt.dont_know": {
+      "hash": "22884bd8542a1cf3",
+      "text": "لا أعرف",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 7,
+      "generatedAt": "2026-11-28T22:20:42.326Z"
+    },
+    "ar/parent.q3.opt.much_less": {
+      "hash": "945c5337c0031095",
+      "text": "أقل بكثير",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 9,
+      "generatedAt": "2026-11-28T22:20:41.989Z"
+    },
+    "ar/parent.q3.opt.same_or_better": {
+      "hash": "dccb80942ec72a49",
+      "text": "مثلهم أو أفضل",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 13,
+      "generatedAt": "2026-11-28T22:20:41.262Z"
+    },
+    "ar/parent.q3.text": {
+      "hash": "300773da164706ed",
+      "text": "مقارنةً بأطفال في نفس العمر يتحدثون لغة عائلتكم، كيف يتكلم طفلكم؟",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 65,
+      "generatedAt": "2026-11-28T22:20:40.863Z"
+    },
+    "ar/parent.q4.opt.dont_know": {
+      "hash": "22884bd8542a1cf3",
+      "text": "لا أعرف",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 7,
+      "generatedAt": "2026-11-28T22:20:43.969Z"
+    },
+    "ar/parent.q4.opt.mostly": {
+      "hash": "7a44569985a190b1",
+      "text": "غالبًا",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 6,
+      "generatedAt": "2026-11-28T22:20:43.264Z"
+    },
+    "ar/parent.q4.opt.rarely": {
+      "hash": "fe83dfe962f28a43",
+      "text": "نادرًا",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 6,
+      "generatedAt": "2026-11-28T22:20:43.719Z"
+    },
+    "ar/parent.q4.opt.sometimes": {
+      "hash": "d067c2260aee7747",
+      "text": "أحيانًا",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 7,
+      "generatedAt": "2026-11-28T22:20:43.483Z"
+    },
+    "ar/parent.q4.text": {
+      "hash": "fb93203d5ecd8d61",
+      "text": "هل يفهم الناس من خارج العائلة طفلكم عندما يتكلم بلغة عائلتكم؟",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 61,
+      "generatedAt": "2026-11-28T22:20:43.013Z"
+    },
+    "ar/parent.q5.opt.dont_know": {
+      "hash": "22884bd8542a1cf3",
+      "text": "لا أعرف",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 7,
+      "generatedAt": "2026-11-28T22:20:45.792Z"
+    },
+    "ar/parent.q5.opt.easily": {
+      "hash": "e98a384e8fd0d825",
+      "text": "بسهولة",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 6,
+      "generatedAt": "2026-11-28T22:20:45.067Z"
+    },
+    "ar/parent.q5.opt.often_not": {
+      "hash": "48f1e1dbdc284be0",
+      "text": "غالبًا لا",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 9,
+      "generatedAt": "2026-11-28T22:20:45.537Z"
+    },
+    "ar/parent.q5.opt.sometimes": {
+      "hash": "d067c2260aee7747",
+      "text": "أحيانًا",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 7,
+      "generatedAt": "2026-11-28T22:20:45.288Z"
+    },
+    "ar/parent.q5.text": {
+      "hash": "634d67846efc4256",
+      "text": "هل يفهمكم طفلكم بلغة العائلة دون إشارات؟ مثلًا: \"أحضر حذاءك من غرفة النوم\"",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 74,
+      "generatedAt": "2026-11-28T22:20:44.782Z"
+    },
+    "ar/parent.q6.opt.dont_know": {
+      "hash": "22884bd8542a1cf3",
+      "text": "لا أعرف",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 7,
+      "generatedAt": "2026-11-28T22:20:47.512Z"
+    },
+    "ar/parent.q6.opt.hardly": {
+      "hash": "408e030a1dc79187",
+      "text": "نادرًا جدًا",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 11,
+      "generatedAt": "2026-11-28T22:20:47.231Z"
+    },
+    "ar/parent.q6.opt.sentences": {
+      "hash": "73916f56534167c5",
+      "text": "نعم، بجمل",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 9,
+      "generatedAt": "2026-11-28T22:20:46.696Z"
+    },
+    "ar/parent.q6.opt.short_phrases": {
+      "hash": "9880ed98723daff5",
+      "text": "بعبارات قصيرة",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 13,
+      "generatedAt": "2026-11-28T22:20:46.966Z"
+    },
+    "ar/parent.q6.text": {
+      "hash": "402a97cced20392d",
+      "text": "هل يحكي لكم طفلكم ما حدث خلال اليوم، بأي لغة كانت؟",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 50,
+      "generatedAt": "2026-11-28T22:20:46.405Z"
+    },
+    "ar/parent.q7.opt.dont_know": {
+      "hash": "22884bd8542a1cf3",
+      "text": "لا أعرف",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 7,
+      "generatedAt": "2026-11-28T22:20:49.610Z"
+    },
+    "ar/parent.q7.opt.no": {
+      "hash": "f25d71acd935bcf4",
+      "text": "لا",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 2,
+      "generatedAt": "2026-11-28T22:20:48.949Z"
+    },
+    "ar/parent.q7.opt.yes": {
+      "hash": "48cfda965c94ee99",
+      "text": "نعم",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 3,
+      "generatedAt": "2026-11-28T22:20:49.289Z"
+    },
+    "ar/parent.q7.text": {
+      "hash": "bb2b63d3d3346a87",
+      "text": "هل واجه أحد من العائلة القريبة صعوبات في تعلّم الكلام أو القراءة أو الكتابة؟",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 76,
+      "generatedAt": "2026-11-28T22:20:48.404Z"
+    },
+    "ar/parent.q8.opt.dont_know": {
+      "hash": "22884bd8542a1cf3",
+      "text": "لا أعرف",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 7,
+      "generatedAt": "2026-11-28T22:20:51.037Z"
+    },
+    "ar/parent.q8.opt.no": {
+      "hash": "f25d71acd935bcf4",
+      "text": "لا",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 2,
+      "generatedAt": "2026-11-28T22:20:50.599Z"
+    },
+    "ar/parent.q8.opt.yes": {
+      "hash": "48cfda965c94ee99",
+      "text": "نعم",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 3,
+      "generatedAt": "2026-11-28T22:20:50.794Z"
+    },
+    "ar/parent.q8.text": {
+      "hash": "165a7582c14848cb",
+      "text": "هل أصيب طفلكم كثيرًا بالتهابات الأذن، أو هل لديه مشكلة في السمع؟",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 64,
+      "generatedAt": "2026-11-28T22:20:50.399Z"
+    },
+    "ar/parent.q9.opt.bit": {
+      "hash": "0743247c614c5938",
+      "text": "قلق قليلًا",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 10,
+      "generatedAt": "2026-11-28T22:20:52.111Z"
+    },
+    "ar/parent.q9.opt.not": {
+      "hash": "dd0bde2ba7d905cf",
+      "text": "لا قلق",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 6,
+      "generatedAt": "2026-11-28T22:20:51.847Z"
+    },
+    "ar/parent.q9.opt.very": {
+      "hash": "cf33db7f0f13d12d",
+      "text": "قلق كثيرًا",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 10,
+      "generatedAt": "2026-11-28T22:20:52.392Z"
+    },
+    "ar/parent.q9.text": {
+      "hash": "2eaac54cd2568ddf",
+      "text": "هل أنتم قلقون بشأن كلام طفلكم أو فهمه؟",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 38,
+      "generatedAt": "2026-11-28T22:20:51.617Z"
+    },
+    "ar/parent.thanks": {
+      "hash": "b5dfda4bc63cb8fb",
+      "text": "سيتحدث معكم فريق الروضة.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 24,
+      "generatedAt": "2026-11-28T22:20:33.456Z"
+    },
+    "ar/parent.tip1": {
+      "hash": "d6c82fb262f1f800",
+      "text": "تحدثوا مع طفلكم باللغة التي تتقنونها أكثر. هذا يساعد في تعلم الألمانية أيضًا.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 77,
+      "generatedAt": "2026-11-28T22:20:34.574Z"
+    },
+    "ar/parent.tip2": {
+      "hash": "f292cbf583549a59",
+      "text": "انظروا معًا إلى كتب الصور. دعوا طفلكم يشير إلى الأشياء ويسمّيها.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 64,
+      "generatedAt": "2026-11-28T22:20:35.358Z"
+    },
+    "de/coaching.w1.explanation": {
+      "hash": "6a9b9d8512aa372d",
+      "text": "Spielen Sie, was Ihr Kind aussucht. Sprechen Sie in kurzen Sätzen über das, was es tut. Warten Sie und geben Sie Zeit zum Antworten. Mehr kommentieren, weniger fragen.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 167,
+      "generatedAt": "2026-11-28T22:21:53.351Z"
+    },
+    "de/coaching.w1.mission": {
+      "hash": "9ad8e8a8aa59d4a8",
+      "text": "Heute: 5 Minuten spielen und nur kommentieren, keine Fragen.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 60,
+      "generatedAt": "2026-11-28T22:21:53.964Z"
+    },
+    "de/coaching.w1.strategy": {
+      "hash": "82ef70a7fe14e231",
+      "text": "Folgen Sie Ihrem Kind",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 21,
+      "generatedAt": "2026-11-28T22:21:52.085Z"
+    },
+    "de/coaching.w2.explanation": {
+      "hash": "9014736a4b1fd452",
+      "text": "Wenn Ihr Kind etwas sagt, wiederholen Sie es richtig und fügen ein Wort hinzu: „Auto!“ wird zu „Ja, ein rotes Auto.“ Bitten Sie Ihr Kind nicht, es nachzusprechen.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 162,
+      "generatedAt": "2026-11-28T22:21:55.636Z"
+    },
+    "de/coaching.w2.mission": {
+      "hash": "8eeb0b62934487ec",
+      "text": "Heute: Erweitern Sie fünf Sätze Ihres Kindes.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 45,
+      "generatedAt": "2026-11-28T22:21:56.167Z"
+    },
+    "de/coaching.w2.strategy": {
+      "hash": "c1757d98df587947",
+      "text": "Ein Wort dazu",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 13,
+      "generatedAt": "2026-11-28T22:21:54.304Z"
+    },
+    "de/letter_more_german": {
+      "hash": "f85a0e8754f13fe7",
+      "text": "Liebe Eltern, wir haben in der Kita mit Ihrem Kind ein Sprachspiel gemacht. Ihr Kind lernt gerade Deutsch. Das ist bei Kindern mit zwei Sprachen ganz normal. Ihre Antworten zeigen: In Ihrer Familiensprache entwickelt sich Ihr Kind gut. Sprechen Sie zu Hause weiter Ihre Familiensprache; das hilft auch beim Deutschlernen. Die Kita unterstützt Ihr Kind beim Deutschlernen, zum Beispiel im Vorkurs Deutsch. Wir schauen in etwa 6 Monaten noch einmal. Das ist ein Screening, keine Diagnose. Wenn Sie sich Sorgen machen, sprechen Sie mit uns.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 537,
+      "generatedAt": "2026-11-28T22:21:49.967Z"
+    },
+    "de/letter_on_track": {
+      "hash": "cc89d8e453989ca3",
+      "text": "Liebe Eltern, wir haben in der Kita mit Ihrem Kind ein Sprachspiel gemacht. Alles im Rahmen. Gemeinsam lesen, erzählen und spielen hilft jeder Sprachentwicklung. Das ist ein Screening, keine Diagnose. Wenn Sie sich Sorgen machen, sprechen Sie mit uns.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 251,
+      "generatedAt": "2026-11-28T22:21:51.777Z"
+    },
+    "de/letter_recheck": {
+      "hash": "ed5f61683cf7addb",
+      "text": "Liebe Eltern, wir haben in der Kita mit Ihrem Kind ein Sprachspiel gemacht. Einige Aufgaben waren für Ihr Kind noch etwas schwierig. Das kann viele Gründe haben. Wir wiederholen das Spiel in etwa 3 Monaten und achten bis dahin genau auf die Sprache. Wenn Sie sich Sorgen machen, sprechen Sie gern mit uns oder mit Ihrer Kinderärztin. Das ist ein Screening, keine Diagnose. Wenn Sie sich Sorgen machen, sprechen Sie mit uns.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 423,
+      "generatedAt": "2026-11-28T22:21:46.444Z"
+    },
+    "de/letter_refer": {
+      "hash": "79347654bb25d8e2",
+      "text": "Liebe Eltern, wir haben in der Kita mit Ihrem Kind ein Sprachspiel gemacht. Einige Aufgaben fielen Ihrem Kind schwerer als den meisten Kindern im gleichen Alter. Das ist keine Diagnose. Aber eine Fachperson sollte sich die Sprache Ihres Kindes genauer ansehen. Bitte vereinbaren Sie einen Termin bei Ihrer Kinderärztin oder Ihrem Kinderarzt und nehmen Sie diesen Brief und das Blatt für die Ärztin mit. Sprachtherapie, also Logopädie, zahlt die Krankenkasse, wenn die Ärztin sie verschreibt. Bei Fragen sprechen Sie mich gern an. Das ist ein Screening, keine Diagnose. Wenn Sie sich Sorgen machen, sprechen Sie mit uns.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 619,
+      "generatedAt": "2026-11-28T22:21:38.117Z"
+    },
+    "de/letter_refer_multi": {
+      "hash": "1ef9e2c3919410dd",
+      "text": "Liebe Eltern, wir haben in der Kita mit Ihrem Kind ein Sprachspiel gemacht. Einige Aufgaben fielen Ihrem Kind schwerer als den meisten Kindern im gleichen Alter. Ihre Antworten zeigen: Das betrifft nicht nur Deutsch, sondern auch Ihre Familiensprache. Das ist keine Diagnose. Aber eine Fachperson sollte sich die Sprache Ihres Kindes genauer ansehen. Bitte vereinbaren Sie einen Termin bei Ihrer Kinderärztin oder Ihrem Kinderarzt und nehmen Sie diesen Brief und das Blatt für die Ärztin mit. Sprachtherapie, also Logopädie, zahlt die Krankenkasse, wenn die Ärztin sie verschreibt. Sprechen Sie zu Hause weiter Ihre Familiensprache. Das hilft auch beim Deutschlernen. Bei Fragen sprechen Sie mich gern an. Das ist ein Screening, keine Diagnose. Wenn Sie sich Sorgen machen, sprechen Sie mit uns.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 795,
+      "generatedAt": "2026-11-28T22:21:43.163Z"
+    },
+    "de/parent.homeLanguageHint": {
+      "hash": "1fb0ad0bbecf1271",
+      "text": "„Familiensprache“ ist die Sprache, die Sie am meisten mit Ihrem Kind sprechen.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 78,
+      "generatedAt": "2026-11-28T22:21:13.645Z"
+    },
+    "de/parent.intro": {
+      "hash": "56ff8f3742785e3d",
+      "text": "Ihre Kita nutzt ein kurzes Sprachspiel. Diese 10 Fragen zur Sprache Ihres Kindes zu Hause helfen uns, Ihr Kind besser zu verstehen. Es dauert etwa 5 Minuten. Ihre Antworten bleiben in der Kita.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 193,
+      "generatedAt": "2026-11-28T22:21:12.996Z"
+    },
+    "de/parent.introTitle": {
+      "hash": "ec90387a3645a07a",
+      "text": "Hallo! Ein paar Fragen zu Ihr Kind",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 34,
+      "generatedAt": "2026-11-28T22:21:11.526Z"
+    },
+    "de/parent.q1.opt.after_24m": {
+      "hash": "d239fe2b6e5f6316",
+      "text": "Nach 2 Jahren",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 13,
+      "generatedAt": "2026-11-28T22:21:17.755Z"
+    },
+    "de/parent.q1.opt.before_12m": {
+      "hash": "60daa81cbc3e7baf",
+      "text": "Vor 1 Jahr",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 10,
+      "generatedAt": "2026-11-28T22:21:16.505Z"
+    },
+    "de/parent.q1.opt.dont_know": {
+      "hash": "297f7c9ba2d67e20",
+      "text": "Weiß ich nicht",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 14,
+      "generatedAt": "2026-11-28T22:21:18.044Z"
+    },
+    "de/parent.q1.opt.m12_18": {
+      "hash": "45fdadf617a34370",
+      "text": "Mit 1 bis 1½ Jahren",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 19,
+      "generatedAt": "2026-11-28T22:21:16.954Z"
+    },
+    "de/parent.q1.opt.m18_24": {
+      "hash": "c93ad9d6f04f84a5",
+      "text": "Mit 1½ bis 2 Jahren",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 19,
+      "generatedAt": "2026-11-28T22:21:17.440Z"
+    },
+    "de/parent.q1.text": {
+      "hash": "391c6b46ccf46813",
+      "text": "Wann hat Ihr Kind die ersten Wörter gesagt, in irgendeiner Sprache?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 67,
+      "generatedAt": "2026-11-28T22:21:16.195Z"
+    },
+    "de/parent.q10.opt.current": {
+      "hash": "c01cba38eb65dd27",
+      "text": "Ja, gerade jetzt",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 16,
+      "generatedAt": "2026-11-28T22:21:33.945Z"
+    },
+    "de/parent.q10.opt.never": {
+      "hash": "8ce10da8e80dfd96",
+      "text": "Nie",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 3,
+      "generatedAt": "2026-11-28T22:21:33.646Z"
+    },
+    "de/parent.q10.opt.past": {
+      "hash": "fb8f1bcd85d8eee4",
+      "text": "Ja, früher",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 10,
+      "generatedAt": "2026-11-28T22:21:34.246Z"
+    },
+    "de/parent.q10.text": {
+      "hash": "374936e61bec1d63",
+      "text": "War Ihr Kind schon einmal bei einer Logopädin oder einem Logopäden?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 67,
+      "generatedAt": "2026-11-28T22:21:33.418Z"
+    },
+    "de/parent.q2.opt.after_30m": {
+      "hash": "463c7097ae00b9d5",
+      "text": "Nach 2½ Jahren",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 14,
+      "generatedAt": "2026-11-28T22:21:20.097Z"
+    },
+    "de/parent.q2.opt.before_24m": {
+      "hash": "df2b16b84778b0d5",
+      "text": "Vor 2 Jahren",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 12,
+      "generatedAt": "2026-11-28T22:21:19.071Z"
+    },
+    "de/parent.q2.opt.dont_know": {
+      "hash": "297f7c9ba2d67e20",
+      "text": "Weiß ich nicht",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 14,
+      "generatedAt": "2026-11-28T22:21:20.858Z"
+    },
+    "de/parent.q2.opt.m24_30": {
+      "hash": "d86d88de144e438c",
+      "text": "Mit 2 bis 2½ Jahren",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 19,
+      "generatedAt": "2026-11-28T22:21:19.591Z"
+    },
+    "de/parent.q2.opt.not_yet": {
+      "hash": "8c673d21dbd7ed2a",
+      "text": "Noch nicht",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 10,
+      "generatedAt": "2026-11-28T22:21:20.350Z"
+    },
+    "de/parent.q2.text": {
+      "hash": "bfbce6b31c874f19",
+      "text": "Wann hat Ihr Kind zum ersten Mal zwei Wörter verbunden, z. B. „mehr Milch“?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 75,
+      "generatedAt": "2026-11-28T22:21:18.759Z"
+    },
+    "de/parent.q3.opt.bit_less": {
+      "hash": "a71183f0f5b3b592",
+      "text": "Etwas weniger",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 13,
+      "generatedAt": "2026-11-28T22:21:22.398Z"
+    },
+    "de/parent.q3.opt.dont_know": {
+      "hash": "297f7c9ba2d67e20",
+      "text": "Weiß ich nicht",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 14,
+      "generatedAt": "2026-11-28T22:21:22.916Z"
+    },
+    "de/parent.q3.opt.much_less": {
+      "hash": "10a7900d65530193",
+      "text": "Viel weniger",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 12,
+      "generatedAt": "2026-11-28T22:21:22.648Z"
+    },
+    "de/parent.q3.opt.same_or_better": {
+      "hash": "cc64a8df93ef8029",
+      "text": "Gleich gut oder besser",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 22,
+      "generatedAt": "2026-11-28T22:21:22.029Z"
+    },
+    "de/parent.q3.text": {
+      "hash": "5370db86dfc05f7c",
+      "text": "Wie spricht Ihr Kind im Vergleich zu gleichaltrigen Kindern, die Ihre Familiensprache sprechen?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 95,
+      "generatedAt": "2026-11-28T22:21:21.675Z"
+    },
+    "de/parent.q4.opt.dont_know": {
+      "hash": "297f7c9ba2d67e20",
+      "text": "Weiß ich nicht",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 14,
+      "generatedAt": "2026-11-28T22:21:24.537Z"
+    },
+    "de/parent.q4.opt.mostly": {
+      "hash": "0d7cac60744a172b",
+      "text": "Meistens",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 8,
+      "generatedAt": "2026-11-28T22:21:23.801Z"
+    },
+    "de/parent.q4.opt.rarely": {
+      "hash": "d1cf5b35084ba151",
+      "text": "Selten",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 6,
+      "generatedAt": "2026-11-28T22:21:24.278Z"
+    },
+    "de/parent.q4.opt.sometimes": {
+      "hash": "7c1384013dcd4c79",
+      "text": "Manchmal",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 8,
+      "generatedAt": "2026-11-28T22:21:24.029Z"
+    },
+    "de/parent.q4.text": {
+      "hash": "07d854f47dbdf943",
+      "text": "Verstehen Menschen außerhalb der Familie Ihr Kind in Ihrer Familiensprache?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 75,
+      "generatedAt": "2026-11-28T22:21:23.554Z"
+    },
+    "de/parent.q5.opt.dont_know": {
+      "hash": "297f7c9ba2d67e20",
+      "text": "Weiß ich nicht",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 14,
+      "generatedAt": "2026-11-28T22:21:26.480Z"
+    },
+    "de/parent.q5.opt.easily": {
+      "hash": "4afa0c172299782a",
+      "text": "Ganz leicht",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 11,
+      "generatedAt": "2026-11-28T22:21:25.717Z"
+    },
+    "de/parent.q5.opt.often_not": {
+      "hash": "8e2060a731c10daa",
+      "text": "Oft nicht",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 9,
+      "generatedAt": "2026-11-28T22:21:26.208Z"
+    },
+    "de/parent.q5.opt.sometimes": {
+      "hash": "7c1384013dcd4c79",
+      "text": "Manchmal",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 8,
+      "generatedAt": "2026-11-28T22:21:25.949Z"
+    },
+    "de/parent.q5.text": {
+      "hash": "4009a0ea5c658487",
+      "text": "Versteht Ihr Kind Sie in Ihrer Familiensprache ohne Gesten, z. B. „Hol deine Schuhe aus dem Schlafzimmer“?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 106,
+      "generatedAt": "2026-11-28T22:21:25.422Z"
+    },
+    "de/parent.q6.opt.dont_know": {
+      "hash": "297f7c9ba2d67e20",
+      "text": "Weiß ich nicht",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 14,
+      "generatedAt": "2026-11-28T22:21:28.196Z"
+    },
+    "de/parent.q6.opt.hardly": {
+      "hash": "6dfb3f160e927286",
+      "text": "Kaum",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 4,
+      "generatedAt": "2026-11-28T22:21:27.912Z"
+    },
+    "de/parent.q6.opt.sentences": {
+      "hash": "370c032a4bae2562",
+      "text": "Ja, in Sätzen",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 13,
+      "generatedAt": "2026-11-28T22:21:27.411Z"
+    },
+    "de/parent.q6.opt.short_phrases": {
+      "hash": "e8cfb89b6b44a01a",
+      "text": "In kurzen Stücken",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 17,
+      "generatedAt": "2026-11-28T22:21:27.690Z"
+    },
+    "de/parent.q6.text": {
+      "hash": "ced93a84288564dd",
+      "text": "Erzählt Ihr Kind, was am Tag passiert ist, in irgendeiner Sprache?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 66,
+      "generatedAt": "2026-11-28T22:21:27.130Z"
+    },
+    "de/parent.q7.opt.dont_know": {
+      "hash": "297f7c9ba2d67e20",
+      "text": "Weiß ich nicht",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 14,
+      "generatedAt": "2026-11-28T22:21:29.602Z"
+    },
+    "de/parent.q7.opt.no": {
+      "hash": "fc39c28d741cb627",
+      "text": "Nein",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 4,
+      "generatedAt": "2026-11-28T22:21:29.119Z"
+    },
+    "de/parent.q7.opt.yes": {
+      "hash": "25bb6bb2eec57e61",
+      "text": "Ja",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 2,
+      "generatedAt": "2026-11-28T22:21:29.303Z"
+    },
+    "de/parent.q7.text": {
+      "hash": "fbee2aec9ba59077",
+      "text": "Hatte jemand in der engen Familie Schwierigkeiten beim Sprechen-, Lesen- oder Schreibenlernen?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 94,
+      "generatedAt": "2026-11-28T22:21:28.911Z"
+    },
+    "de/parent.q8.opt.dont_know": {
+      "hash": "297f7c9ba2d67e20",
+      "text": "Weiß ich nicht",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 14,
+      "generatedAt": "2026-11-28T22:21:30.818Z"
+    },
+    "de/parent.q8.opt.no": {
+      "hash": "fc39c28d741cb627",
+      "text": "Nein",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 4,
+      "generatedAt": "2026-11-28T22:21:30.327Z"
+    },
+    "de/parent.q8.opt.yes": {
+      "hash": "25bb6bb2eec57e61",
+      "text": "Ja",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 2,
+      "generatedAt": "2026-11-28T22:21:30.543Z"
+    },
+    "de/parent.q8.text": {
+      "hash": "829c7dbe180e9a5e",
+      "text": "Hatte Ihr Kind oft Ohrenentzündungen oder ein Hörproblem?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 57,
+      "generatedAt": "2026-11-28T22:21:30.122Z"
+    },
+    "de/parent.q9.opt.bit": {
+      "hash": "4f89f9557d722614",
+      "text": "Ein bisschen",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 12,
+      "generatedAt": "2026-11-28T22:21:32.400Z"
+    },
+    "de/parent.q9.opt.not": {
+      "hash": "2e7a4f5c8ff3a6e3",
+      "text": "Keine Sorgen",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 12,
+      "generatedAt": "2026-11-28T22:21:32.056Z"
+    },
+    "de/parent.q9.opt.very": {
+      "hash": "138235472b1021e5",
+      "text": "Große Sorgen",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 12,
+      "generatedAt": "2026-11-28T22:21:32.777Z"
+    },
+    "de/parent.q9.text": {
+      "hash": "d22fe8e4233dcef0",
+      "text": "Machen Sie sich Sorgen, wie Ihr Kind spricht oder versteht?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 59,
+      "generatedAt": "2026-11-28T22:21:31.417Z"
+    },
+    "de/parent.thanks": {
+      "hash": "f1198a12346e0819",
+      "text": "Ihre Erzieherin spricht mit Ihnen.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 34,
+      "generatedAt": "2026-11-28T22:21:14.074Z"
+    },
+    "de/parent.tip1": {
+      "hash": "6b594f8c6c5f5646",
+      "text": "Sprechen Sie mit Ihrem Kind in der Sprache, die Sie am besten können. Das hilft auch beim Deutsch.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 98,
+      "generatedAt": "2026-11-28T22:21:14.822Z"
+    },
+    "de/parent.tip2": {
+      "hash": "e65d5f40a6f4b589",
+      "text": "Schauen Sie zusammen Bilderbücher an. Lassen Sie Ihr Kind zeigen und Dinge benennen.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 84,
+      "generatedAt": "2026-11-28T22:21:15.581Z"
+    },
+    "en/letter_refer": {
+      "hash": "f44e9ead09cf8885",
+      "text": "Dear parents, at Kita we played a language game with your child. Some tasks were harder for your child than for most children of the same age. This is not a diagnosis. But a specialist should take a closer look at your child's language. Please make an appointment with your pediatrician and bring this letter and the page for the doctor. Health insurance pays for speech therapy, called Logopädie, when the doctor prescribes it. If you have questions, please talk to me. This is a screening, not a diagnosis. If you are worried, please talk to us.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 547,
+      "generatedAt": "2026-11-28T22:23:35.612Z"
+    },
+    "en/letter_refer_multi": {
+      "hash": "46729b7bf0392c7d",
+      "text": "Dear parents, at Kita we played a language game with your child. Some tasks were harder for your child than for most children of the same age. Your answers show that this is not only about German but also about your home language. This is not a diagnosis. But a specialist should take a closer look at your child's language. Please make an appointment with your pediatrician and bring this letter and the page for the doctor. Health insurance pays for speech therapy, called Logopädie, when the doctor prescribes it. Keep speaking your home language at home. It helps with German too. If you have questions, please talk to me. This is a screening, not a diagnosis. If you are worried, please talk to us.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 703,
+      "generatedAt": "2026-11-28T22:23:39.615Z"
+    },
+    "en/parent.homeLanguageHint": {
+      "hash": "6b5c5fa38311f846",
+      "text": "\"Home language\" means the language you speak most with your child.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 66,
+      "generatedAt": "2026-11-28T22:22:41.248Z"
+    },
+    "en/parent.intro": {
+      "hash": "161b5f9f7eeebe1c",
+      "text": "Your Kita uses a short language game. These 10 questions about your child's language at home help us understand your child better. It takes about 5 minutes. Your answers stay with the Kita.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 189,
+      "generatedAt": "2026-11-28T22:22:40.687Z"
+    },
+    "en/parent.introTitle": {
+      "hash": "c0bd105a51cc1744",
+      "text": "Hello! A few questions about your child",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 39,
+      "generatedAt": "2026-11-28T22:22:39.452Z"
+    },
+    "en/parent.q1.opt.after_24m": {
+      "hash": "dc6d765af113e8c7",
+      "text": "After 2 years",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 13,
+      "generatedAt": "2026-11-28T22:22:45.157Z"
+    },
+    "en/parent.q1.opt.before_12m": {
+      "hash": "06cf1e907a49a6b4",
+      "text": "Before 1 year",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 13,
+      "generatedAt": "2026-11-28T22:22:43.869Z"
+    },
+    "en/parent.q1.opt.dont_know": {
+      "hash": "290466b71d6aab0f",
+      "text": "I don't know",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 12,
+      "generatedAt": "2026-11-28T22:22:45.447Z"
+    },
+    "en/parent.q1.opt.m12_18": {
+      "hash": "07cba61aa747e255",
+      "text": "1 to 1½ years",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 13,
+      "generatedAt": "2026-11-28T22:22:44.302Z"
+    },
+    "en/parent.q1.opt.m18_24": {
+      "hash": "3f33eb909efb013e",
+      "text": "1½ to 2 years",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 13,
+      "generatedAt": "2026-11-28T22:22:44.789Z"
+    },
+    "en/parent.q1.text": {
+      "hash": "0bd1126dc55b4299",
+      "text": "When did your child say their first words, in any language?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 59,
+      "generatedAt": "2026-11-28T22:22:43.559Z"
+    },
+    "en/parent.q10.opt.current": {
+      "hash": "f2019951302fff29",
+      "text": "Yes, right now",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 14,
+      "generatedAt": "2026-11-28T22:23:31.772Z"
+    },
+    "en/parent.q10.opt.never": {
+      "hash": "c2074841a9545bb7",
+      "text": "Never",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 5,
+      "generatedAt": "2026-11-28T22:23:31.479Z"
+    },
+    "en/parent.q10.opt.past": {
+      "hash": "7a9c5b0c98999193",
+      "text": "Yes, in the past",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 16,
+      "generatedAt": "2026-11-28T22:23:32.111Z"
+    },
+    "en/parent.q10.text": {
+      "hash": "cc09ff66d5aaedca",
+      "text": "Has your child ever seen a speech therapist?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 44,
+      "generatedAt": "2026-11-28T22:23:31.273Z"
+    },
+    "en/parent.q2.opt.after_30m": {
+      "hash": "08c4993ff7e3f78a",
+      "text": "After 2½ years",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 14,
+      "generatedAt": "2026-11-28T22:22:47.271Z"
+    },
+    "en/parent.q2.opt.before_24m": {
+      "hash": "336e264751bf046e",
+      "text": "Before 2 years",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 14,
+      "generatedAt": "2026-11-28T22:22:46.405Z"
+    },
+    "en/parent.q2.opt.dont_know": {
+      "hash": "290466b71d6aab0f",
+      "text": "I don't know",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 12,
+      "generatedAt": "2026-11-28T22:22:47.851Z"
+    },
+    "en/parent.q2.opt.m24_30": {
+      "hash": "91c69e8e42256bf1",
+      "text": "2 to 2½ years",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 13,
+      "generatedAt": "2026-11-28T22:22:46.846Z"
+    },
+    "en/parent.q2.opt.not_yet": {
+      "hash": "e7d4b3e855b69d7b",
+      "text": "Not yet",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 7,
+      "generatedAt": "2026-11-28T22:22:47.552Z"
+    },
+    "en/parent.q2.text": {
+      "hash": "647a50a47128bb63",
+      "text": "When did your child first put two words together, like \"more milk\"?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 67,
+      "generatedAt": "2026-11-28T22:22:46.115Z"
+    },
+    "en/parent.q3.opt.bit_less": {
+      "hash": "e80b3897924f59e7",
+      "text": "A bit less",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 10,
+      "generatedAt": "2026-11-28T22:22:49.123Z"
+    },
+    "en/parent.q3.opt.dont_know": {
+      "hash": "290466b71d6aab0f",
+      "text": "I don't know",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 12,
+      "generatedAt": "2026-11-28T22:22:49.731Z"
+    },
+    "en/parent.q3.opt.much_less": {
+      "hash": "b402acbff11853cd",
+      "text": "Much less",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 9,
+      "generatedAt": "2026-11-28T22:22:49.463Z"
+    },
+    "en/parent.q3.opt.same_or_better": {
+      "hash": "4b32a431081837f7",
+      "text": "The same or better",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 18,
+      "generatedAt": "2026-11-28T22:22:48.776Z"
+    },
+    "en/parent.q3.text": {
+      "hash": "a9a08857297a9b4f",
+      "text": "Compared with children of the same age who speak your home language, how does your child speak?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 95,
+      "generatedAt": "2026-11-28T22:22:48.486Z"
+    },
+    "en/parent.q4.opt.dont_know": {
+      "hash": "290466b71d6aab0f",
+      "text": "I don't know",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 12,
+      "generatedAt": "2026-11-28T22:22:51.862Z"
+    },
+    "en/parent.q4.opt.mostly": {
+      "hash": "1b2c7cc1fd9b3b38",
+      "text": "Mostly",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 6,
+      "generatedAt": "2026-11-28T22:22:50.767Z"
+    },
+    "en/parent.q4.opt.rarely": {
+      "hash": "6c15d8af7fafdfcc",
+      "text": "Rarely",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 6,
+      "generatedAt": "2026-11-28T22:22:51.270Z"
+    },
+    "en/parent.q4.opt.sometimes": {
+      "hash": "9cd4f38734b09bcd",
+      "text": "Sometimes",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 9,
+      "generatedAt": "2026-11-28T22:22:51.053Z"
+    },
+    "en/parent.q4.text": {
+      "hash": "1111b0781ffc160a",
+      "text": "Do people outside the family understand your child in your home language?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 73,
+      "generatedAt": "2026-11-28T22:22:50.411Z"
+    },
+    "en/parent.q5.opt.dont_know": {
+      "hash": "290466b71d6aab0f",
+      "text": "I don't know",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 12,
+      "generatedAt": "2026-11-28T22:22:53.681Z"
+    },
+    "en/parent.q5.opt.easily": {
+      "hash": "ab59edde94d81471",
+      "text": "Easily",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 6,
+      "generatedAt": "2026-11-28T22:22:52.903Z"
+    },
+    "en/parent.q5.opt.often_not": {
+      "hash": "c6010e483e6812e9",
+      "text": "Often not",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 9,
+      "generatedAt": "2026-11-28T22:22:53.416Z"
+    },
+    "en/parent.q5.opt.sometimes": {
+      "hash": "9cd4f38734b09bcd",
+      "text": "Sometimes",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 9,
+      "generatedAt": "2026-11-28T22:22:53.162Z"
+    },
+    "en/parent.q5.text": {
+      "hash": "2d573a77ebe1ab31",
+      "text": "Does your child understand you in your home language without gestures, e.g. \"Bring your shoes from the bedroom\"?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 112,
+      "generatedAt": "2026-11-28T22:22:52.696Z"
+    },
+    "en/parent.q6.opt.dont_know": {
+      "hash": "290466b71d6aab0f",
+      "text": "I don't know",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 12,
+      "generatedAt": "2026-11-28T22:23:26.767Z"
+    },
+    "en/parent.q6.opt.hardly": {
+      "hash": "61dbd31d39fef36c",
+      "text": "Hardly",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 6,
+      "generatedAt": "2026-11-28T22:23:26.500Z"
+    },
+    "en/parent.q6.opt.sentences": {
+      "hash": "19f641d0e3b101bd",
+      "text": "Yes, in sentences",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 17,
+      "generatedAt": "2026-11-28T22:23:26.267Z"
+    },
+    "en/parent.q6.opt.short_phrases": {
+      "hash": "ddaf5ac4e91517f6",
+      "text": "In short phrases",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 16,
+      "generatedAt": "2026-11-28T22:22:54.506Z"
+    },
+    "en/parent.q6.text": {
+      "hash": "3fb86ef722e294b5",
+      "text": "Does your child tell you what happened during the day, in any language?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 71,
+      "generatedAt": "2026-11-28T22:22:54.249Z"
+    },
+    "en/parent.q7.opt.dont_know": {
+      "hash": "290466b71d6aab0f",
+      "text": "I don't know",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 12,
+      "generatedAt": "2026-11-28T22:23:28.294Z"
+    },
+    "en/parent.q7.opt.no": {
+      "hash": "92197739994ca865",
+      "text": "No",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 2,
+      "generatedAt": "2026-11-28T22:23:27.682Z"
+    },
+    "en/parent.q7.opt.yes": {
+      "hash": "207fb4b9450277aa",
+      "text": "Yes",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 3,
+      "generatedAt": "2026-11-28T22:23:27.930Z"
+    },
+    "en/parent.q7.text": {
+      "hash": "7da047c1f0b446b7",
+      "text": "Has anyone in the close family had difficulties learning to talk, read or write?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 80,
+      "generatedAt": "2026-11-28T22:23:27.431Z"
+    },
+    "en/parent.q8.opt.dont_know": {
+      "hash": "290466b71d6aab0f",
+      "text": "I don't know",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 12,
+      "generatedAt": "2026-11-28T22:23:29.527Z"
+    },
+    "en/parent.q8.opt.no": {
+      "hash": "92197739994ca865",
+      "text": "No",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 2,
+      "generatedAt": "2026-11-28T22:23:29.029Z"
+    },
+    "en/parent.q8.opt.yes": {
+      "hash": "207fb4b9450277aa",
+      "text": "Yes",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 3,
+      "generatedAt": "2026-11-28T22:23:29.198Z"
+    },
+    "en/parent.q8.text": {
+      "hash": "8492b3c61ac4b7b8",
+      "text": "Has your child often had ear infections or a hearing problem?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 61,
+      "generatedAt": "2026-11-28T22:23:28.837Z"
+    },
+    "en/parent.q9.opt.bit": {
+      "hash": "9161f9842e2af39f",
+      "text": "A bit worried",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 13,
+      "generatedAt": "2026-11-28T22:23:30.615Z"
+    },
+    "en/parent.q9.opt.not": {
+      "hash": "325397025414ecb2",
+      "text": "Not worried",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 11,
+      "generatedAt": "2026-11-28T22:23:30.352Z"
+    },
+    "en/parent.q9.opt.very": {
+      "hash": "fadae99604263163",
+      "text": "Very worried",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 12,
+      "generatedAt": "2026-11-28T22:23:30.871Z"
+    },
+    "en/parent.q9.text": {
+      "hash": "4ca31e43a6f202e6",
+      "text": "Are you worried about how your child speaks or understands?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 59,
+      "generatedAt": "2026-11-28T22:23:30.095Z"
+    },
+    "en/parent.thanks": {
+      "hash": "db4c7384c269cb91",
+      "text": "Your teacher will talk with you.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 32,
+      "generatedAt": "2026-11-28T22:22:41.667Z"
+    },
+    "en/parent.tip1": {
+      "hash": "baf10e22985f9074",
+      "text": "Talk with your child in the language you know best. It helps German too.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 72,
+      "generatedAt": "2026-11-28T22:22:42.276Z"
+    },
+    "en/parent.tip2": {
+      "hash": "2cd8da2750ee1920",
+      "text": "Look at picture books together and let your child point and name things.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 72,
+      "generatedAt": "2026-11-28T22:22:42.879Z"
+    },
+    "stimuli/comp/c0": {
+      "hash": "1a3b57d5aa03f470",
+      "text": "Zeig mir den Apfel.",
+      "provider": "elevenlabs",
+      "model": "eleven_multilingual_v2",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 19,
+      "generatedAt": "2026-11-28T22:19:48.627Z"
+    },
+    "stimuli/comp/c1": {
+      "hash": "c9bb79fc17740940",
+      "text": "Die Katze ist unter dem Stuhl.",
+      "provider": "elevenlabs",
+      "model": "eleven_multilingual_v2",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 30,
+      "generatedAt": "2026-11-28T22:19:48.875Z"
+    },
+    "stimuli/comp/c2": {
+      "hash": "e57868ac96fc151d",
+      "text": "Der Junge hat keinen Hut.",
+      "provider": "elevenlabs",
+      "model": "eleven_multilingual_v2",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 25,
+      "generatedAt": "2026-11-28T22:19:49.046Z"
+    },
+    "stimuli/comp/c3": {
+      "hash": "370a8e3221cb9992",
+      "text": "Der Hund ist größer als die Katze.",
+      "provider": "elevenlabs",
+      "model": "eleven_multilingual_v2",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 34,
+      "generatedAt": "2026-11-28T22:19:49.245Z"
+    },
+    "stimuli/comp/c4": {
+      "hash": "d0c84e01cbf4be33",
+      "text": "Das Mädchen gibt dem Jungen den Ball.",
+      "provider": "elevenlabs",
+      "model": "eleven_multilingual_v2",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 37,
+      "generatedAt": "2026-11-28T22:19:49.504Z"
+    },
+    "stimuli/comp/c5": {
+      "hash": "8a4376326ab08d3f",
+      "text": "Der Junge wird vom Mädchen geschoben.",
+      "provider": "elevenlabs",
+      "model": "eleven_multilingual_v2",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 37,
+      "generatedAt": "2026-11-28T22:19:49.761Z"
+    },
+    "stimuli/comp/c6": {
+      "hash": "7dce377f74d0b766",
+      "text": "Die Bälle sind rot.",
+      "provider": "elevenlabs",
+      "model": "eleven_multilingual_v2",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 19,
+      "generatedAt": "2026-11-28T22:19:49.935Z"
+    },
+    "stimuli/sr/sr0": {
+      "hash": "9dd57a3f071c8878",
+      "text": "Das ist ein Hund.",
+      "provider": "elevenlabs",
+      "model": "eleven_multilingual_v2",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 17,
+      "generatedAt": "2026-11-28T22:19:46.724Z"
+    },
+    "stimuli/sr/sr1": {
+      "hash": "c1ef4390f77b566b",
+      "text": "Der Junge spielt im Garten.",
+      "provider": "elevenlabs",
+      "model": "eleven_multilingual_v2",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 27,
+      "generatedAt": "2026-11-28T22:19:47.064Z"
+    },
+    "stimuli/sr/sr2": {
+      "hash": "4107257a80c383af",
+      "text": "Die Katze trinkt keine Milch.",
+      "provider": "elevenlabs",
+      "model": "eleven_multilingual_v2",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 29,
+      "generatedAt": "2026-11-28T22:19:47.401Z"
+    },
+    "stimuli/sr/sr3": {
+      "hash": "b7771b4a943c2aa0",
+      "text": "Mama hat den Kuchen gebacken.",
+      "provider": "elevenlabs",
+      "model": "eleven_multilingual_v2",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 29,
+      "generatedAt": "2026-11-28T22:19:47.637Z"
+    },
+    "stimuli/sr/sr4": {
+      "hash": "fcea329da0f383d2",
+      "text": "Wo hat der Hund den Ball versteckt?",
+      "provider": "elevenlabs",
+      "model": "eleven_multilingual_v2",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 35,
+      "generatedAt": "2026-11-28T22:19:47.901Z"
+    },
+    "stimuli/sr/sr5": {
+      "hash": "9bf661420334d027",
+      "text": "Ich weiß, dass der Vogel singen kann.",
+      "provider": "elevenlabs",
+      "model": "eleven_multilingual_v2",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 37,
+      "generatedAt": "2026-11-28T22:19:48.149Z"
+    },
+    "stimuli/sr/sr6": {
+      "hash": "e25dcefeb9f61046",
+      "text": "Der Ball wird von dem Mädchen geworfen.",
+      "provider": "elevenlabs",
+      "model": "eleven_multilingual_v2",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 39,
+      "generatedAt": "2026-11-28T22:19:48.394Z"
+    },
+    "tr/coaching.w1.explanation": {
+      "hash": "4632420ad8aa4198",
+      "text": "Çocuğunuzun seçtiği oyunu oynayın. Yaptıklarını kısa cümlelerle anlatın. Bekleyin ve cevap vermesi için zaman tanıyın. Daha çok yorum yapın, daha az soru sorun.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 160,
+      "generatedAt": "2026-11-28T22:20:27.398Z"
+    },
+    "tr/coaching.w1.mission": {
+      "hash": "68b849b2275f32a4",
+      "text": "Bugün: 5 dakika oyun oynayın ve sadece yorum yapın, soru sormayın.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 66,
+      "generatedAt": "2026-11-28T22:20:28.139Z"
+    },
+    "tr/coaching.w1.strategy": {
+      "hash": "6b5ef6b398920245",
+      "text": "Çocuğunuzu takip edin",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 21,
+      "generatedAt": "2026-11-28T22:20:26.216Z"
+    },
+    "tr/coaching.w2.explanation": {
+      "hash": "948e5fe4c35b1339",
+      "text": "Çocuğunuz bir şey söylediğinde onu doğru şekilde tekrarlayın ve bir kelime ekleyin: \"Araba!\" → \"Evet, kırmızı bir araba.\" Çocuğunuzdan tekrar etmesini istemeyin.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 161,
+      "generatedAt": "2026-11-28T22:20:29.689Z"
+    },
+    "tr/coaching.w2.mission": {
+      "hash": "d86e8b513996b135",
+      "text": "Bugün: Çocuğunuzun beş cümlesini genişletin.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 44,
+      "generatedAt": "2026-11-28T22:20:30.179Z"
+    },
+    "tr/coaching.w2.strategy": {
+      "hash": "8be62c9cf9c8e55d",
+      "text": "Bir kelime ekleyin",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 18,
+      "generatedAt": "2026-11-28T22:20:28.436Z"
+    },
+    "tr/letter_more_german": {
+      "hash": "0cf9bdf30791ed1a",
+      "text": "Sevgili veliler, Kreşte çocuğunuz ile bir dil oyunu oynadık. Çocuğunuz şu anda Almanca öğreniyor. Bu, iki dilli çocuklarda tamamen normaldir. Cevaplarınız şunu gösteriyor: çocuğunuz, Türkçe dilinde iyi gelişiyor. Evde Türkçe konuşmaya devam edin; bu, Almanca öğrenmeye de yardımcı olur. Kreş, çocuğunuzu Almanca öğrenirken destekleyecek, örneğin Vorkurs Deutsch (Almanca hazırlık kursu) ile. Yaklaşık 6 ay sonra tekrar bakacağız. Bu bir tarama, teşhis değildir. Endişeleriniz varsa bizimle konuşun.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 498,
+      "generatedAt": "2026-11-28T22:20:24.325Z"
+    },
+    "tr/letter_on_track": {
+      "hash": "efcad56499b54d7c",
+      "text": "Sevgili veliler, Kreşte çocuğunuz ile bir dil oyunu oynadık. Her şey yolunda görünüyor. Birlikte okumak, konuşmak ve oynamak her çocuğun dil gelişimine yardımcı olur. Bu bir tarama, teşhis değildir. Endişeleriniz varsa bizimle konuşun.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 235,
+      "generatedAt": "2026-11-28T22:20:25.920Z"
+    },
+    "tr/letter_recheck": {
+      "hash": "9109c532efb20c87",
+      "text": "Sevgili veliler, Kreşte çocuğunuz ile bir dil oyunu oynadık. Bazı görevler çocuğunuz için henüz biraz zordu. Bunun birçok nedeni olabilir. Oyunu yaklaşık 3 ay sonra tekrarlayacağız ve o zamana kadar dile dikkatle bakacağız. Endişeleriniz varsa bizimle veya çocuk doktorunuzla konuşun. Bu bir tarama, teşhis değildir. Endişeleriniz varsa bizimle konuşun.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 353,
+      "generatedAt": "2026-11-28T22:20:21.018Z"
+    },
+    "tr/letter_refer": {
+      "hash": "a29f907388dd43b7",
+      "text": "Sevgili veliler, Kreşte çocuğunuz ile bir dil oyunu oynadık. Bazı görevler çocuğunuz için, aynı yaştaki çoğu çocuğa göre daha zordu. Cevaplarınız şunu gösteriyor: Bu sadece Almancayla ilgili değil, Türkçe ile de ilgili. Bu bir teşhis değildir. Ancak bir uzmanın çocuğunuzun dilini daha yakından incelemesi gerekir. Lütfen çocuk doktorunuzdan randevu alın ve bu mektubu ve doktor için hazırlanan sayfayı yanınızda götürün. Doktor reçete yazarsa, dil ve konuşma terapisinin (Logopädie) ücretini sağlık sigortası öder. Evde Türkçe konuşmaya devam edin. Bu, Almanca öğrenmeye de yardımcı olur. Sorularınız olursa benimle konuşabilirsiniz. Bu bir tarama, teşhis değildir. Endişeleriniz varsa bizimle konuşun.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 703,
+      "generatedAt": "2026-11-28T22:20:18.387Z"
+    },
+    "tr/parent.homeLanguageHint": {
+      "hash": "0559752be7cd4fab",
+      "text": "\"Aile dili\", çocuğunuzla en çok konuştuğunuz dildir.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 52,
+      "generatedAt": "2026-11-28T22:19:52.635Z"
+    },
+    "tr/parent.intro": {
+      "hash": "4a348e2f2e4008c9",
+      "text": "Kreşiniz kısa bir dil oyunu kullanıyor. Çocuğunuzun evdeki dili hakkındaki bu 10 soru, çocuğunuzu daha iyi anlamamıza yardımcı olur. Yaklaşık 5 dakika sürer. Cevaplarınız kreşte kalır.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 184,
+      "generatedAt": "2026-11-28T22:19:51.961Z"
+    },
+    "tr/parent.introTitle": {
+      "hash": "ac688bc96efb16d2",
+      "text": "Merhaba! çocuğunuz hakkında birkaç soru",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 39,
+      "generatedAt": "2026-11-28T22:19:50.415Z"
+    },
+    "tr/parent.q1.opt.after_24m": {
+      "hash": "e4a1bdc83027113c",
+      "text": "2 yaşından sonra",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 16,
+      "generatedAt": "2026-11-28T22:19:56.911Z"
+    },
+    "tr/parent.q1.opt.before_12m": {
+      "hash": "891507aa09307525",
+      "text": "1 yaşından önce",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 15,
+      "generatedAt": "2026-11-28T22:19:55.438Z"
+    },
+    "tr/parent.q1.opt.dont_know": {
+      "hash": "5ad9ca0b91cafdfe",
+      "text": "Bilmiyorum",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 10,
+      "generatedAt": "2026-11-28T22:19:57.205Z"
+    },
+    "tr/parent.q1.opt.m12_18": {
+      "hash": "0bcfe7b00a5343e2",
+      "text": "1 ile 1,5 yaş arasında",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 22,
+      "generatedAt": "2026-11-28T22:19:56.018Z"
+    },
+    "tr/parent.q1.opt.m18_24": {
+      "hash": "5eeaa8a229dfa31f",
+      "text": "1,5 ile 2 yaş arasında",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 22,
+      "generatedAt": "2026-11-28T22:19:56.547Z"
+    },
+    "tr/parent.q1.text": {
+      "hash": "4c364e59bc4a7e21",
+      "text": "Çocuğunuz ilk kelimelerini ne zaman söyledi (herhangi bir dilde)?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 65,
+      "generatedAt": "2026-11-28T22:19:55.052Z"
+    },
+    "tr/parent.q10.opt.current": {
+      "hash": "c9a6e7c2d26e9951",
+      "text": "Evet, şu anda",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 13,
+      "generatedAt": "2026-11-28T22:20:12.716Z"
+    },
+    "tr/parent.q10.opt.never": {
+      "hash": "2159f63ac01ee970",
+      "text": "Hiç gitmedi",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 11,
+      "generatedAt": "2026-11-28T22:20:12.434Z"
+    },
+    "tr/parent.q10.opt.past": {
+      "hash": "f7e1e5d8378455b6",
+      "text": "Evet, daha önce",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 15,
+      "generatedAt": "2026-11-28T22:20:13.064Z"
+    },
+    "tr/parent.q10.text": {
+      "hash": "199fdd4363bdc05d",
+      "text": "Çocuğunuz daha önce bir dil ve konuşma terapistine (Logopäde) gitti mi?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 71,
+      "generatedAt": "2026-11-28T22:20:12.171Z"
+    },
+    "tr/parent.q2.opt.after_30m": {
+      "hash": "4e93fb79d6b83294",
+      "text": "2,5 yaşından sonra",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 18,
+      "generatedAt": "2026-11-28T22:19:59.115Z"
+    },
+    "tr/parent.q2.opt.before_24m": {
+      "hash": "6862526e5caab9f4",
+      "text": "2 yaşından önce",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 15,
+      "generatedAt": "2026-11-28T22:19:58.221Z"
+    },
+    "tr/parent.q2.opt.dont_know": {
+      "hash": "5ad9ca0b91cafdfe",
+      "text": "Bilmiyorum",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 10,
+      "generatedAt": "2026-11-28T22:19:59.621Z"
+    },
+    "tr/parent.q2.opt.m24_30": {
+      "hash": "c93fb3dc33ab9204",
+      "text": "2 ile 2,5 yaş arasında",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 22,
+      "generatedAt": "2026-11-28T22:19:58.688Z"
+    },
+    "tr/parent.q2.opt.not_yet": {
+      "hash": "d2da7d7ba41419f9",
+      "text": "Henüz değil",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 11,
+      "generatedAt": "2026-11-28T22:19:59.353Z"
+    },
+    "tr/parent.q2.text": {
+      "hash": "112ee6e00d59d83a",
+      "text": "Çocuğunuz ilk kez ne zaman iki kelimeyi birleştirdi, örneğin \"daha süt\"?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 72,
+      "generatedAt": "2026-11-28T22:19:57.898Z"
+    },
+    "tr/parent.q3.opt.bit_less": {
+      "hash": "0e740b57af47a145",
+      "text": "Biraz daha az",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 13,
+      "generatedAt": "2026-11-28T22:20:01.237Z"
+    },
+    "tr/parent.q3.opt.dont_know": {
+      "hash": "5ad9ca0b91cafdfe",
+      "text": "Bilmiyorum",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 10,
+      "generatedAt": "2026-11-28T22:20:01.767Z"
+    },
+    "tr/parent.q3.opt.much_less": {
+      "hash": "6ef7e165d170149b",
+      "text": "Çok daha az",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 11,
+      "generatedAt": "2026-11-28T22:20:01.497Z"
+    },
+    "tr/parent.q3.opt.same_or_better": {
+      "hash": "6094c5cf153f0ea5",
+      "text": "Aynı veya daha iyi",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 18,
+      "generatedAt": "2026-11-28T22:20:00.705Z"
+    },
+    "tr/parent.q3.text": {
+      "hash": "857d4abc0f072bdd",
+      "text": "Aile dilinizi konuşan aynı yaştaki çocuklarla karşılaştırıldığında çocuğunuz nasıl konuşuyor?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 93,
+      "generatedAt": "2026-11-28T22:20:00.348Z"
+    },
+    "tr/parent.q4.opt.dont_know": {
+      "hash": "5ad9ca0b91cafdfe",
+      "text": "Bilmiyorum",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 10,
+      "generatedAt": "2026-11-28T22:20:03.287Z"
+    },
+    "tr/parent.q4.opt.mostly": {
+      "hash": "83d253c01126b90a",
+      "text": "Çoğunlukla",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 10,
+      "generatedAt": "2026-11-28T22:20:02.604Z"
+    },
+    "tr/parent.q4.opt.rarely": {
+      "hash": "04ba679e4b156e83",
+      "text": "Nadiren",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 7,
+      "generatedAt": "2026-11-28T22:20:03.049Z"
+    },
+    "tr/parent.q4.opt.sometimes": {
+      "hash": "3593482cf8a73947",
+      "text": "Bazen",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 5,
+      "generatedAt": "2026-11-28T22:20:02.838Z"
+    },
+    "tr/parent.q4.text": {
+      "hash": "d8115a3a57b4d07d",
+      "text": "Aile dışındaki insanlar çocuğunuzu aile dilinizde anlıyor mu?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 61,
+      "generatedAt": "2026-11-28T22:20:02.348Z"
+    },
+    "tr/parent.q5.opt.dont_know": {
+      "hash": "5ad9ca0b91cafdfe",
+      "text": "Bilmiyorum",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 10,
+      "generatedAt": "2026-11-28T22:20:05.397Z"
+    },
+    "tr/parent.q5.opt.easily": {
+      "hash": "14cd01f336233aac",
+      "text": "Kolayca",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 7,
+      "generatedAt": "2026-11-28T22:20:04.576Z"
+    },
+    "tr/parent.q5.opt.often_not": {
+      "hash": "f0e818c000a91bc1",
+      "text": "Çoğu zaman anlamıyor",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 20,
+      "generatedAt": "2026-11-28T22:20:05.118Z"
+    },
+    "tr/parent.q5.opt.sometimes": {
+      "hash": "3593482cf8a73947",
+      "text": "Bazen",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 5,
+      "generatedAt": "2026-11-28T22:20:04.789Z"
+    },
+    "tr/parent.q5.text": {
+      "hash": "f949bce5fc02f33e",
+      "text": "Çocuğunuz sizi aile dilinizde el hareketleri olmadan anlıyor mu? Örneğin: \"Ayakkabılarını yatak odasından getir.\"",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 113,
+      "generatedAt": "2026-11-28T22:20:04.229Z"
+    },
+    "tr/parent.q6.opt.dont_know": {
+      "hash": "5ad9ca0b91cafdfe",
+      "text": "Bilmiyorum",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 10,
+      "generatedAt": "2026-11-28T22:20:07.189Z"
+    },
+    "tr/parent.q6.opt.hardly": {
+      "hash": "8d30bd50bd19b412",
+      "text": "Pek anlatmıyor",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 14,
+      "generatedAt": "2026-11-28T22:20:06.919Z"
+    },
+    "tr/parent.q6.opt.sentences": {
+      "hash": "3940817956fa799f",
+      "text": "Evet, cümlelerle",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 16,
+      "generatedAt": "2026-11-28T22:20:06.397Z"
+    },
+    "tr/parent.q6.opt.short_phrases": {
+      "hash": "57d8aa60dc5c6b61",
+      "text": "Kısa parçalarla",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 15,
+      "generatedAt": "2026-11-28T22:20:06.662Z"
+    },
+    "tr/parent.q6.text": {
+      "hash": "d3da1398ede6187a",
+      "text": "Çocuğunuz gün içinde neler olduğunu anlatıyor mu (herhangi bir dilde)?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 70,
+      "generatedAt": "2026-11-28T22:20:06.074Z"
+    },
+    "tr/parent.q7.opt.dont_know": {
+      "hash": "5ad9ca0b91cafdfe",
+      "text": "Bilmiyorum",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 10,
+      "generatedAt": "2026-11-28T22:20:08.551Z"
+    },
+    "tr/parent.q7.opt.no": {
+      "hash": "949b5be554041a19",
+      "text": "Hayır",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 5,
+      "generatedAt": "2026-11-28T22:20:08.084Z"
+    },
+    "tr/parent.q7.opt.yes": {
+      "hash": "de0a2f840cc16036",
+      "text": "Evet",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 4,
+      "generatedAt": "2026-11-28T22:20:08.309Z"
+    },
+    "tr/parent.q7.text": {
+      "hash": "4a1d3ac09ed2b69f",
+      "text": "Yakın ailede konuşmayı, okumayı veya yazmayı öğrenmekte zorlanan biri oldu mu?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 78,
+      "generatedAt": "2026-11-28T22:20:07.876Z"
+    },
+    "tr/parent.q8.opt.dont_know": {
+      "hash": "5ad9ca0b91cafdfe",
+      "text": "Bilmiyorum",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 10,
+      "generatedAt": "2026-11-28T22:20:09.941Z"
+    },
+    "tr/parent.q8.opt.no": {
+      "hash": "949b5be554041a19",
+      "text": "Hayır",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 5,
+      "generatedAt": "2026-11-28T22:20:09.447Z"
+    },
+    "tr/parent.q8.opt.yes": {
+      "hash": "de0a2f840cc16036",
+      "text": "Evet",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 4,
+      "generatedAt": "2026-11-28T22:20:09.666Z"
+    },
+    "tr/parent.q8.text": {
+      "hash": "0ed6b130cdd70345",
+      "text": "Çocuğunuz sık sık kulak iltihabı geçirdi mi veya bir işitme sorunu var mı?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 74,
+      "generatedAt": "2026-11-28T22:20:09.227Z"
+    },
+    "tr/parent.q9.opt.bit": {
+      "hash": "796a8fd671944cc3",
+      "text": "Biraz endişeleniyorum",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 21,
+      "generatedAt": "2026-11-28T22:20:11.209Z"
+    },
+    "tr/parent.q9.opt.not": {
+      "hash": "e9bca37f018e2e59",
+      "text": "Endişelenmiyorum",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 16,
+      "generatedAt": "2026-11-28T22:20:10.864Z"
+    },
+    "tr/parent.q9.opt.very": {
+      "hash": "45f8b28949a77533",
+      "text": "Çok endişeleniyorum",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 19,
+      "generatedAt": "2026-11-28T22:20:11.501Z"
+    },
+    "tr/parent.q9.text": {
+      "hash": "32fc1e0b88159ffe",
+      "text": "Çocuğunuzun konuşması veya anlaması konusunda endişeleniyor musunuz?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 68,
+      "generatedAt": "2026-11-28T22:20:10.556Z"
+    },
+    "tr/parent.thanks": {
+      "hash": "26b29f400e3a5cca",
+      "text": "Öğretmeniniz sizinle konuşacak.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 31,
+      "generatedAt": "2026-11-28T22:19:53.033Z"
+    },
+    "tr/parent.tip1": {
+      "hash": "0d426658ceef0217",
+      "text": "Çocuğunuzla en iyi bildiğiniz dilde konuşun. Bu, Almancaya da yardımcı olur.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 76,
+      "generatedAt": "2026-11-28T22:19:53.758Z"
+    },
+    "tr/parent.tip2": {
+      "hash": "d42ebb41d649c194",
+      "text": "Birlikte resimli kitaplara bakın. Çocuğunuzun göstermesine ve adlandırmasına izin verin.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 88,
+      "generatedAt": "2026-11-28T22:19:54.439Z"
+    },
+    "uk/coaching.w1.explanation": {
+      "hash": "7387f873ff980e38",
+      "text": "Грайте в те, що обирає дитина. Коротко описуйте, що вона робить. Чекайте й давайте час відповісти. Більше коментуйте, менше запитуйте.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 134,
+      "generatedAt": "2026-11-28T22:22:36.047Z"
+    },
+    "uk/coaching.w1.mission": {
+      "hash": "7af47c4d07f1c8c3",
+      "text": "Сьогодні: 5 хвилин гри, під час якої Ви лише коментуєте, без запитань.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 70,
+      "generatedAt": "2026-11-28T22:22:36.877Z"
+    },
+    "uk/coaching.w1.strategy": {
+      "hash": "f83ec03ce893b2ae",
+      "text": "Йдіть за дитиною",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 16,
+      "generatedAt": "2026-11-28T22:22:34.585Z"
+    },
+    "uk/coaching.w2.explanation": {
+      "hash": "e0d94325faf86424",
+      "text": "Коли дитина щось каже, повторіть це правильно й додайте одне слово: «Машина!» стає «Так, червона машина.» Не просіть дитину повторювати.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 136,
+      "generatedAt": "2026-11-28T22:22:38.449Z"
+    },
+    "uk/coaching.w2.mission": {
+      "hash": "e20111ee0c4a430c",
+      "text": "Сьогодні: розширте п’ять речень Вашої дитини.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 45,
+      "generatedAt": "2026-11-28T22:22:39.028Z"
+    },
+    "uk/coaching.w2.strategy": {
+      "hash": "bdef8ade9e8ce0c1",
+      "text": "Додайте одне слово",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 18,
+      "generatedAt": "2026-11-28T22:22:37.218Z"
+    },
+    "uk/letter_more_german": {
+      "hash": "30f8221da4b60030",
+      "text": "Шановні батьки, У дитячому садку ми пограли з дитиною у мовну гру. Дитина зараз вивчає німецьку. Для дітей, які говорять двома мовами, це цілком нормально. Ваші відповіді показують: коли дитина говорить українською, вона розвивається добре. Продовжуйте вдома розмовляти українською; це допомагає й у вивченні німецької. Дитячий садок підтримає дитину у вивченні німецької, наприклад на курсі Vorkurs Deutsch. Ми ще раз перевіримо приблизно через 6 місяців. Це скринінг, а не діагноз. Якщо Ви хвилюєтеся, поговоріть з нами.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 522,
+      "generatedAt": "2026-11-28T22:22:32.022Z"
+    },
+    "uk/letter_on_track": {
+      "hash": "46cd5090fd0b978d",
+      "text": "Шановні батьки, У дитячому садку ми пограли з дитиною у мовну гру. Усе в межах норми. Спільне читання, розмови та ігри допомагають мовленню кожної дитини. Це скринінг, а не діагноз. Якщо Ви хвилюєтеся, поговоріть з нами.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 220,
+      "generatedAt": "2026-11-28T22:22:34.259Z"
+    },
+    "uk/letter_recheck": {
+      "hash": "5841669fb89a4653",
+      "text": "Шановні батьки, У дитячому садку ми пограли з дитиною у мовну гру. Деякі завдання були для дитини ще трохи складними. Це може мати багато причин. Ми повторимо гру приблизно через 3 місяці, а до того часу уважно стежитимемо за мовленням. Якщо Ви хвилюєтеся, поговоріть з нами або з педіатром. Це скринінг, а не діагноз. Якщо Ви хвилюєтеся, поговоріть з нами.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 357,
+      "generatedAt": "2026-11-28T22:22:27.936Z"
+    },
+    "uk/letter_refer": {
+      "hash": "712e9814b7e2b125",
+      "text": "Шановні батьки, У дитячому садку ми пограли з дитиною у мовну гру. Деякі завдання були для дитини складнішими, ніж для більшості дітей того ж віку. Ваші відповіді показують: це стосується не лише німецької, а й того, як дитина говорить українською. Це не діагноз. Але фахівець має уважніше подивитися на мовлення дитини. Будь ласка, запишіться на прийом до педіатра та візьміть із собою цей лист і сторінку для лікаря. Логопедичну терапію (Logopädie) оплачує медична страхова каса, якщо її призначить лікар. Продовжуйте вдома розмовляти українською. Це допомагає й у вивченні німецької. Якщо у Вас є запитання, звертайтеся до мене. Це скринінг, а не діагноз. Якщо Ви хвилюєтеся, поговоріть з нами.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 697,
+      "generatedAt": "2026-11-28T22:22:24.709Z"
+    },
+    "uk/parent.homeLanguageHint": {
+      "hash": "8c1de8b0c2c6ecce",
+      "text": "«Мова родини» — це мова, якою Ви найбільше розмовляєте з дитиною.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 65,
+      "generatedAt": "2026-11-28T22:21:59.347Z"
+    },
+    "uk/parent.intro": {
+      "hash": "bcc30a1be5b4f2f0",
+      "text": "Ваш дитячий садок використовує коротку мовну гру. Ці 10 запитань про мову Вашої дитини вдома допоможуть нам краще зрозуміти Вашу дитину. Це займе близько 5 хвилин. Ваші відповіді залишаються в дитячому садку.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 208,
+      "generatedAt": "2026-11-28T22:21:58.536Z"
+    },
+    "uk/parent.introTitle": {
+      "hash": "afd1c2ac0bec3176",
+      "text": "Вітаємо! Кілька запитань про дитину",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 35,
+      "generatedAt": "2026-11-28T22:21:56.646Z"
+    },
+    "uk/parent.q1.opt.after_24m": {
+      "hash": "a0363e3d2170ae0d",
+      "text": "Після 2 років",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 13,
+      "generatedAt": "2026-11-28T22:22:03.506Z"
+    },
+    "uk/parent.q1.opt.before_12m": {
+      "hash": "2cf95d1310371e81",
+      "text": "До 1 року",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 9,
+      "generatedAt": "2026-11-28T22:22:02.283Z"
+    },
+    "uk/parent.q1.opt.dont_know": {
+      "hash": "5b0cda87abb47e7e",
+      "text": "Не знаю",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 7,
+      "generatedAt": "2026-11-28T22:22:03.766Z"
+    },
+    "uk/parent.q1.opt.m12_18": {
+      "hash": "16a88ad92c37dd33",
+      "text": "Від 1 до 1,5 року",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 17,
+      "generatedAt": "2026-11-28T22:22:02.744Z"
+    },
+    "uk/parent.q1.opt.m18_24": {
+      "hash": "88cb004b1bf0c9c4",
+      "text": "Від 1,5 до 2 років",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 18,
+      "generatedAt": "2026-11-28T22:22:03.182Z"
+    },
+    "uk/parent.q1.text": {
+      "hash": "ccc45230ee78e0ed",
+      "text": "Коли Ваша дитина сказала перші слова (будь-якою мовою)?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 55,
+      "generatedAt": "2026-11-28T22:22:01.971Z"
+    },
+    "uk/parent.q10.opt.current": {
+      "hash": "28cbee64cd69a45d",
+      "text": "Так, зараз",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 10,
+      "generatedAt": "2026-11-28T22:22:18.928Z"
+    },
+    "uk/parent.q10.opt.never": {
+      "hash": "f3b603708a5782dd",
+      "text": "Ніколи",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 6,
+      "generatedAt": "2026-11-28T22:22:18.681Z"
+    },
+    "uk/parent.q10.opt.past": {
+      "hash": "a29e0e418f23c847",
+      "text": "Так, раніше",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 11,
+      "generatedAt": "2026-11-28T22:22:19.223Z"
+    },
+    "uk/parent.q10.text": {
+      "hash": "928c3f6e90c762d1",
+      "text": "Чи була Ваша дитина колись у логопеда?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 38,
+      "generatedAt": "2026-11-28T22:22:18.449Z"
+    },
+    "uk/parent.q2.opt.after_30m": {
+      "hash": "d2519b09d0db4b3a",
+      "text": "Після 2,5 року",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 14,
+      "generatedAt": "2026-11-28T22:22:05.776Z"
+    },
+    "uk/parent.q2.opt.before_24m": {
+      "hash": "060fe90fdca34988",
+      "text": "До 2 років",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 10,
+      "generatedAt": "2026-11-28T22:22:04.733Z"
+    },
+    "uk/parent.q2.opt.dont_know": {
+      "hash": "5b0cda87abb47e7e",
+      "text": "Не знаю",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 7,
+      "generatedAt": "2026-11-28T22:22:06.308Z"
+    },
+    "uk/parent.q2.opt.m24_30": {
+      "hash": "8becca4c4e5de2b8",
+      "text": "Від 2 до 2,5 року",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 17,
+      "generatedAt": "2026-11-28T22:22:05.249Z"
+    },
+    "uk/parent.q2.opt.not_yet": {
+      "hash": "9cf24bd05298adb0",
+      "text": "Ще ні",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 5,
+      "generatedAt": "2026-11-28T22:22:06.062Z"
+    },
+    "uk/parent.q2.text": {
+      "hash": "21b71fefab1e338f",
+      "text": "Коли Ваша дитина вперше поєднала два слова, наприклад «ще молока»?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 66,
+      "generatedAt": "2026-11-28T22:22:04.426Z"
+    },
+    "uk/parent.q3.opt.bit_less": {
+      "hash": "a56b532c28113efd",
+      "text": "Трохи менше",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 11,
+      "generatedAt": "2026-11-28T22:22:07.743Z"
+    },
+    "uk/parent.q3.opt.dont_know": {
+      "hash": "5b0cda87abb47e7e",
+      "text": "Не знаю",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 7,
+      "generatedAt": "2026-11-28T22:22:08.320Z"
+    },
+    "uk/parent.q3.opt.much_less": {
+      "hash": "f690a08acf6ee6d0",
+      "text": "Набагато менше",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 14,
+      "generatedAt": "2026-11-28T22:22:08.044Z"
+    },
+    "uk/parent.q3.opt.same_or_better": {
+      "hash": "8a3da0a525ed0c5f",
+      "text": "Так само або краще",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 18,
+      "generatedAt": "2026-11-28T22:22:07.449Z"
+    },
+    "uk/parent.q3.text": {
+      "hash": "194eba25b9f93ef0",
+      "text": "Як говорить Ваша дитина порівняно з однолітками, які розмовляють мовою Вашої родини?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 84,
+      "generatedAt": "2026-11-28T22:22:07.094Z"
+    },
+    "uk/parent.q4.opt.dont_know": {
+      "hash": "5b0cda87abb47e7e",
+      "text": "Не знаю",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 7,
+      "generatedAt": "2026-11-28T22:22:10.039Z"
+    },
+    "uk/parent.q4.opt.mostly": {
+      "hash": "9a3dbcd8e35e815a",
+      "text": "Здебільшого",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 11,
+      "generatedAt": "2026-11-28T22:22:09.342Z"
+    },
+    "uk/parent.q4.opt.rarely": {
+      "hash": "c4dae4d2ca09adf8",
+      "text": "Рідко",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 5,
+      "generatedAt": "2026-11-28T22:22:09.780Z"
+    },
+    "uk/parent.q4.opt.sometimes": {
+      "hash": "239b415516fc4bf4",
+      "text": "Іноді",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 5,
+      "generatedAt": "2026-11-28T22:22:09.565Z"
+    },
+    "uk/parent.q4.text": {
+      "hash": "3025268450c9804c",
+      "text": "Чи розуміють Вашу дитину люди поза родиною, коли вона говорить мовою родини?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 76,
+      "generatedAt": "2026-11-28T22:22:09.026Z"
+    },
+    "uk/parent.q5.opt.dont_know": {
+      "hash": "5b0cda87abb47e7e",
+      "text": "Не знаю",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 7,
+      "generatedAt": "2026-11-28T22:22:11.879Z"
+    },
+    "uk/parent.q5.opt.easily": {
+      "hash": "92a14392ce6be17c",
+      "text": "Легко",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 5,
+      "generatedAt": "2026-11-28T22:22:11.145Z"
+    },
+    "uk/parent.q5.opt.often_not": {
+      "hash": "60c89aa9c9ff5c6d",
+      "text": "Часто ні",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 8,
+      "generatedAt": "2026-11-28T22:22:11.638Z"
+    },
+    "uk/parent.q5.opt.sometimes": {
+      "hash": "239b415516fc4bf4",
+      "text": "Іноді",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 5,
+      "generatedAt": "2026-11-28T22:22:11.368Z"
+    },
+    "uk/parent.q5.text": {
+      "hash": "1e5d6777d745f85c",
+      "text": "Чи розуміє Вас дитина мовою родини без жестів, наприклад: «Принеси взуття зі спальні»?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 86,
+      "generatedAt": "2026-11-28T22:22:10.910Z"
+    },
+    "uk/parent.q6.opt.dont_know": {
+      "hash": "5b0cda87abb47e7e",
+      "text": "Не знаю",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 7,
+      "generatedAt": "2026-11-28T22:22:13.626Z"
+    },
+    "uk/parent.q6.opt.hardly": {
+      "hash": "f0060090996a9bd2",
+      "text": "Майже ні",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 8,
+      "generatedAt": "2026-11-28T22:22:13.373Z"
+    },
+    "uk/parent.q6.opt.sentences": {
+      "hash": "e3a7e6f4e3f574a0",
+      "text": "Так, реченнями",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 14,
+      "generatedAt": "2026-11-28T22:22:12.819Z"
+    },
+    "uk/parent.q6.opt.short_phrases": {
+      "hash": "73061dc5662f191b",
+      "text": "Короткими фразами",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 17,
+      "generatedAt": "2026-11-28T22:22:13.121Z"
+    },
+    "uk/parent.q6.text": {
+      "hash": "88cc8ee454e80d73",
+      "text": "Чи розповідає Ваша дитина, що сталося за день (будь-якою мовою)?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 64,
+      "generatedAt": "2026-11-28T22:22:12.546Z"
+    },
+    "uk/parent.q7.opt.dont_know": {
+      "hash": "5b0cda87abb47e7e",
+      "text": "Не знаю",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 7,
+      "generatedAt": "2026-11-28T22:22:15.055Z"
+    },
+    "uk/parent.q7.opt.no": {
+      "hash": "8087904839e03cd9",
+      "text": "Ні",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 2,
+      "generatedAt": "2026-11-28T22:22:14.572Z"
+    },
+    "uk/parent.q7.opt.yes": {
+      "hash": "dbafbb1d71e1b536",
+      "text": "Так",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 3,
+      "generatedAt": "2026-11-28T22:22:14.799Z"
+    },
+    "uk/parent.q7.text": {
+      "hash": "60c39f24eb56785b",
+      "text": "Чи мав хтось у близькій родині труднощі з навчанням говорити, читати або писати?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 80,
+      "generatedAt": "2026-11-28T22:22:14.374Z"
+    },
+    "uk/parent.q8.opt.dont_know": {
+      "hash": "5b0cda87abb47e7e",
+      "text": "Не знаю",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 7,
+      "generatedAt": "2026-11-28T22:22:16.354Z"
+    },
+    "uk/parent.q8.opt.no": {
+      "hash": "8087904839e03cd9",
+      "text": "Ні",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 2,
+      "generatedAt": "2026-11-28T22:22:15.884Z"
+    },
+    "uk/parent.q8.opt.yes": {
+      "hash": "dbafbb1d71e1b536",
+      "text": "Так",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 3,
+      "generatedAt": "2026-11-28T22:22:16.103Z"
+    },
+    "uk/parent.q8.text": {
+      "hash": "8f405d6af8d45f99",
+      "text": "Чи часто Ваша дитина мала запалення вуха або проблеми зі слухом?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 64,
+      "generatedAt": "2026-11-28T22:22:15.675Z"
+    },
+    "uk/parent.q9.opt.bit": {
+      "hash": "75d9093df06f33a9",
+      "text": "Трохи турбуюся",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 14,
+      "generatedAt": "2026-11-28T22:22:17.627Z"
+    },
+    "uk/parent.q9.opt.not": {
+      "hash": "6cc60ef14ab5f145",
+      "text": "Не турбуюся",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 11,
+      "generatedAt": "2026-11-28T22:22:17.290Z"
+    },
+    "uk/parent.q9.opt.very": {
+      "hash": "48b70c93864594f3",
+      "text": "Дуже турбуюся",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 13,
+      "generatedAt": "2026-11-28T22:22:17.933Z"
+    },
+    "uk/parent.q9.text": {
+      "hash": "00b991f11f1c389a",
+      "text": "Чи турбуєтеся Ви про те, як Ваша дитина говорить або розуміє?",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 61,
+      "generatedAt": "2026-11-28T22:22:17.015Z"
+    },
+    "uk/parent.thanks": {
+      "hash": "f3fba8407d23f466",
+      "text": "Вихователь поговорить з Вами.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 29,
+      "generatedAt": "2026-11-28T22:21:59.733Z"
+    },
+    "uk/parent.tip1": {
+      "hash": "a7b65a8863a47d0a",
+      "text": "Розмовляйте з дитиною мовою, яку Ви знаєте найкраще. Це допомагає і з німецькою.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 80,
+      "generatedAt": "2026-11-28T22:22:00.507Z"
+    },
+    "uk/parent.tip2": {
+      "hash": "743e1a6d349b5e6d",
+      "text": "Разом розглядайте книжки з картинками. Дозвольте дитині показувати й називати предмети.",
+      "provider": "elevenlabs",
+      "model": "eleven_v4_turbo",
+      "voice": "EXAVITQu4vr4xnSDxMaL",
+      "chars": 87,
+      "generatedAt": "2026-11-28T22:22:01.353Z"
+    }
+  },
+  "nwr": {
+    "nwr0": {
+      "phones": "l u m i",
+      "hashes": [
+        "41aacd55682f7d34",
+        "0c2a565973b2c792"
+      ],
+      "kept": false,
+      "attempts": [
+        {
+          "text": "lu-mi",
+          "ppc": 0,
+          "suggestedCorrect": false,
+          "recognized": "kp a"
+        },
+        {
+          "text": "Lu. Mi.",
+          "ppc": 0.5,
+          "suggestedCorrect": false,
+          "recognized": "i m i"
+        }
+      ]
+    },
+    "nwr1": {
+      "phones": "t i k u",
+      "hashes": [
+        "48c4084d6b9e734f",
+        "e132b9375efbd784"
+      ],
+      "kept": false,
+      "attempts": [
+        {
+          "text": "ti-ku",
+          "ppc": 0.75,
+          "suggestedCorrect": false,
+          "recognized": "t i k a"
+        },
+        {
+          "text": "Ti. Ku.",
+          "ppc": 0.5,
+          "suggestedCorrect": false,
+          "recognized": "ʂ e i k i"
+        }
+      ]
+    },
+    "nwr2": {
+      "phones": "n i b u",
+      "hashes": [
+        "a540884a6f762c4c",
+        "97b0bee9a7d2149d"
+      ],
+      "kept": false,
+      "attempts": [
+        {
+          "text": "ni-bu",
+          "ppc": 0.5,
+          "suggestedCorrect": false,
+          "recognized": "m i b uə"
+        },
+        {
+          "text": "Ni. Bu.",
+          "ppc": 0.75,
+          "suggestedCorrect": false,
+          "recognized": "n i b o"
+        }
+      ]
+    },
+    "nwr3": {
+      "phones": "b u l i k a",
+      "hashes": [
+        "7c1b094e7c777998",
+        "e3ffcef4e4645564"
+      ],
+      "kept": false,
+      "attempts": [
+        {
+          "text": "bu-li-ka",
+          "ppc": 0.8333,
+          "suggestedCorrect": false,
+          "recognized": "b uə l i k a"
+        },
+        {
+          "text": "Bu. Li. Ka.",
+          "ppc": 0.8333,
+          "suggestedCorrect": false,
+          "recognized": "b uə l i k a"
+        }
+      ]
+    },
+    "nwr4": {
+      "phones": "t i s a n u",
+      "hashes": [
+        "185913addb72669f",
+        "42f69eb6f3998a35"
+      ],
+      "kept": false,
+      "attempts": [
+        {
+          "text": "ti-sa-nu",
+          "ppc": 0.5,
+          "suggestedCorrect": false,
+          "recognized": "t i t a ɴ t i"
+        },
+        {
+          "text": "Ti. Sa. Nu.",
+          "ppc": 0.8333,
+          "suggestedCorrect": false,
+          "recognized": "t i s a n ɴ i"
+        }
+      ]
+    },
+    "nwr5": {
+      "phones": "m a k u l i",
+      "hashes": [
+        "c5cdbd5187685df3",
+        "b1ca974a7be51830"
+      ],
+      "kept": false,
+      "attempts": [
+        {
+          "text": "ma-ku-li",
+          "ppc": 0.8333,
+          "suggestedCorrect": false,
+          "recognized": "m a i k o l i"
+        },
+        {
+          "text": "Ma. Ku. Li.",
+          "ppc": 0.8333,
+          "suggestedCorrect": false,
+          "recognized": "m a k a l i"
+        }
+      ]
+    },
+    "nwr6": {
+      "phones": "t u n a b i k u",
+      "hashes": [
+        "8637c8ddf94bb3f7",
+        "a90ac297869f742b"
+      ],
+      "kept": false,
+      "attempts": [
+        {
+          "text": "tu-na-bi-ku",
+          "ppc": 0.5,
+          "suggestedCorrect": false,
+          "recognized": "ʂ o uə ɴ ɒ b i k u"
+        },
+        {
+          "text": "Tu. Na. Bi. Ku.",
+          "ppc": 0.875,
+          "suggestedCorrect": true,
+          "recognized": "t i n a b i k u"
+        }
+      ]
+    },
+    "nwr7": {
+      "phones": "n i m a k u s a",
+      "hashes": [
+        "0a56b72a96817a26",
+        "610e915aca593ef3"
+      ],
+      "kept": false,
+      "attempts": [
+        {
+          "text": "ni-ma-ku-sa",
+          "ppc": 0.5,
+          "suggestedCorrect": false,
+          "recognized": "ɳ i m a k uə ʂ ɻ"
+        },
+        {
+          "text": "Ni. Ma. Ku. Sa.",
+          "ppc": 0.5,
+          "suggestedCorrect": false,
+          "recognized": "m i m a k o ʂ ɒ"
+        }
+      ]
+    },
+    "nwr8": {
+      "phones": "k u b a l i t u",
+      "hashes": [
+        "b4de97762554e83a",
+        "ef0ca4d88aa20169"
+      ],
+      "kept": false,
+      "attempts": [
+        {
+          "text": "ku-ba-li-tu",
+          "ppc": 0.625,
+          "suggestedCorrect": false,
+          "recognized": "x o uə b a l i i t i"
+        },
+        {
+          "text": "Ku. Ba. Li. Tu.",
+          "ppc": 0.625,
+          "suggestedCorrect": false,
+          "recognized": "x o b a l e i t i"
+        }
+      ]
+    }
+  }
+}
