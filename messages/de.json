@@ -172,7 +172,8 @@
     "aiTarget": "Ziel",
     "aiHeard": "Gehört",
     "aiNoAudio": "Audio aus – bitte selbst bewerten",
-    "recording": "Aufnahme läuft…"
+    "recording": "Aufnahme läuft…",
+    "aiSentenceSummary": "{errors, plural, =0 {kein Fehler} one {# Fehler} other {# Fehler}} · Vorschlag: {score}"
   },
   "result": {
     "title": "Ergebnis",

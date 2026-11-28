@@ -7,7 +7,22 @@ import { NwrScoreSchema } from "@/lib/content/schemas";
 import { cn } from "@/lib/utils";
 
 export const AiResponseSchema = z.union([NwrScoreSchema, z.object({ unavailable: z.literal(true) })]);
-export type AiState = { kind: "idle" } | { kind: "recording" } | { kind: "scoring" } | { kind: "unavailable" } | { kind: "score"; data: z.infer<typeof NwrScoreSchema> };
+export const SentenceScoreSchema = z.object({
+  transcript: z.string(),
+  targetWords: z.array(z.string()),
+  words: z.array(z.object({ op: z.enum(["match", "sub", "del", "ins"]), target: z.string().optional(), heard: z.string().optional() })),
+  errors: z.number(),
+  suggestedScore: z.union([z.literal(0), z.literal(1), z.literal(2)]),
+  latencyMs: z.number(),
+});
+export const SentenceResponseSchema = z.union([SentenceScoreSchema, z.object({ unavailable: z.literal(true) })]);
+export type AiState =
+  | { kind: "idle" }
+  | { kind: "recording" }
+  | { kind: "scoring" }
+  | { kind: "unavailable" }
+  | { kind: "score"; data: z.infer<typeof NwrScoreSchema> }
+  | { kind: "sentence"; data: z.infer<typeof SentenceScoreSchema> };
 
 /**
  * FR-4.4 suggestion chip: recognised phones with mismatches highlighted, PPC and a suggestion.
@@ -27,6 +42,7 @@ export function AiChip({ state, audioOn }: { state: AiState; audioOn: boolean })
   if (state.kind === "scoring") return <span className="animate-pulse rounded-lg bg-indigo-50 px-3 py-2 text-xs text-indigo-800">{t("aiThinking")}</span>;
   if (state.kind === "unavailable") return <span className="rounded-lg bg-slate-100 px-3 py-2 text-xs text-slate-700" data-testid="ai-unavailable">{t("aiUnavailable")}</span>;
 
+  if (state.kind === "sentence") return <SentenceChip data={state.data} open={open} onToggle={() => setOpen((o) => !o)} />;
   const d = state.data;
   const matches = d.alignment.filter((a) => a.op === "match").length;
   const total = d.target.length;
@@ -66,6 +82,39 @@ export function AiChip({ state, audioOn }: { state: AiState; audioOn: boolean })
             </tr>
           </tbody>
         </table>
+      )}
+    </button>
+  );
+}
+
+/** FR-5.4: word-level alignment of the Whisper transcript; suggestion 2 / 1 / 0. */
+function SentenceChip({ data, open, onToggle }: { data: z.infer<typeof SentenceScoreSchema>; open: boolean; onToggle: () => void }) {
+  const t = useTranslations("screen");
+  const tone = data.suggestedScore === 2 ? "border-green-300 bg-green-50 text-green-950" : data.suggestedScore === 1 ? "border-amber-300 bg-amber-50 text-amber-950" : "border-rose-300 bg-rose-50 text-rose-950";
+  return (
+    <button type="button" onClick={onToggle} data-testid="ai-chip" className={cn("max-w-xl rounded-lg border px-3 py-1.5 text-start text-xs", tone)}>
+      <span className="font-semibold">{t("aiLabel")}: </span>
+      <span>
+        „
+        {data.words
+          .filter((w) => w.op !== "del")
+          .map((w, i) => (
+            <span key={i}>
+              {i > 0 && " "}
+              <span className={cn(w.op !== "match" && "rounded bg-rose-200 px-0.5 font-bold text-rose-900")}>{w.heard}</span>
+            </span>
+          ))}
+        “
+      </span>{" "}
+      → {t("aiSentenceSummary", { errors: data.errors, score: data.suggestedScore })}
+      {open && (
+        <span className="mt-2 block">
+          {data.words.map((w, i) => (
+            <span key={i} className={cn("me-1 inline-block rounded px-1", w.op === "match" ? "bg-white/60" : "bg-rose-200 text-rose-900")}>
+              {w.op === "match" ? w.target : w.op === "del" ? `−${w.target}` : w.op === "ins" ? `+${w.heard}` : `${w.target}→${w.heard}`}
+            </span>
+          ))}
+        </span>
       )}
     </button>
   );

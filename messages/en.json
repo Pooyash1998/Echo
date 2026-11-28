@@ -172,7 +172,8 @@
     "aiTarget": "Target",
     "aiHeard": "Heard",
     "aiNoAudio": "Audio off – please score yourself",
-    "recording": "Recording…"
+    "recording": "Recording…",
+    "aiSentenceSummary": "{errors, plural, =0 {no errors} one {# error} other {# errors}} · suggestion: {score}"
   },
   "result": {
     "title": "Result",

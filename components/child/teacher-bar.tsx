@@ -56,7 +56,7 @@ export function TeacherBar({ phase, step, pendingSaves, audioOn, error, onReplay
               <button onClick={onReplay} className={cn(base, "border bg-white hover:bg-slate-50")}>
                 <RotateCcw className="size-4" /> {t("replay")}
               </button>
-              {step.task === "nwr" && audioOn && canRecord && (
+              {step.task !== "comp" && audioOn && canRecord && (
                 ai.kind === "recording" ? (
                   <button onClick={onStopRecording} className={cn(base, "bg-rose-600 text-white hover:bg-rose-700")}>
                     <Square className="size-4 fill-current" /> {t("stop")}
@@ -67,8 +67,7 @@ export function TeacherBar({ phase, step, pendingSaves, audioOn, error, onReplay
                   </button>
                 )
               )}
-              {step.task === "nwr" && <AiChip key={step.item.id} state={ai} audioOn={audioOn && canRecord} />}
-              {step.task === "sr" && !audioOn && <span className="rounded-lg bg-slate-100 px-3 py-2 text-xs text-slate-600">{t("aiUnavailable")}</span>}
+              {step.task !== "comp" && <AiChip key={step.item.id} state={ai} audioOn={audioOn && canRecord} />}
               <div className="ms-auto flex flex-wrap gap-2">
                 {step.task === "nwr" && (
                   <>

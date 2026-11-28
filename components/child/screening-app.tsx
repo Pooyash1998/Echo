@@ -11,7 +11,7 @@ import { unlockAudio } from "@/lib/audio/unlock";
 import { seededShuffle } from "@/lib/rng";
 import { buildSteps, CompleteSchema, SessionSchema, StartSchema, stepKey, type Step } from "@/lib/screening-client";
 import { cn } from "@/lib/utils";
-import { AiResponseSchema, type AiState } from "./ai-chip";
+import { AiResponseSchema, SentenceResponseSchema, type AiState } from "./ai-chip";
 import { EchoBat } from "./echo-bat";
 import { Scene } from "./scenes";
 import { SpaceFriend } from "./space-friend";
@@ -116,7 +116,7 @@ export function ScreeningApp({ child, audioFiles }: Props) {
 
   /** Upload the clip for a suggestion. Any failure shows "KI nicht verfügbar" and never blocks. */
   const scoreClip = useCallback(
-    async (blob: Blob, itemId: string) => {
+    async (blob: Blob, itemId: string, task: "nwr" | "sr" = "nwr") => {
       if (!sessionId || blob.size === 0) return setAi({ kind: "unavailable" });
       setAi({ kind: "scoring" });
       const ctrl = new AbortController();
@@ -127,9 +127,16 @@ export function ScreeningApp({ child, audioFiles }: Props) {
         form.append("audio", new File([blob], `clip.${ext}`, { type: blob.type }));
         form.append("itemId", itemId);
         form.append("sessionId", sessionId);
-        const res = await fetch("/api/score/nwr", { method: "POST", body: form, signal: ctrl.signal });
-        const parsed = AiResponseSchema.parse(await res.json());
-        setAi("unavailable" in parsed ? { kind: "unavailable" } : { kind: "score", data: parsed });
+        if (task === "sr") {
+          // FR-5.4: Whisper takes longer than phones, so the server timeout (8 s) is the limit.
+          const res = await fetch("/api/score/sentence", { method: "POST", body: form, signal: ctrl.signal });
+          const parsed = SentenceResponseSchema.parse(await res.json());
+          setAi("unavailable" in parsed ? { kind: "unavailable" } : { kind: "sentence", data: parsed });
+        } else {
+          const res = await fetch("/api/score/nwr", { method: "POST", body: form, signal: ctrl.signal });
+          const parsed = AiResponseSchema.parse(await res.json());
+          setAi("unavailable" in parsed ? { kind: "unavailable" } : { kind: "score", data: parsed });
+        }
       } catch {
         setAi({ kind: "unavailable" });
       } finally {
@@ -141,11 +148,12 @@ export function ScreeningApp({ child, audioFiles }: Props) {
 
   function record() {
     const rec = recorderRef.current;
-    if (!rec || !step || step.task !== "nwr") return;
+    if (!rec || !step || step.task === "comp") return;
     const itemId = step.item.id;
+    const task = step.task;
     stopAudio();
     try {
-      rec.start((blob) => void scoreClip(blob, itemId));
+      rec.start((blob) => void scoreClip(blob, itemId, task));
       setAi({ kind: "recording" });
     } catch {
       setAi({ kind: "unavailable" });
@@ -156,7 +164,7 @@ export function ScreeningApp({ child, audioFiles }: Props) {
     const rec = recorderRef.current;
     if (!rec || !step) return;
     const blob = await rec.stop();
-    void scoreClip(blob, step.item.id);
+    void scoreClip(blob, step.item.id, step.task === "sr" ? "sr" : "nwr");
   }
 
   async function start() {
@@ -396,6 +404,8 @@ export function ScreeningApp({ child, audioFiles }: Props) {
             ...(ai.kind === "score"
               ? { aiSuggestion: ai.data.suggestedCorrect ? 1 : 0, aiDetail: { recognized: ai.data.recognized, alignment: ai.data.alignment, ppc: ai.data.ppc, cached: ai.data.cached ?? false } }
               : {}),
+            // Only the counts are kept for sentences: no transcript in the database.
+            ...(ai.kind === "sentence" ? { aiSuggestion: ai.data.suggestedScore, aiDetail: { errors: ai.data.errors, suggestedScore: ai.data.suggestedScore } } : {}),
           })
         }
         ai={ai}
