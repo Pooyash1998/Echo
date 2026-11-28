@@ -173,7 +173,9 @@
     "aiHeard": "Gehört",
     "aiNoAudio": "Audio aus – bitte selbst bewerten",
     "recording": "Aufnahme läuft…",
-    "aiSentenceSummary": "{errors, plural, =0 {kein Fehler} one {# Fehler} other {# Fehler}} · Vorschlag: {score}"
+    "aiSentenceSummary": "{errors, plural, =0 {kein Fehler} one {# Fehler} other {# Fehler}} · Vorschlag: {score}",
+    "praiseCorrect": "Super!",
+    "praiseNeutral": "Weiter geht’s!"
   },
   "result": {
     "title": "Ergebnis",

@@ -173,7 +173,9 @@
     "aiHeard": "Heard",
     "aiNoAudio": "Audio off – please score yourself",
     "recording": "Recording…",
-    "aiSentenceSummary": "{errors, plural, =0 {no errors} one {# error} other {# errors}} · suggestion: {score}"
+    "aiSentenceSummary": "{errors, plural, =0 {no errors} one {# error} other {# errors}} · suggestion: {score}",
+    "praiseCorrect": "Great!",
+    "praiseNeutral": "On we go!"
   },
   "result": {
     "title": "Result",

@@ -44,7 +44,8 @@ export function ScreeningApp({ child, audioFiles }: Props) {
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [steps, setSteps] = useState<Step[]>([]);
   const [index, setIndex] = useState(0);
-  const [sparkle, setSparkle] = useState(false);
+  // Full marks get sparkles and "Super!"; anything else a calm "on we go", never a "wrong" (user run-through, 2026-11-29).
+  const [sparkle, setSparkle] = useState<"correct" | "neutral" | null>(null);
   const [pendingSaves, setPendingSaves] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [ai, setAi] = useState<AiState>({ kind: "idle" });
@@ -228,14 +229,15 @@ export function ScreeningApp({ child, audioFiles }: Props) {
     setPhase(steps[nextIndex].task !== steps[index].task ? "intro" : "item");
   }
 
-  /** Record the teacher's (or child's, for comp) answer, show neutral praise, move on. */
+  /** Record the teacher's (or child's, for comp) answer, show feedback, move on. */
   function answer(body: Save) {
     if (!step || sparkle) return;
     if (!step.practice) void save(step.task, step.item.id, body);
     stopAudio();
-    setSparkle(true);
+    const full = body.teacherScore === (step.task === "sr" ? 2 : 1);
+    setSparkle(full ? "correct" : "neutral");
     setTimeout(() => {
-      setSparkle(false);
+      setSparkle(null);
       advance();
     }, 700);
   }
@@ -407,10 +409,15 @@ export function ScreeningApp({ child, audioFiles }: Props) {
 
         {phase === "finishing" && <EchoBat className="size-40" animate />}
 
-        {sparkle && (
-          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-white/10" aria-live="polite">
+        {sparkle === "correct" && (
+          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-white/10" aria-live="polite" data-testid="feedback-correct">
             <Sparkles className="size-40 animate-ping text-yellow-300" />
-            <span className="mt-4 text-6xl font-black text-yellow-300 drop-shadow-[0_2px_0_rgba(0,0,0,0.3)]">Super!</span>
+            <span className="mt-4 text-6xl font-black text-yellow-300 drop-shadow-[0_2px_0_rgba(0,0,0,0.3)]">{t("praiseCorrect")}</span>
+          </div>
+        )}
+        {sparkle === "neutral" && (
+          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-white/10" aria-live="polite" data-testid="feedback-neutral">
+            <span className="text-5xl font-bold text-white drop-shadow-[0_2px_0_rgba(0,0,0,0.3)]">{t("praiseNeutral")}</span>
           </div>
         )}
       </div>
