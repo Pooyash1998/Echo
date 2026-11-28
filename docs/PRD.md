@@ -323,7 +323,7 @@ The teacher app is designed for a tablet in landscape (1024 × 768 first), the p
 - **Game 1, "Echo's space friends":** each space friend is a coloured blob with eyes and a funny name (the nonword). "Say the name so Echo can call them!"
 - **Game 2, "Say it back to Echo":** Echo says a sentence; the child says it back.
 - **Game 3, "Find the picture":** four large tiles; the child taps one. Scenes are built from emoji positioned with CSS (no image generation needed).
-- After every item, neutral positive feedback (a sparkle and "Super!") regardless of correctness. No visible timers, no text for the child.
+- After every item, the same non-contingent encouragement regardless of the score: Echo nods, a small star and "Danke!" (D14). Never praise only correct answers. No visible timers, no other text for the child.
 - Touch targets at least 96 px in child mode.
 
 ### Teacher bar (bottom of child mode)
@@ -1158,4 +1158,6 @@ Decisions taken during the build. Each one is patched into the section it affect
 | D9 | Teacher-facing indicator texts never mention "Störung"/"disorder". Each indicator has `rationale` (plain, teacher) and `rationaleClinical` (doctor summary only); `echo-v1.json` carries `rationale_en` (plain) and `rationale_clinical_en`. A test fails on "Störung", "DLD" or "disorder" in any teacher- or parent-facing string. | Clinical rationale shown in the teacher's why panel |
 | D10 | German (and English) letter audio uses dedicated grammatical scripts (`letter.<route>.audio`; refer also `audioMultilingual` → `letter_refer_multi.mp3`), never name substitution. tr/ar/uk keep substitution with sentence-start capitalisation; known caveats go to the native-speaker check. | Name substitution with "Ihr Kind" in every locale |
 | D11 | Arabic uses the generic masculine for the child; left for the native-speaker check. | Open question on Arabic gender agreement |
+| D12 | P1 order: while-you-wait (M12), indicator upload (FR-13.3, with a v1.1 demo file), follow-up (M11), SR suggestions (FR-5.4), pnpm preflight. P0 code frozen; P1 changes additive. | Milestone 5 order in CLAUDE.md §7 (SR → follow-up → while-you-wait → story) |
 | D13 | Nonword stimuli may be TTS-generated (`pnpm content:tts --nwr`) only if our own `/nwr` validates the clip at ppc = 1.0 with a "correct" suggestion; otherwise a person records it. 2026-11-28 attempt: 0/9 passed, so all nine are human recordings. | §8.1 "recorded by a team member" with no TTS route |
+| D14 | Item feedback is non-contingent: after every item Echo nods with a small star and "Danke!", whatever the score. Differential feedback ("Super!" only when correct) tells the child they were wrong and can change later answers; standard testing practice praises effort, not correctness. | §6 "a sparkle and 'Super!'" |

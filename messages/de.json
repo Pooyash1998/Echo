@@ -174,8 +174,7 @@
     "aiNoAudio": "Audio aus – bitte selbst bewerten",
     "recording": "Aufnahme läuft…",
     "aiSentenceSummary": "{errors, plural, =0 {kein Fehler} one {# Fehler} other {# Fehler}} · Vorschlag: {score}",
-    "praiseCorrect": "Super!",
-    "praiseNeutral": "Weiter geht’s!"
+    "thanks": "Danke!"
   },
   "result": {
     "title": "Ergebnis",

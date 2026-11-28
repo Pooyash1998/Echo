@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { Loader2, Play, Sparkles, X } from "lucide-react";
+import { Loader2, Play, X } from "lucide-react";
 import type { Task } from "@/lib/content/schemas";
 import { playOrSpeak, stopAudio } from "@/lib/audio/play";
 import { ClipRecorder, extensionFor } from "@/lib/audio/recorder";
@@ -44,8 +44,8 @@ export function ScreeningApp({ child, audioFiles }: Props) {
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [steps, setSteps] = useState<Step[]>([]);
   const [index, setIndex] = useState(0);
-  // Full marks get sparkles and "Super!"; anything else a calm "on we go", never a "wrong" (user run-through, 2026-11-29).
-  const [sparkle, setSparkle] = useState<"correct" | "neutral" | null>(null);
+  // D14: the same encouragement after every item, whatever the score (praise effort, not correctness).
+  const [thanks, setThanks] = useState(false);
   const [pendingSaves, setPendingSaves] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [ai, setAi] = useState<AiState>({ kind: "idle" });
@@ -231,13 +231,12 @@ export function ScreeningApp({ child, audioFiles }: Props) {
 
   /** Record the teacher's (or child's, for comp) answer, show feedback, move on. */
   function answer(body: Save) {
-    if (!step || sparkle) return;
+    if (!step || thanks) return;
     if (!step.practice) void save(step.task, step.item.id, body);
     stopAudio();
-    const full = body.teacherScore === (step.task === "sr" ? 2 : 1);
-    setSparkle(full ? "correct" : "neutral");
+    setThanks(true);
     setTimeout(() => {
-      setSparkle(null);
+      setThanks(false);
       advance();
     }, 700);
   }
@@ -409,15 +408,13 @@ export function ScreeningApp({ child, audioFiles }: Props) {
 
         {phase === "finishing" && <EchoBat className="size-40" animate />}
 
-        {sparkle === "correct" && (
-          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-white/10" aria-live="polite" data-testid="feedback-correct">
-            <Sparkles className="size-40 animate-ping text-yellow-300" />
-            <span className="mt-4 text-6xl font-black text-yellow-300 drop-shadow-[0_2px_0_rgba(0,0,0,0.3)]">{t("praiseCorrect")}</span>
-          </div>
-        )}
-        {sparkle === "neutral" && (
-          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-white/10" aria-live="polite" data-testid="feedback-neutral">
-            <span className="text-5xl font-bold text-white drop-shadow-[0_2px_0_rgba(0,0,0,0.3)]">{t("praiseNeutral")}</span>
+        {thanks && (
+          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-white/10" aria-live="polite" data-testid="item-feedback">
+            <div className="relative">
+              <EchoBat className="echo-nod size-40" />
+              <span className="echo-pop absolute -end-3 -top-2 text-4xl" style={{ animationDelay: "0.15s" }} aria-hidden>⭐</span>
+            </div>
+            <span className="mt-3 text-5xl font-bold text-white drop-shadow-[0_2px_0_rgba(0,0,0,0.3)]">{t("thanks")}</span>
           </div>
         )}
       </div>
