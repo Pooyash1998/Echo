@@ -1,0 +1,562 @@
+{
+  "nwr": {
+    "nwr0": {
+      "target": [
+        "l",
+        "u",
+        "m",
+        "i"
+      ],
+      "recognized": [
+        "l",
+        "u",
+        "m",
+        "i"
+      ],
+      "recognizedRaw": [
+        "l",
+        "u",
+        "m",
+        "i"
+      ],
+      "alignment": [
+        {
+          "op": "match",
+          "target": "l",
+          "recognized": "l"
+        },
+        {
+          "op": "match",
+          "target": "u",
+          "recognized": "u"
+        },
+        {
+          "op": "match",
+          "target": "m",
+          "recognized": "m"
+        },
+        {
+          "op": "match",
+          "target": "i",
+          "recognized": "i"
+        }
+      ],
+      "ppc": 1.0,
+      "suggestedCorrect": true,
+      "latencyMs": 0,
+      "cached": true
+    },
+    "nwr1": {
+      "target": [
+        "t",
+        "i",
+        "k",
+        "u"
+      ],
+      "recognized": [
+        "t",
+        "i",
+        "k",
+        "a"
+      ],
+      "recognizedRaw": [
+        "t",
+        "i",
+        "k",
+        "a"
+      ],
+      "alignment": [
+        {
+          "op": "match",
+          "target": "t",
+          "recognized": "t"
+        },
+        {
+          "op": "match",
+          "target": "i",
+          "recognized": "i"
+        },
+        {
+          "op": "match",
+          "target": "k",
+          "recognized": "k"
+        },
+        {
+          "op": "sub",
+          "target": "u",
+          "recognized": "a"
+        }
+      ],
+      "ppc": 0.75,
+      "suggestedCorrect": false,
+      "latencyMs": 0,
+      "cached": true
+    },
+    "nwr2": {
+      "target": [
+        "n",
+        "i",
+        "b",
+        "u"
+      ],
+      "recognized": [
+        "n",
+        "i",
+        "b",
+        "u"
+      ],
+      "recognizedRaw": [
+        "n",
+        "ɪ",
+        "b",
+        "u"
+      ],
+      "alignment": [
+        {
+          "op": "match",
+          "target": "n",
+          "recognized": "n"
+        },
+        {
+          "op": "match",
+          "target": "i",
+          "recognized": "i"
+        },
+        {
+          "op": "match",
+          "target": "b",
+          "recognized": "b"
+        },
+        {
+          "op": "match",
+          "target": "u",
+          "recognized": "u"
+        }
+      ],
+      "ppc": 1.0,
+      "suggestedCorrect": true,
+      "latencyMs": 0,
+      "cached": true
+    },
+    "nwr3": {
+      "target": [
+        "b",
+        "u",
+        "l",
+        "i",
+        "k",
+        "a"
+      ],
+      "recognized": [
+        "b",
+        "u",
+        "l",
+        "i",
+        "k",
+        "a"
+      ],
+      "recognizedRaw": [
+        "b",
+        "u",
+        "l",
+        "i",
+        "k",
+        "a"
+      ],
+      "alignment": [
+        {
+          "op": "match",
+          "target": "b",
+          "recognized": "b"
+        },
+        {
+          "op": "match",
+          "target": "u",
+          "recognized": "u"
+        },
+        {
+          "op": "match",
+          "target": "l",
+          "recognized": "l"
+        },
+        {
+          "op": "match",
+          "target": "i",
+          "recognized": "i"
+        },
+        {
+          "op": "match",
+          "target": "k",
+          "recognized": "k"
+        },
+        {
+          "op": "match",
+          "target": "a",
+          "recognized": "a"
+        }
+      ],
+      "ppc": 1.0,
+      "suggestedCorrect": true,
+      "latencyMs": 0,
+      "cached": true
+    },
+    "nwr4": {
+      "target": [
+        "t",
+        "i",
+        "s",
+        "a",
+        "n",
+        "u"
+      ],
+      "recognized": [
+        "t",
+        "i",
+        "s",
+        "a",
+        "n",
+        "u"
+      ],
+      "recognizedRaw": [
+        "t",
+        "i",
+        "s",
+        "a",
+        "n",
+        "u"
+      ],
+      "alignment": [
+        {
+          "op": "match",
+          "target": "t",
+          "recognized": "t"
+        },
+        {
+          "op": "match",
+          "target": "i",
+          "recognized": "i"
+        },
+        {
+          "op": "match",
+          "target": "s",
+          "recognized": "s"
+        },
+        {
+          "op": "match",
+          "target": "a",
+          "recognized": "a"
+        },
+        {
+          "op": "match",
+          "target": "n",
+          "recognized": "n"
+        },
+        {
+          "op": "match",
+          "target": "u",
+          "recognized": "u"
+        }
+      ],
+      "ppc": 1.0,
+      "suggestedCorrect": true,
+      "latencyMs": 0,
+      "cached": true
+    },
+    "nwr5": {
+      "target": [
+        "m",
+        "a",
+        "k",
+        "u",
+        "l",
+        "i"
+      ],
+      "recognized": [
+        "m",
+        "a",
+        "k",
+        "u",
+        "l",
+        "i"
+      ],
+      "recognizedRaw": [
+        "m",
+        "a",
+        "k",
+        "u",
+        "l",
+        "i"
+      ],
+      "alignment": [
+        {
+          "op": "match",
+          "target": "m",
+          "recognized": "m"
+        },
+        {
+          "op": "match",
+          "target": "a",
+          "recognized": "a"
+        },
+        {
+          "op": "match",
+          "target": "k",
+          "recognized": "k"
+        },
+        {
+          "op": "match",
+          "target": "u",
+          "recognized": "u"
+        },
+        {
+          "op": "match",
+          "target": "l",
+          "recognized": "l"
+        },
+        {
+          "op": "match",
+          "target": "i",
+          "recognized": "i"
+        }
+      ],
+      "ppc": 1.0,
+      "suggestedCorrect": true,
+      "latencyMs": 0,
+      "cached": true
+    },
+    "nwr6": {
+      "target": [
+        "t",
+        "u",
+        "n",
+        "a",
+        "b",
+        "i",
+        "k",
+        "u"
+      ],
+      "recognized": [
+        "t",
+        "u",
+        "n",
+        "a",
+        "b",
+        "i",
+        "k",
+        "u"
+      ],
+      "recognizedRaw": [
+        "t",
+        "u",
+        "n",
+        "a",
+        "b",
+        "i",
+        "k",
+        "u"
+      ],
+      "alignment": [
+        {
+          "op": "match",
+          "target": "t",
+          "recognized": "t"
+        },
+        {
+          "op": "match",
+          "target": "u",
+          "recognized": "u"
+        },
+        {
+          "op": "match",
+          "target": "n",
+          "recognized": "n"
+        },
+        {
+          "op": "match",
+          "target": "a",
+          "recognized": "a"
+        },
+        {
+          "op": "match",
+          "target": "b",
+          "recognized": "b"
+        },
+        {
+          "op": "match",
+          "target": "i",
+          "recognized": "i"
+        },
+        {
+          "op": "match",
+          "target": "k",
+          "recognized": "k"
+        },
+        {
+          "op": "match",
+          "target": "u",
+          "recognized": "u"
+        }
+      ],
+      "ppc": 1.0,
+      "suggestedCorrect": true,
+      "latencyMs": 0,
+      "cached": true
+    },
+    "nwr7": {
+      "target": [
+        "n",
+        "i",
+        "m",
+        "a",
+        "k",
+        "u",
+        "s",
+        "a"
+      ],
+      "recognized": [
+        "n",
+        "i",
+        "m",
+        "a",
+        "k",
+        "u",
+        "s",
+        "a"
+      ],
+      "recognizedRaw": [
+        "n",
+        "i",
+        "m",
+        "a",
+        "k",
+        "u",
+        "s",
+        "a"
+      ],
+      "alignment": [
+        {
+          "op": "match",
+          "target": "n",
+          "recognized": "n"
+        },
+        {
+          "op": "match",
+          "target": "i",
+          "recognized": "i"
+        },
+        {
+          "op": "match",
+          "target": "m",
+          "recognized": "m"
+        },
+        {
+          "op": "match",
+          "target": "a",
+          "recognized": "a"
+        },
+        {
+          "op": "match",
+          "target": "k",
+          "recognized": "k"
+        },
+        {
+          "op": "match",
+          "target": "u",
+          "recognized": "u"
+        },
+        {
+          "op": "match",
+          "target": "s",
+          "recognized": "s"
+        },
+        {
+          "op": "match",
+          "target": "a",
+          "recognized": "a"
+        }
+      ],
+      "ppc": 1.0,
+      "suggestedCorrect": true,
+      "latencyMs": 0,
+      "cached": true
+    },
+    "nwr8": {
+      "target": [
+        "k",
+        "u",
+        "b",
+        "a",
+        "l",
+        "i",
+        "t",
+        "u"
+      ],
+      "recognized": [
+        "k",
+        "u",
+        "b",
+        "a",
+        "l",
+        "i",
+        "t",
+        "u"
+      ],
+      "recognizedRaw": [
+        "k",
+        "u",
+        "b",
+        "a",
+        "l",
+        "i",
+        "t",
+        "u"
+      ],
+      "alignment": [
+        {
+          "op": "match",
+          "target": "k",
+          "recognized": "k"
+        },
+        {
+          "op": "match",
+          "target": "u",
+          "recognized": "u"
+        },
+        {
+          "op": "match",
+          "target": "b",
+          "recognized": "b"
+        },
+        {
+          "op": "match",
+          "target": "a",
+          "recognized": "a"
+        },
+        {
+          "op": "match",
+          "target": "l",
+          "recognized": "l"
+        },
+        {
+          "op": "match",
+          "target": "i",
+          "recognized": "i"
+        },
+        {
+          "op": "match",
+          "target": "t",
+          "recognized": "t"
+        },
+        {
+          "op": "match",
+          "target": "u",
+          "recognized": "u"
+        }
+      ],
+      "ppc": 1.0,
+      "suggestedCorrect": true,
+      "latencyMs": 0,
+      "cached": true
+    }
+  }
+}

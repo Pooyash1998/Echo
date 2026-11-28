@@ -1,0 +1,42 @@
+{
+  "schema": "echo-indicator-set/1",
+  "id": "echo-language-kita",
+  "version": "1.0.0-prototype",
+  "source": "Simulated Galatea export. Thresholds are placeholders and not clinically validated.",
+  "ageRangeMonths": { "min": 42, "max": 71 },
+  "ageBands": [
+    { "id": "A", "minMonths": 42, "maxMonths": 53, "nwrLowBelow": 4, "germanLowBelow": 0.40 },
+    { "id": "B", "minMonths": 54, "maxMonths": 65, "nwrLowBelow": 5, "germanLowBelow": 0.50 },
+    { "id": "C", "minMonths": 66, "maxMonths": 71, "nwrLowBelow": 6, "germanLowBelow": 0.60 }
+  ],
+  "minimumAdministered": { "nwr": 6, "sr": 4, "comp": 4 },
+  "longExposureMonths": 36,
+  "homeLangDev": { "questions": ["q1", "q2", "q3", "q5", "q6"], "signalAtOrAbove": 4, "maxDontKnow": 2 },
+  "familyConcern": { "familyQuestion": "q7", "familyValue": "yes", "concernQuestion": "q9", "concernAtOrAbove": 1 },
+  "routing": { "referAtOrAboveSignals": 2, "recheckAtSignals": 1, "recheckMonths": 3, "moreGermanRecheckMonths": 6 },
+  "signals": [
+    { "id": "IND-NWR-LOW", "kind": "warning",
+      "title_en": "Nonword repetition below threshold",
+      "rationale_en": "Repeating made-up words shows how well a child holds and reproduces new sound patterns. It depends little on knowing any particular language and is a recognised marker of language disorder, also in multilingual children.",
+      "evidence": ["LITMUS quasi-universal nonword repetition (COST Action IS0804)"] },
+    { "id": "IND-HOME-LANG-DEV", "kind": "warning",
+      "title_en": "Late or limited development in the home language",
+      "rationale_en": "Parents report late or limited development in the child's strongest home language. Difficulties across all of a child's languages point to a language disorder rather than to limited German exposure.",
+      "evidence": ["ALDeQ logic (Paradis et al. 2010)", "Q-BEx risk indices"] },
+    { "id": "IND-FAMILY-CONCERN", "kind": "warning",
+      "title_en": "Family history plus parental concern",
+      "rationale_en": "Language and reading difficulties run in families, and parental concern is a meaningful signal. Together they raise the likelihood of a persistent difficulty.",
+      "evidence": ["CATALISE risk factors"] },
+    { "id": "IND-DE-LOW-LONG", "kind": "warning",
+      "title_en": "German still low after 3+ years of exposure",
+      "rationale_en": "German is still weak after three or more years of regular exposure. On its own this is not proof of a disorder, but together with another signal it warrants an assessment.",
+      "evidence": ["Expert consensus placeholder"] }
+  ],
+  "notes": [
+    { "id": "IND-DE-LOW", "message_en": "German is below the age-band threshold. With less than 3 years of German this is expected and is best met with more German input." },
+    { "id": "IND-HEARING", "message_en": "Parents report frequent ear infections or a hearing problem. A hearing test should come first." },
+    { "id": "IND-INTELLIGIBILITY", "message_en": "People outside the family rarely understand the child. Pronunciation may need a separate look." },
+    { "id": "IND-THERAPY", "message_en": "The child is already in speech therapy." },
+    { "id": "IND-INCOMPLETE", "message_en": "Some tasks were not administered; signals based on them were not evaluated." }
+  ]
+}

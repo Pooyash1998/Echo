@@ -1,0 +1,31 @@
+{
+  "nwr": [
+    { "id": "nwr0", "practice": true, "text": "lumi", "phones": ["l","u","m","i"] },
+    { "id": "nwr1", "text": "tiku", "phones": ["t","i","k","u"] },
+    { "id": "nwr2", "text": "nibu", "phones": ["n","i","b","u"] },
+    { "id": "nwr3", "text": "bulika", "phones": ["b","u","l","i","k","a"] },
+    { "id": "nwr4", "text": "tisanu", "phones": ["t","i","s","a","n","u"] },
+    { "id": "nwr5", "text": "makuli", "phones": ["m","a","k","u","l","i"] },
+    { "id": "nwr6", "text": "tunabiku", "phones": ["t","u","n","a","b","i","k","u"] },
+    { "id": "nwr7", "text": "nimakusa", "phones": ["n","i","m","a","k","u","s","a"] },
+    { "id": "nwr8", "text": "kubalitu", "phones": ["k","u","b","a","l","i","t","u"] }
+  ],
+  "sr": [
+    { "id": "sr0", "practice": true, "text": "Das ist ein Hund." },
+    { "id": "sr1", "text": "Der Junge spielt im Garten." },
+    { "id": "sr2", "text": "Die Katze trinkt keine Milch." },
+    { "id": "sr3", "text": "Mama hat den Kuchen gebacken." },
+    { "id": "sr4", "text": "Wo hat der Hund den Ball versteckt?" },
+    { "id": "sr5", "text": "Ich weiß, dass der Vogel singen kann." },
+    { "id": "sr6", "text": "Der Ball wird von dem Mädchen geworfen." }
+  ],
+  "comp": [
+    { "id": "c0", "practice": true, "text": "Zeig mir den Apfel.", "target": "apple", "distractors": ["banana", "pear", "grapes"] },
+    { "id": "c1", "text": "Die Katze ist unter dem Stuhl.", "target": "cat_under_chair", "distractors": ["cat_on_chair", "cat_next_to_chair", "cat_alone"] },
+    { "id": "c2", "text": "Der Junge hat keinen Hut.", "target": "boy_no_hat", "distractors": ["boy_hat", "girl_no_hat", "girl_hat"] },
+    { "id": "c3", "text": "Der Hund ist größer als die Katze.", "target": "big_dog_small_cat", "distractors": ["small_dog_big_cat", "dog_cat_same", "big_dog_alone"] },
+    { "id": "c4", "text": "Das Mädchen gibt dem Jungen den Ball.", "target": "girl_gives_boy_ball", "distractors": ["boy_gives_girl_ball", "girl_holds_ball", "boy_holds_ball"] },
+    { "id": "c5", "text": "Der Junge wird vom Mädchen geschoben.", "target": "girl_pushes_boy", "distractors": ["boy_pushes_girl", "girl_boy_standing", "boy_alone"] },
+    { "id": "c6", "text": "Die Bälle sind rot.", "target": "red_balls", "distractors": ["red_ball", "blue_balls", "blue_ball"] }
+  ]
+}

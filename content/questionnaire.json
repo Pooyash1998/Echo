@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "questions": [
+    { "id": "q1", "scored": true, "options": [
+      { "id": "before_12m", "points": 0, "tone": "good" }, { "id": "m12_18", "points": 0, "tone": "good" },
+      { "id": "m18_24", "points": 1, "tone": "mid" }, { "id": "after_24m", "points": 2, "tone": "bad" },
+      { "id": "dont_know", "points": 0, "tone": "unknown", "missing": true } ] },
+    { "id": "q2", "scored": true, "options": [
+      { "id": "before_24m", "points": 0, "tone": "good" }, { "id": "m24_30", "points": 1, "tone": "mid" },
+      { "id": "after_30m", "points": 2, "tone": "bad" }, { "id": "not_yet", "points": 2, "tone": "bad" },
+      { "id": "dont_know", "points": 0, "tone": "unknown", "missing": true } ] },
+    { "id": "q3", "scored": true, "options": [
+      { "id": "same_or_better", "points": 0, "tone": "good" }, { "id": "bit_less", "points": 1, "tone": "mid" },
+      { "id": "much_less", "points": 2, "tone": "bad" }, { "id": "dont_know", "points": 0, "tone": "unknown", "missing": true } ] },
+    { "id": "q4", "scored": false, "note": "IND-INTELLIGIBILITY", "noteWhen": "rarely", "options": [
+      { "id": "mostly", "tone": "good" }, { "id": "sometimes", "tone": "mid" }, { "id": "rarely", "tone": "bad" },
+      { "id": "dont_know", "tone": "unknown" } ] },
+    { "id": "q5", "scored": true, "options": [
+      { "id": "easily", "points": 0, "tone": "good" }, { "id": "sometimes", "points": 1, "tone": "mid" },
+      { "id": "often_not", "points": 2, "tone": "bad" }, { "id": "dont_know", "points": 0, "tone": "unknown", "missing": true } ] },
+    { "id": "q6", "scored": true, "options": [
+      { "id": "sentences", "points": 0, "tone": "good" }, { "id": "short_phrases", "points": 1, "tone": "mid" },
+      { "id": "hardly", "points": 2, "tone": "bad" }, { "id": "dont_know", "points": 0, "tone": "unknown", "missing": true } ] },
+    { "id": "q7", "scored": false, "options": [
+      { "id": "no", "tone": "neutral" }, { "id": "yes", "tone": "neutral" }, { "id": "dont_know", "tone": "unknown" } ] },
+    { "id": "q8", "scored": false, "note": "IND-HEARING", "noteWhen": "yes", "options": [
+      { "id": "no", "tone": "neutral" }, { "id": "yes", "tone": "neutral" }, { "id": "dont_know", "tone": "unknown" } ] },
+    { "id": "q9", "scored": false, "options": [
+      { "id": "not", "points": 0, "tone": "good" }, { "id": "bit", "points": 1, "tone": "mid" }, { "id": "very", "points": 2, "tone": "bad" } ] },
+    { "id": "q10", "scored": false, "note": "IND-THERAPY", "noteWhen": "current", "options": [
+      { "id": "never", "tone": "neutral" }, { "id": "current", "tone": "neutral" }, { "id": "past", "tone": "neutral" } ] }
+  ]
+}

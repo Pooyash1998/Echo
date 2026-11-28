@@ -1,0 +1,118 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Kita {
+  id     String  @id @default(cuid())
+  name   String
+  city   String
+  groups Group[]
+}
+
+model Group {
+  id       String    @id @default(cuid())
+  name     String
+  kitaId   String
+  kita     Kita      @relation(fields: [kitaId], references: [id])
+  children Child[]
+  teachers Teacher[]
+}
+
+model Teacher {
+  id      String @id @default(cuid())
+  name    String
+  groupId String
+  group   Group  @relation(fields: [groupId], references: [id])
+}
+
+model Child {
+  id                  String        @id @default(cuid())
+  groupId             String
+  group               Group         @relation(fields: [groupId], references: [id])
+  firstName           String
+  lastInitial         String
+  birthMonth          String        // "YYYY-MM"
+  languages           String        // JSON array of ISO codes, e.g. ["tr","de"]
+  homeLanguage        String        // ISO code used in letters
+  strongestLanguage   String
+  germanExposureStart String        // "YYYY-MM"; equals birthMonth for German-only children
+  inSpeechTherapy     Boolean       @default(false)
+  consentScreening    Boolean       @default(false)
+  consentAudio        Boolean       @default(false)
+  consentDate         DateTime?
+  isGuest             Boolean       @default(false)
+  sessions            Session[]
+  parentChecks        ParentCheck[]
+  results             Result[]
+  followUps           FollowUp[]
+}
+
+model Session {
+  id          String         @id @default(cuid())
+  childId     String
+  child       Child          @relation(fields: [childId], references: [id])
+  teacherId   String
+  ageMonths   Int
+  status      String         // in_progress | complete | incomplete
+  startedAt   DateTime       @default(now())
+  completedAt DateTime?
+  responses   ItemResponse[]
+}
+
+model ItemResponse {
+  id             String   @id @default(cuid())
+  sessionId      String
+  session        Session  @relation(fields: [sessionId], references: [id])
+  task           String   // nwr | sr | comp
+  itemId         String
+  administered   Boolean
+  teacherScore   Int?     // nwr 0/1, sr 0-2, comp 0/1
+  aiSuggestion   Int?
+  aiDetail       String?  // JSON from the scoring service, never audio
+  selectedOption String?  // comp only
+  createdAt      DateTime @default(now())
+
+  @@unique([sessionId, task, itemId])
+}
+
+model ParentCheck {
+  id          String    @id @default(cuid())
+  childId     String
+  child       Child     @relation(fields: [childId], references: [id])
+  token       String    @unique
+  language    String?
+  answers     String?   // JSON { "q1": "after_24m", ... }
+  createdAt   DateTime  @default(now())
+  expiresAt   DateTime
+  completedAt DateTime?
+}
+
+model Result {
+  id                  String   @id @default(cuid())
+  childId             String
+  child               Child    @relation(fields: [childId], references: [id])
+  sessionId           String?
+  parentCheckId       String?
+  route               String
+  provisional         Boolean
+  recheckInMonths     Int?
+  evaluation          String   // full EvaluationResult JSON
+  indicatorSetVersion String
+  createdAt           DateTime @default(now())
+}
+
+model FollowUp {
+  id        String   @id @default(cuid())
+  childId   String
+  child     Child    @relation(fields: [childId], references: [id])
+  resultId  String
+  status    String   // letter_given | appointment_booked | seen_by_doctor | in_therapy | no_response
+  dueAt     DateTime
+  note      String?
+  updatedAt DateTime @updatedAt
+}

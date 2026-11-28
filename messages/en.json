@@ -1,0 +1,253 @@
+{
+  "_meta": { "locale": "en", "master": true },
+  "common": {
+    "appName": "Echo",
+    "tagline": "Language screening for every child",
+    "disclaimer": "Screening prototype – not a diagnosis. Thresholds not validated.",
+    "intendedUse": "Echo helps Kita teachers document language observations and decide whether to recommend that parents see their pediatrician. Echo does not diagnose.",
+    "provisional": "provisional – parent check missing",
+    "indicatorSet": "Indicator set {version}",
+    "back": "Back",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "yes": "Yes",
+    "no": "No",
+    "loading": "Loading…",
+    "error": "Something went wrong. Please try again.",
+    "months": "{n} months",
+    "ageYm": "{y};{m}",
+    "logout": "Log out",
+    "languageToggle": "Deutsch",
+    "about": "About Echo",
+    "demo": "Demo"
+  },
+  "lang": {
+    "de": "German", "en": "English", "tr": "Turkish", "ar": "Arabic", "uk": "Ukrainian",
+    "ru": "Russian", "pl": "Polish", "it": "Italian", "fr": "French", "es": "Spanish"
+  },
+  "route": {
+    "refer": { "label": "Refer for assessment", "meaning": "Several signals point to a possible persistent language difficulty. Recommend that the parents see their pediatrician." },
+    "recheck": { "label": "Re-check in 3 months", "meaning": "One signal fired. Observe closely and repeat the screening in about 3 months." },
+    "more_german": { "label": "Needs more German", "meaning": "German is still developing after a short exposure, the home language looks typical. Offer more German, re-check in 6 months." },
+    "on_track": { "label": "On track", "meaning": "No signals fired. Language development looks typical." },
+    "already_supported": { "label": "Already in therapy", "meaning": "The child is already in speech therapy. Results are shown for information." },
+    "pending": { "label": "Not yet screened", "meaning": "No completed screening yet." },
+    "out_of_range": { "label": "Outside age range", "meaning": "Echo is designed for children aged 3;6 to 5;11." }
+  },
+  "login": {
+    "title": "Who is screening today?",
+    "subtitle": "Pick your name. This prototype has no passwords."
+  },
+  "nav": { "dashboard": "Group", "demo": "Demo controls", "about": "About" },
+  "dashboard": {
+    "title": "{group}",
+    "kpi": {
+      "screened": "Screened",
+      "refer": "Refer",
+      "recheck": "Re-check",
+      "moreGerman": "Needs more German",
+      "parentPending": "Parent checks pending"
+    },
+    "filter": { "all": "All", "action": "Action needed", "notScreened": "Not screened" },
+    "badge": { "parentPending": "Parent check pending", "followUpDue": "Follow-up due" },
+    "guestCard": "Jury try-out",
+    "guestHint": "Play the nonword game. Not counted, never gets a route.",
+    "empty": "No children match this filter."
+  },
+  "child": {
+    "birthMonth": "Birth month",
+    "age": "Age",
+    "languages": "Languages",
+    "homeLanguage": "Home language",
+    "strongestLanguage": "Strongest language",
+    "exposureStart": "German contact since",
+    "exposureMonths": "German contact",
+    "inTherapy": "Currently in speech therapy",
+    "consent": "Consent",
+    "consentScreening": "Screening consent",
+    "consentAudio": "Audio processing",
+    "consentOnFile": "on file since {date}",
+    "consentMissing": "missing",
+    "actions": "Actions",
+    "startScreening": "Start screening",
+    "resumeScreening": "Resume screening",
+    "parentCheck": "Parent check",
+    "viewResult": "View result",
+    "history": "History",
+    "noResults": "No results yet.",
+    "parentCheckQrTitle": "Parent check for {name}",
+    "parentCheckQrHint": "Let the parent scan this code. The link is valid for 7 days.",
+    "parentCheckDone": "Parent check received {date}",
+    "parentCheckOpen": "Parent check sent, waiting for answers",
+    "editProfile": "Edit profile",
+    "languagesHint": "ISO codes, comma separated, e.g. tr, de",
+    "saved": "Saved. Route recomputed.",
+    "guest": "Guest profile – excluded from KPIs, never gets a route."
+  },
+  "screen": {
+    "consentTitle": "Before we start",
+    "consentScreening": "Parental consent for screening is on file",
+    "consentScreeningMissing": "Screening consent is not on file. Please get consent first.",
+    "consentAudio": "Audio may be processed for scoring and is deleted immediately",
+    "consentAudioHint": "If off, you score alone without AI suggestions.",
+    "micDenied": "Microphone access was denied. You can continue and score yourself.",
+    "start": "Start",
+    "practice": "Practice",
+    "game": { "nwr": "Echo's space friends", "sr": "Say it back to Echo", "comp": "Find the picture" },
+    "replay": "Replay",
+    "record": "Record",
+    "stop": "Stop",
+    "correct": "Correct",
+    "incorrect": "Incorrect",
+    "skip": "Skip",
+    "srExact": "2 Exact",
+    "srSmall": "1 Small errors",
+    "srBig": "0 Big errors / no answer",
+    "endGame": "End game",
+    "aiUnavailable": "AI unavailable – please score yourself",
+    "aiThinking": "AI is listening…",
+    "aiSuggest": "AI: {phones} → {matches}/{total} sounds ({pct}%) · suggestion: {verdict}",
+    "aiCached": "cached",
+    "item": "Item {n} of {total}",
+    "celebrate": "Great job!",
+    "finish": "Finish",
+    "finished": "Screening saved.",
+    "collapse": "Hide teacher bar",
+    "expand": "Show teacher bar",
+    "exit": "Leave child mode"
+  },
+  "result": {
+    "title": "Result",
+    "why": "Why this route",
+    "notFired": "Checks that did not fire",
+    "notEvaluated": "not evaluated",
+    "notes": "Notes",
+    "scores": "Scores",
+    "task": "Task",
+    "raw": "Result",
+    "threshold": "Prototype threshold (band {band})",
+    "parentStatus": "Parent check",
+    "recheckIn": "Re-check in {n} months",
+    "letter": "Family letter",
+    "doctor": "Doctor summary"
+  },
+  "task": { "nwr": "Nonword repetition", "sr": "Sentence repetition", "comp": "Sentence comprehension", "composite": "German composite" },
+  "ind": {
+    "IND-NWR-LOW": {
+      "title": "Nonword repetition below threshold",
+      "rationale": "Repeating made-up words shows how well a child holds and reproduces new sound patterns. It depends little on knowing any particular language and is a recognised marker of language disorder, also in multilingual children."
+    },
+    "IND-HOME-LANG-DEV": {
+      "title": "Late or limited development in the home language",
+      "rationale": "Parents report late or limited development in the child's strongest home language. Difficulties across all of a child's languages point to a language disorder rather than to limited German exposure."
+    },
+    "IND-FAMILY-CONCERN": {
+      "title": "Family history plus parental concern",
+      "rationale": "Language and reading difficulties run in families, and parental concern is a meaningful signal. Together they raise the likelihood of a persistent difficulty."
+    },
+    "IND-DE-LOW-LONG": {
+      "title": "German still low after 3+ years of exposure",
+      "rationale": "German is still weak after three or more years of regular exposure. On its own this is not proof of a disorder, but together with another signal it warrants an assessment."
+    },
+    "IND-DE-LOW": { "message": "German is below the age-band threshold. With less than 3 years of German this is expected and is best met with more German input." },
+    "IND-HEARING": { "message": "Parents report frequent ear infections or a hearing problem. A hearing test should come first." },
+    "IND-INTELLIGIBILITY": { "message": "People outside the family rarely understand the child. Pronunciation may need a separate look." },
+    "IND-THERAPY": { "message": "The child is already in speech therapy." },
+    "IND-INCOMPLETE": { "message": "Some tasks were not administered; signals based on them were not evaluated." }
+  },
+  "parent": {
+    "pickLanguage": "Choose your language",
+    "introTitle": "Hello! A few questions about {name}",
+    "intro": "Your Kita uses a short language game. These 10 questions about your child's language at home help us understand your child better. It takes about 5 minutes. Your answers stay with the Kita.",
+    "start": "Start",
+    "next": "Next",
+    "back": "Back",
+    "submit": "Send answers",
+    "sending": "Sending…",
+    "retry": "Could not send. We will try again automatically.",
+    "listen": "Listen",
+    "progress": "Question {n} of {total}",
+    "homeLanguageHint": "\"Home language\" means the language you speak most with your child.",
+    "thanksTitle": "Thank you!",
+    "thanks": "Your teacher will talk with you.",
+    "tipsTitle": "Two everyday tips",
+    "tip1": "Talk with your child in the language you know best. It helps German too.",
+    "tip2": "Look at picture books together and let your child point and name things.",
+    "expired": "This link has expired. Please ask your Kita for a new one.",
+    "notFound": "This link is not valid. Please ask your Kita for a new one.",
+    "alreadyDone": "These answers were already sent. Thank you!",
+    "unverified": "Machine translation, not yet checked by a native speaker.",
+    "untranslated": "Not yet translated – shown in English.",
+    "q1": { "text": "When did your child say their first words, in any language?",
+      "opt": { "before_12m": "Before 1 year", "m12_18": "1 to 1½ years", "m18_24": "1½ to 2 years", "after_24m": "After 2 years", "dont_know": "I don't know" } },
+    "q2": { "text": "When did your child first put two words together, like \"more milk\"?",
+      "opt": { "before_24m": "Before 2 years", "m24_30": "2 to 2½ years", "after_30m": "After 2½ years", "not_yet": "Not yet", "dont_know": "I don't know" } },
+    "q3": { "text": "Compared with children of the same age who speak your home language, how does your child speak?",
+      "opt": { "same_or_better": "The same or better", "bit_less": "A bit less", "much_less": "Much less", "dont_know": "I don't know" } },
+    "q4": { "text": "Do people outside the family understand your child in your home language?",
+      "opt": { "mostly": "Mostly", "sometimes": "Sometimes", "rarely": "Rarely", "dont_know": "I don't know" } },
+    "q5": { "text": "Does your child understand you in your home language without gestures, e.g. \"Bring your shoes from the bedroom\"?",
+      "opt": { "easily": "Easily", "sometimes": "Sometimes", "often_not": "Often not", "dont_know": "I don't know" } },
+    "q6": { "text": "Does your child tell you what happened during the day, in any language?",
+      "opt": { "sentences": "Yes, in sentences", "short_phrases": "In short phrases", "hardly": "Hardly", "dont_know": "I don't know" } },
+    "q7": { "text": "Has anyone in the close family had difficulties learning to talk, read or write?",
+      "opt": { "no": "No", "yes": "Yes", "dont_know": "I don't know" } },
+    "q8": { "text": "Has your child often had ear infections or a hearing problem?",
+      "opt": { "no": "No", "yes": "Yes", "dont_know": "I don't know" } },
+    "q9": { "text": "Are you worried about how your child speaks or understands?",
+      "opt": { "not": "Not worried", "bit": "A bit worried", "very": "Very worried" } },
+    "q10": { "text": "Has your child ever seen a speech therapist?",
+      "opt": { "never": "Never", "current": "Yes, right now", "past": "Yes, in the past" } }
+  },
+  "letter": {
+    "greeting": "Dear parents of {childName},",
+    "opening": "at Kita we played a language game with {childName}.",
+    "notDiagnosis": "This is not a diagnosis.",
+    "refer": {
+      "harder": "Some tasks were harder for {childName} than for most children of the same age.",
+      "notOnlyGerman": "Your answers show that this is not only about German but also about {homeLanguage}.",
+      "specialist": "But a specialist should take a closer look at {childName}'s language.",
+      "appointment": "Please make an appointment with your pediatrician and bring this letter and the page for the doctor.",
+      "insurance": "Health insurance pays for speech therapy (Logopädie) when the doctor prescribes it."
+    },
+    "keepHomeLanguage": "Keep speaking {homeLanguage} at home. It helps with German too.",
+    "questions": "If you have questions, please talk to me.",
+    "recheck": {
+      "hard": "Some tasks were still a bit hard for {childName}.",
+      "reasons": "That can have many reasons.",
+      "repeat": "We will repeat the game in about 3 months and pay close attention until then.",
+      "worried": "If you are worried, please talk to us or to your pediatrician."
+    },
+    "moreGerman": {
+      "learning": "{childName} is learning German right now.",
+      "normal": "That is completely normal for children with two languages.",
+      "homeGood": "Your answers show that {childName} is developing well in {homeLanguage}.",
+      "keepHome": "Keep speaking {homeLanguage} at home; it helps with German too.",
+      "vorkurs": "The Kita will support {childName}'s German, for example in the Vorkurs Deutsch.",
+      "again": "We will look again in about 6 months."
+    },
+    "onTrack": {
+      "fine": "Everything looks on track.",
+      "together": "Reading, talking and playing together helps every child's language."
+    },
+    "signature": "{teacherName}, {kitaName}, {date}",
+    "audio": { "childName": "your child", "homeLanguage": "your home language" },
+    "title": "Letter to the family",
+    "print": "Print",
+    "play": "Play audio",
+    "pickLanguage": "Letter language"
+  },
+  "coaching": {
+    "w1": {
+      "strategy": "Follow your child's lead",
+      "explanation": "Play what your child chooses. Talk about what they do in short sentences. Wait and give time to answer. Comment more, ask fewer questions.",
+      "mission": "Today: 5 minutes of play where you only comment, no questions."
+    },
+    "w2": {
+      "strategy": "Add one word",
+      "explanation": "When your child says something, repeat it correctly and add one word: \"Auto!\" becomes \"Ja, ein rotes Auto.\" Don't ask your child to repeat.",
+      "mission": "Today: expand five of your child's sentences."
+    }
+  }
+}

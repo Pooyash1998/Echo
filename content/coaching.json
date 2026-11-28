@@ -1,0 +1,8 @@
+{
+  "version": "1.0",
+  "reviewNote": "General language-supporting strategies; a speech therapist must review them before real use.",
+  "weeks": [
+    { "week": 1, "id": "w1", "keys": { "strategy": "coaching.w1.strategy", "explanation": "coaching.w1.explanation", "mission": "coaching.w1.mission" }, "audioKey": "coaching_w1" },
+    { "week": 2, "id": "w2", "keys": { "strategy": "coaching.w2.strategy", "explanation": "coaching.w2.explanation", "mission": "coaching.w2.mission" }, "audioKey": "coaching_w2" }
+  ]
+}
