@@ -539,5 +539,55 @@
       "in_therapy": "In Therapie",
       "no_response": "Keine Rückmeldung"
     }
+  },
+  "story": {
+    "title": "Nacherzählung",
+    "badge": "Experimentell",
+    "intro": "Ein Kind erzählt die Bildergeschichte nach. Echo zeigt Äußerungen, mittlere Äußerungslänge, Satztypen und einfache Grammatik-Hinweise. Das ist eine Hilfe für Fachkräfte der Logopädie, keine Bewertung des Kindes.",
+    "link": "Experimentell: Nacherzählung",
+    "sample": "Beispiel",
+    "sampleLabel": "Simulierte Probe (Erwachsenenstimme)",
+    "placeholder": "Platzhalter-Transkript",
+    "noAudio": "Die Aufnahme der simulierten Probe folgt; bis dahin wird ein Platzhalter-Transkript analysiert.",
+    "wordsN": "{n} Wörter",
+    "edit": "Transkript bearbeiten und neu analysieren",
+    "analyse": "Analysieren (live)",
+    "reset": "Beispiel wiederherstellen",
+    "unavailable": "Analyse-Dienst nicht erreichbar – die vorberechnete Analyse bleibt sichtbar.",
+    "clause": {
+      "main": "Hauptsatz",
+      "sub": "Nebensatz ({conj})",
+      "relative": "Relativsatz",
+      "fragment": "ohne finites Verb"
+    },
+    "issue": {
+      "verb_final": {
+        "title": "Verbstellung im Nebensatz",
+        "hint": "Verbstellung: Nach „dass“, „wenn“ oder „ob“ steht das gebeugte Verb meist am Ende („…, dass der Ball runterkommt“); „weil“ mit Verb an zweiter Stelle ist gesprochenes Deutsch und wird nicht markiert."
+      },
+      "agreement": {
+        "title": "Subjekt-Verb-Übereinstimmung",
+        "hint": "Übereinstimmung: Subjekt und gebeugtes Verb passen in Person oder Zahl nicht zusammen („ein Vogel kommen“)."
+      }
+    },
+    "metric": {
+      "mlu": "Mittlere Äußerungslänge (Wörter)",
+      "utterances": "Äußerungen",
+      "words": "Wörter",
+      "subordinate": "Nebensätze",
+      "verbFinal": "Hinweise Verbstellung",
+      "agreement": "Hinweise Übereinstimmung"
+    },
+    "grammarTitle": "Geschichte erzählt? (pro Bild)",
+    "element": {
+      "setting": "Ausgangslage",
+      "initiating_event": "Problem",
+      "attempt": "Lösungsversuch",
+      "outcome": "Auflösung"
+    },
+    "notMentioned": "nicht erwähnt",
+    "experimentalTitle": "Experimentell",
+    "experimentalText": "Regelbasierte Analyse mit einem allgemeinen Sprachmodell für Erwachsenen-Deutsch. Hinweise können falsch sein und sind nur ein Ausgangspunkt für das Gespräch mit einer Logopädin. Keine Normwerte.",
+    "model": "Modell: {model} · Transkript: faster-whisper oder Platzhalter"
   }
 }

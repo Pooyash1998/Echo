@@ -539,5 +539,55 @@
       "in_therapy": "In therapy",
       "no_response": "No response"
     }
+  },
+  "story": {
+    "title": "Story retell",
+    "badge": "Experimental",
+    "intro": "A child retells the picture story. Echo shows utterances, mean length of utterance, clause types and simple grammar hints. This is an aid for speech therapists, not an assessment of the child.",
+    "link": "Experimental: story retell",
+    "sample": "Sample",
+    "sampleLabel": "Simulated sample (adult voice)",
+    "placeholder": "Placeholder transcript",
+    "noAudio": "The simulated sample recording will follow; until then a placeholder transcript is analysed.",
+    "wordsN": "{n} words",
+    "edit": "Edit transcript and re-analyse",
+    "analyse": "Analyse (live)",
+    "reset": "Restore sample",
+    "unavailable": "Analysis service unreachable – the precomputed analysis stays visible.",
+    "clause": {
+      "main": "main clause",
+      "sub": "subordinate ({conj})",
+      "relative": "relative clause",
+      "fragment": "no finite verb"
+    },
+    "issue": {
+      "verb_final": {
+        "title": "Verb position in subordinate clause",
+        "hint": "Verb position: after \"dass\", \"wenn\" or \"ob\" the finite verb usually comes last; \"weil\" with verb-second order is spoken German and is not marked."
+      },
+      "agreement": {
+        "title": "Subject-verb agreement",
+        "hint": "Agreement: subject and finite verb do not match in person or number (\"ein Vogel kommen\")."
+      }
+    },
+    "metric": {
+      "mlu": "Mean length of utterance (words)",
+      "utterances": "Utterances",
+      "words": "Words",
+      "subordinate": "Subordinate clauses",
+      "verbFinal": "Verb-position hints",
+      "agreement": "Agreement hints"
+    },
+    "grammarTitle": "Story told? (per picture)",
+    "element": {
+      "setting": "Setting",
+      "initiating_event": "Problem",
+      "attempt": "Attempt",
+      "outcome": "Resolution"
+    },
+    "notMentioned": "not mentioned",
+    "experimentalTitle": "Experimental",
+    "experimentalText": "Rule-based analysis with a general language model for adult German. Hints may be wrong and are only a starting point for a conversation with a speech therapist. No norms.",
+    "model": "Model: {model} · transcript: faster-whisper or placeholder"
   }
 }

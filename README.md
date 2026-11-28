@@ -25,7 +25,7 @@ Children with another home language are both over-referred ("their German is wea
 | ![Emir before](docs/screenshots/03-emir-result-before-ipad.png) Emir before the parent check: *re-check, provisional* | ![Thank you](docs/screenshots/07-parent-check-thanks-tr-phone.png) Thank-you screen. The route is never shown to parents |
 | ![Emir after](docs/screenshots/08-emir-result-after-ipad.png) …and after: *refer*, because his Turkish developed late too | ![While you wait](docs/screenshots/13-while-you-wait-tr-phone.png) While-you-wait ideas for the family |
 
-More: [why panel](docs/screenshots/09-why-panel-ipad.png) · [letter (Turkish)](docs/screenshots/10-letter-tr-ipad.png) · [letter (Arabic)](docs/screenshots/10-letter-ar-ipad.png) · [doctor summary](docs/screenshots/11-doctor-summary-ipad.png) · [indicator-set diff](docs/screenshots/14-settings-indicator-diff-ipad.png) · [dashboard after](docs/screenshots/15-dashboard-after-ipad.png) · [backup video](docs/demo/)
+More: [why panel](docs/screenshots/09-why-panel-ipad.png) · [letter (Turkish)](docs/screenshots/10-letter-tr-ipad.png) · [letter (Arabic)](docs/screenshots/10-letter-ar-ipad.png) · [doctor summary](docs/screenshots/11-doctor-summary-ipad.png) · [indicator-set diff](docs/screenshots/14-settings-indicator-diff-ipad.png) · [dashboard after](docs/screenshots/15-dashboard-after-ipad.png) · [story retell (experimental)](docs/screenshots/16-story-retell-ipad.png) · [backup video](docs/demo/)
 
 ## How it works
 
@@ -90,6 +90,10 @@ flowchart TD
 
 The engine is a pure function (`lib/engine/evaluate.ts`) with unit tests for every case in the spec, including the live demo: Emir flips from *re-check* to *refer* when his mother's Turkish answers arrive.
 
+### Experimental: story retell
+
+Behind `STORY_ENABLED=true`, `/story` shows an original four-picture story and analyses a retell: faster-whisper transcript (precomputed for the simulated sample), then spaCy (`de_core_news_sm`) in the scoring service for utterance segmentation, mean length of utterance, clause types, a verb-final check in *dass/wenn/ob* clauses, a subject-verb agreement heuristic and a story-grammar checklist per picture. Rule-based, no LLM, labelled "experimental", no norms.
+
 ## Privacy by design
 
 - **No audio is stored.** Clips go from the browser to the local scoring service, are decoded to a temp file and deleted in `finally`. No audio, names or transcripts in logs; for sentences only error counts are kept.
@@ -139,7 +143,7 @@ Open `/login` → *Sabine K.* · `/demo` resets the data and shows Emir's parent
 
 Tests: `pnpm test` (engine, seed, content and copy rules) · `pnpm typecheck` · `pnpm lint` · `cd services/scoring && .venv/bin/python -m pytest`.
 
-Optional build-time content: `pnpm content:tts` (needs `TTS_API_KEY`; the browser's speech synthesis is the fallback) · `pnpm content:translate` (translation status report).
+Optional: `STORY_ENABLED=true` and `pnpm story:precompute` for the experimental story retell · build-time content: `pnpm content:tts` (needs `TTS_API_KEY`; the browser's speech synthesis is the fallback) · `pnpm content:translate` (translation status report).
 
 ## Repository map
 

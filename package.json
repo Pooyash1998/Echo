@@ -13,7 +13,8 @@
     "db:reset": "prisma migrate reset --force --skip-seed && tsx --env-file=.env prisma/seed.ts",
     "content:translate": "tsx scripts/translate.ts",
     "content:tts": "tsx --env-file=.env.local scripts/tts.ts",
-    "preflight": "tsx --env-file=.env --env-file-if-exists=.env.local scripts/preflight.ts"
+    "preflight": "tsx --env-file=.env --env-file-if-exists=.env.local scripts/preflight.ts",
+    "story:precompute": "tsx --env-file=.env scripts/story-precompute.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

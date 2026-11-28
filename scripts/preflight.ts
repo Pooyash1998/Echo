@@ -184,6 +184,13 @@ function checkTranslations() {
   }
 }
 
+function checkStory() {
+  if (process.env.STORY_ENABLED !== "true") return add("ok", "Story retell (M15)", "disabled (STORY_ENABLED=false)");
+  const pre = fs.existsSync(path.join(process.cwd(), "content", "story", "sample-analysis.json"));
+  const audio = fs.existsSync(path.join(AUDIO, "story", "sample.mp3"));
+  add(pre ? (audio ? "ok" : "warn") : "fail", "Story retell (M15)", `${pre ? "precomputed analysis present" : "run pnpm story:precompute"}${audio ? "" : " · sample recording missing (placeholder transcript)"}`);
+}
+
 function checkEnv() {
   add(process.env.DEMO_MODE === "true" ? "ok" : "fail", "DEMO_MODE", String(process.env.DEMO_MODE ?? "(unset)"));
   const cached = process.env.DEMO_CACHED_SCORING === "true";
@@ -197,6 +204,7 @@ async function main() {
   await checkDb();
   checkAudio();
   checkTranslations();
+  checkStory();
   const color = { ok: "\x1b[32m✔\x1b[0m", warn: "\x1b[33m!\x1b[0m", fail: "\x1b[31m✘\x1b[0m" };
   const width = Math.max(...rows.map((r) => r.title.length));
   console.log("\nEcho demo preflight\n");

@@ -1,0 +1,14 @@
+{
+  "id": "katze-ball-v1",
+  "experimental": true,
+  "panels": [
+    { "id": "p1", "element": "setting", "keywordGroups": [["spielen"], ["ball", "katze"]] },
+    { "id": "p2", "element": "initiating_event", "keywordGroups": [["ball"], ["fliegen", "hängen", "stecken", "landen", "festhängen", "hängenbleiben"]] },
+    { "id": "p3", "element": "attempt", "keywordGroups": [["klettern", "hochklettern", "springen", "hochspringen", "versuchen"]] },
+    { "id": "p4", "element": "outcome", "keywordGroups": [["vogel"], ["schubsen", "stoßen", "werfen", "fallen", "runterfallen", "fangen", "runter", "herunter", "runterschubsen"]] }
+  ],
+  "sample": {
+    "audio": "/audio/story/sample.mp3",
+    "placeholderTranscript": "Die Katze spielt unter dem Baum mit dem Ball. Und dann fliegt der Ball ganz hoch. Der Ball bleibt im Baum hängen. Die Katze ist traurig. Sie will, dass der Ball kommt wieder runter. Sie versucht, auf den Baum zu klettern. Dann kommen ein Vogel. Der Vogel schubst den Ball runter und die Katze fängt ihn. Jetzt ist die Katze wieder froh."
+  }
+}

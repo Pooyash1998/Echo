@@ -10,6 +10,7 @@ import { StartFollowUp } from "@/components/teacher/start-followup";
 import { db } from "@/lib/db";
 import { publicBaseUrl } from "@/lib/parent-checks";
 import { newToken } from "@/lib/tokens";
+import { storyEnabled } from "@/lib/story/load";
 import { ResultLive } from "@/components/teacher/result-live";
 import { RouteBanner } from "@/components/teacher/route-banner";
 import { ScoresTable } from "@/components/teacher/scores-table";
@@ -78,6 +79,12 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
           </Link>
         )}
       </section>
+      {storyEnabled() && (
+        // M15: experimental, isolated; only linked when STORY_ENABLED=true.
+        <Link href="/story" className="inline-flex items-center gap-1 self-start text-sm text-violet-800 underline-offset-4 hover:underline">
+          {t("story.link")}
+        </Link>
+      )}
       {view.provisional && route === "on_track" && <p className="rounded-lg bg-amber-50 p-3 text-amber-900">{t("result.sendParentCheck")}</p>}
 
       <div className="grid gap-5 lg:grid-cols-2">

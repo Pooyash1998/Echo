@@ -1,0 +1,166 @@
+{
+  "source": "placeholder",
+  "createdAt": "2026-11-28T19:21:51.383Z",
+  "analysis": {
+    "transcript": "Die Katze spielt unter dem Baum mit dem Ball. Und dann fliegt der Ball ganz hoch. Der Ball bleibt im Baum hängen. Die Katze ist traurig. Sie will, dass der Ball kommt wieder runter. Sie versucht, auf den Baum zu klettern. Dann kommen ein Vogel. Der Vogel schubst den Ball runter und die Katze fängt ihn. Jetzt ist die Katze wieder froh.",
+    "utterances": [
+      {
+        "text": "Die Katze spielt unter dem Baum mit dem Ball.",
+        "start": 0,
+        "end": 45,
+        "words": 9,
+        "clauses": [
+          "main"
+        ],
+        "issues": []
+      },
+      {
+        "text": "Und dann fliegt der Ball ganz hoch.",
+        "start": 46,
+        "end": 81,
+        "words": 7,
+        "clauses": [
+          "main"
+        ],
+        "issues": []
+      },
+      {
+        "text": "Der Ball bleibt im Baum hängen.",
+        "start": 82,
+        "end": 113,
+        "words": 6,
+        "clauses": [
+          "main"
+        ],
+        "issues": []
+      },
+      {
+        "text": "Die Katze ist traurig.",
+        "start": 114,
+        "end": 136,
+        "words": 4,
+        "clauses": [
+          "main"
+        ],
+        "issues": []
+      },
+      {
+        "text": "Sie will, dass der Ball kommt wieder runter.",
+        "start": 137,
+        "end": 181,
+        "words": 8,
+        "clauses": [
+          "main",
+          "sub:dass"
+        ],
+        "issues": [
+          {
+            "type": "verb_final",
+            "start": 147,
+            "end": 180,
+            "detail": "dass … kommt … wieder"
+          }
+        ]
+      },
+      {
+        "text": "Sie versucht, auf den Baum zu klettern.",
+        "start": 182,
+        "end": 221,
+        "words": 7,
+        "clauses": [
+          "main"
+        ],
+        "issues": []
+      },
+      {
+        "text": "Dann kommen ein Vogel.",
+        "start": 222,
+        "end": 244,
+        "words": 4,
+        "clauses": [
+          "main"
+        ],
+        "issues": [
+          {
+            "type": "agreement",
+            "start": 227,
+            "end": 243,
+            "detail": "Vogel (3. Sing) – kommen (3. Plur)"
+          }
+        ]
+      },
+      {
+        "text": "Der Vogel schubst den Ball runter und die Katze fängt ihn.",
+        "start": 245,
+        "end": 303,
+        "words": 11,
+        "clauses": [
+          "main"
+        ],
+        "issues": []
+      },
+      {
+        "text": "Jetzt ist die Katze wieder froh.",
+        "start": 304,
+        "end": 336,
+        "words": 6,
+        "clauses": [
+          "main"
+        ],
+        "issues": []
+      }
+    ],
+    "metrics": {
+      "utterances": 9,
+      "words": 62,
+      "mlu": 6.89,
+      "subordinateClauses": 1,
+      "verbFinalIssues": 1,
+      "agreementIssues": 1
+    },
+    "storyGrammar": [
+      {
+        "panel": "p1",
+        "element": "setting",
+        "mentioned": true,
+        "evidence": [
+          "ball",
+          "katze",
+          "spielen"
+        ]
+      },
+      {
+        "panel": "p2",
+        "element": "initiating_event",
+        "mentioned": true,
+        "evidence": [
+          "ball",
+          "fliegen",
+          "hängen"
+        ]
+      },
+      {
+        "panel": "p3",
+        "element": "attempt",
+        "mentioned": true,
+        "evidence": [
+          "klettern",
+          "versuchen"
+        ]
+      },
+      {
+        "panel": "p4",
+        "element": "outcome",
+        "mentioned": true,
+        "evidence": [
+          "fangen",
+          "runter",
+          "vogel"
+        ]
+      }
+    ],
+    "model": "de_core_news_sm 3.8.0",
+    "experimental": true,
+    "latencyMs": 13
+  }
+}
