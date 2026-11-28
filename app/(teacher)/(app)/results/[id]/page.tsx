@@ -1,9 +1,13 @@
 import Link from "next/link";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { ArrowLeft, FileText, Mail, Play } from "lucide-react";
 import { ParentAnswers } from "@/components/teacher/parent-answers";
 import { ParentCheckQr } from "@/components/teacher/parent-check-qr";
+import { QrButton } from "@/components/teacher/qr-button";
+import { publicBaseUrl } from "@/lib/parent-checks";
+import { newToken } from "@/lib/tokens";
 import { ResultLive } from "@/components/teacher/result-live";
 import { RouteBanner } from "@/components/teacher/route-banner";
 import { ScoresTable } from "@/components/teacher/scores-table";
@@ -46,6 +50,16 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
           <Link href={`/results/${view.id}/doctor`} className={`${btn} border bg-white hover:bg-slate-50`}>
             <FileText className="size-5" aria-hidden /> {t("result.doctor")}
           </Link>
+        )}
+        {route === "refer" && (
+          // M12: generic cards, so the token is a fresh link ID with no child data behind it.
+          <QrButton
+            url={`${publicBaseUrl(await headers())}/w/${newToken()}?lang=${letterLang}`}
+            label={t("result.whileYouWait")}
+            title={t("result.whileYouWaitTitle")}
+            hint={t("result.whileYouWaitHint")}
+            className={`${btn} border bg-white hover:bg-slate-50`}
+          />
         )}
         {!view.parent && <ParentCheckQr childId={view.child.id} childName={view.child.firstName} className={`${btn} border bg-white hover:bg-slate-50`} />}
         {route === "pending" && (

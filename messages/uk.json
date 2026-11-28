@@ -118,7 +118,15 @@
       "parent.tip2": false,
       "parent.tipsTitle": false,
       "parent.untranslated": false,
-      "parent.unverified": false
+      "parent.unverified": false,
+      "coaching.title": false,
+      "coaching.intro": false,
+      "coaching.week": false,
+      "coaching.strategyLabel": false,
+      "coaching.missionLabel": false,
+      "coaching.doneToday": false,
+      "coaching.doneThanks": false,
+      "coaching.listen": false
     }
   },
   "parent": {
@@ -297,6 +305,14 @@
       "strategy": "Додайте одне слово",
       "explanation": "Коли дитина щось каже, повторіть це правильно й додайте одне слово: «Машина!» стає «Так, червона машина.» Не просіть дитину повторювати.",
       "mission": "Сьогодні: розширте п’ять речень Вашої дитини."
-    }
+    },
+    "title": "Поки Ви чекаєте",
+    "intro": "Маленькі ідеї на кожен день. Вони допомагають мовленню кожної дитини. Ваш дитячий садок буде з Вами на зв’язку.",
+    "week": "Тиждень {n}",
+    "strategyLabel": "Ідея тижня",
+    "missionLabel": "Ваше завдання",
+    "doneToday": "Сьогодні зроблено",
+    "doneThanks": "Чудово! До завтра.",
+    "listen": "Прослухати"
   }
 }

@@ -118,7 +118,15 @@
       "parent.tip2": false,
       "parent.tipsTitle": false,
       "parent.untranslated": false,
-      "parent.unverified": false
+      "parent.unverified": false,
+      "coaching.title": false,
+      "coaching.intro": false,
+      "coaching.week": false,
+      "coaching.strategyLabel": false,
+      "coaching.missionLabel": false,
+      "coaching.doneToday": false,
+      "coaching.doneThanks": false,
+      "coaching.listen": false
     }
   },
   "parent": {
@@ -297,6 +305,14 @@
       "strategy": "Bir kelime ekleyin",
       "explanation": "Çocuğunuz bir şey söylediğinde onu doğru şekilde tekrarlayın ve bir kelime ekleyin: \"Araba!\" → \"Evet, kırmızı bir araba.\" Çocuğunuzdan tekrar etmesini istemeyin.",
       "mission": "Bugün: Çocuğunuzun beş cümlesini genişletin."
-    }
+    },
+    "title": "Randevuya kadar",
+    "intro": "Her gün için küçük fikirler. Her çocuğun diline yardımcı olurlar. Kreşiniz sizinle iletişimde kalacak.",
+    "week": "{n}. hafta",
+    "strategyLabel": "Haftanın fikri",
+    "missionLabel": "Göreviniz",
+    "doneToday": "Bugün yaptım",
+    "doneThanks": "Harika! Yarın görüşürüz.",
+    "listen": "Dinle"
   }
 }

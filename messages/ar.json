@@ -118,7 +118,15 @@
       "parent.tip2": false,
       "parent.tipsTitle": false,
       "parent.untranslated": false,
-      "parent.unverified": false
+      "parent.unverified": false,
+      "coaching.title": false,
+      "coaching.intro": false,
+      "coaching.week": false,
+      "coaching.strategyLabel": false,
+      "coaching.missionLabel": false,
+      "coaching.doneToday": false,
+      "coaching.doneThanks": false,
+      "coaching.listen": false
     }
   },
   "parent": {
@@ -297,6 +305,14 @@
       "strategy": "أضيفوا كلمة واحدة",
       "explanation": "عندما يقول طفلكم شيئًا، كرروه بشكل صحيح وأضيفوا كلمة واحدة: \"سيارة!\" تصبح \"نعم، سيارة حمراء.\" لا تطلبوا من طفلكم أن يكرر.",
       "mission": "اليوم: وسّعوا خمس جمل من جمل طفلكم."
-    }
+    },
+    "title": "في انتظار الموعد",
+    "intro": "أفكار صغيرة لكل يوم. تساعد لغة كل طفل. ستبقى الروضة على تواصل معكم.",
+    "week": "الأسبوع {n}",
+    "strategyLabel": "فكرة الأسبوع",
+    "missionLabel": "مهمتكم",
+    "doneToday": "أنجزتها اليوم",
+    "doneThanks": "أحسنتم! إلى الغد.",
+    "listen": "استمع"
   }
 }

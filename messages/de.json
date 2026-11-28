@@ -190,7 +190,10 @@
     "thresholdShort": "Schwelle",
     "administered": "Durchgeführt",
     "exposure": "bei {n} Monaten Deutschkontakt",
-    "sendParentCheck": "Vorläufig unauffällig: Bitte den Elternfragebogen schicken, bevor Sie das Ergebnis besprechen."
+    "sendParentCheck": "Vorläufig unauffällig: Bitte den Elternfragebogen schicken, bevor Sie das Ergebnis besprechen.",
+    "whileYouWait": "Ideen für die Wartezeit (QR)",
+    "whileYouWaitTitle": "Ideen für die Wartezeit",
+    "whileYouWaitHint": "Zwei Wochenkarten für die Familie in ihrer Sprache. Allgemeine Sprachförder-Ideen; vor echtem Einsatz von einer Logopädin prüfen lassen."
   },
   "task": {
     "nwr": "Nichtwörter nachsprechen",
@@ -416,7 +419,15 @@
       "strategy": "Ein Wort dazu",
       "explanation": "Wenn Ihr Kind etwas sagt, wiederholen Sie es richtig und fügen ein Wort hinzu: „Auto!“ wird zu „Ja, ein rotes Auto.“ Bitten Sie Ihr Kind nicht, es nachzusprechen.",
       "mission": "Heute: Erweitern Sie fünf Sätze Ihres Kindes."
-    }
+    },
+    "title": "Bis zum Termin",
+    "intro": "Kleine Ideen für jeden Tag. Sie helfen der Sprache jedes Kindes. Ihre Kita bleibt mit Ihnen in Kontakt.",
+    "week": "Woche {n}",
+    "strategyLabel": "Idee der Woche",
+    "missionLabel": "Ihre Aufgabe",
+    "doneToday": "Heute geschafft",
+    "doneThanks": "Super gemacht! Bis morgen.",
+    "listen": "Anhören"
   },
   "demo": {
     "title": "Demo-Steuerung",

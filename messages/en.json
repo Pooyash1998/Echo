@@ -190,7 +190,10 @@
     "thresholdShort": "Threshold",
     "administered": "Administered",
     "exposure": "at {n} months of German exposure",
-    "sendParentCheck": "Provisionally on track: please send the parent check before discussing the result."
+    "sendParentCheck": "Provisionally on track: please send the parent check before discussing the result.",
+    "whileYouWait": "While-you-wait ideas (QR)",
+    "whileYouWaitTitle": "While-you-wait ideas",
+    "whileYouWaitHint": "Two weekly cards for the family in their language. General language-support ideas; a speech therapist must review them before real use."
   },
   "task": {
     "nwr": "Nonword repetition",
@@ -416,7 +419,15 @@
       "strategy": "Add one word",
       "explanation": "When your child says something, repeat it correctly and add one word: \"Auto!\" becomes \"Ja, ein rotes Auto.\" Don't ask your child to repeat.",
       "mission": "Today: expand five of your child's sentences."
-    }
+    },
+    "title": "While you wait",
+    "intro": "Small ideas for every day. They help every child's language. Your Kita will keep in touch with you.",
+    "week": "Week {n}",
+    "strategyLabel": "This week's idea",
+    "missionLabel": "Your mission",
+    "doneToday": "Done today",
+    "doneThanks": "Well done! See you tomorrow.",
+    "listen": "Listen"
   },
   "demo": {
     "title": "Demo controls",
