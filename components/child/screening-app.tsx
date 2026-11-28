@@ -1,0 +1,338 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { Play, Sparkles, X } from "lucide-react";
+import type { Task } from "@/lib/content/schemas";
+import { playOrSpeak, stopAudio } from "@/lib/audio/play";
+import { unlockAudio } from "@/lib/audio/unlock";
+import { seededShuffle } from "@/lib/rng";
+import { buildSteps, CompleteSchema, SessionSchema, StartSchema, stepKey, type Step } from "@/lib/screening-client";
+import { cn } from "@/lib/utils";
+import { EchoBat } from "./echo-bat";
+import { Scene } from "./scenes";
+import { SpaceFriend } from "./space-friend";
+import { TeacherBar } from "./teacher-bar";
+
+type Props = {
+  child: { id: string; firstName: string; consentScreening: boolean; consentAudio: boolean; isGuest: boolean };
+  audioFiles: string[];
+};
+
+type Phase = "consent" | "loading" | "intro" | "item" | "celebrate" | "finishing";
+type Save = { administered: boolean; teacherScore?: number | null; selectedOption?: string | null };
+
+const GAME_BG: Record<Task, string> = {
+  nwr: "from-indigo-950 via-indigo-900 to-violet-900",
+  sr: "from-sky-200 via-sky-100 to-amber-50",
+  comp: "from-emerald-100 via-lime-50 to-amber-50",
+};
+
+export function ScreeningApp({ child, audioFiles }: Props) {
+  const t = useTranslations("screen");
+  const router = useRouter();
+  const tasks: Task[] = useMemo(() => (child.isGuest ? ["nwr"] : ["nwr", "sr", "comp"]), [child.isGuest]);
+
+  const [phase, setPhase] = useState<Phase>("consent");
+  const [audioOn, setAudioOn] = useState(child.consentAudio);
+  const [micDenied, setMicDenied] = useState(false);
+  const [sessionId, setSessionId] = useState<string | null>(null);
+  const [steps, setSteps] = useState<Step[]>([]);
+  const [index, setIndex] = useState(0);
+  const [sparkle, setSparkle] = useState(false);
+  const [pendingSaves, setPendingSaves] = useState(0);
+  const [error, setError] = useState<string | null>(null);
+  const endedEarly = useRef(false);
+  const pendingSavesRef = useRef(0);
+  useEffect(() => {
+    pendingSavesRef.current = pendingSaves;
+  }, [pendingSaves]);
+
+  const step = steps[index];
+  const audioUrl = useCallback(
+    (s: Step) => {
+      const url = `/audio/stimuli/${s.task}/${s.item.id}.mp3`;
+      return audioFiles.includes(url) ? url : null;
+    },
+    [audioFiles],
+  );
+
+  const play = useCallback(
+    (s: Step | undefined) => {
+      if (!s) return;
+      // NWR nonwords are spoken slowly and evenly (~250 ms per syllable, PRD §8.1).
+      void playOrSpeak({ url: audioUrl(s), text: s.item.text, lang: "de", rate: s.task === "nwr" ? 0.6 : 0.85 });
+    },
+    [audioUrl],
+  );
+
+  // Autoplay the prompt whenever a new item appears (unlocked by the Start tap).
+  useEffect(() => {
+    if (phase === "item" && step) play(step);
+    return () => stopAudio();
+  }, [phase, step, play]);
+
+  /** Idempotent PUT with retries; never blocks the child's flow. */
+  const save = useCallback(
+    async (task: Task, itemId: string, body: Save) => {
+      if (!sessionId) return;
+      setPendingSaves((n) => n + 1);
+      for (let attempt = 0; attempt < 5; attempt++) {
+        try {
+          const res = await fetch(`/api/sessions/${sessionId}/responses/${task}/${itemId}`, {
+            method: "PUT",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify(body),
+          });
+          if (res.ok || res.status === 400 || res.status === 409) break;
+        } catch {
+          // network blip: retry with backoff
+        }
+        await new Promise((r) => setTimeout(r, 500 * 2 ** attempt));
+      }
+      setPendingSaves((n) => n - 1);
+    },
+    [sessionId],
+  );
+
+  async function start() {
+    unlockAudio();
+    setPhase("loading");
+    setError(null);
+    if (audioOn) {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        stream.getTracks().forEach((tr) => tr.stop());
+      } catch {
+        setMicDenied(true);
+        setAudioOn(false);
+      }
+    }
+    try {
+      const res = await fetch("/api/sessions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ childId: child.id, consentAudio: audioOn }) });
+      if (!res.ok) throw new Error(String(res.status));
+      const startData = StartSchema.parse(await res.json());
+      const s = SessionSchema.parse(await (await fetch(`/api/sessions/${startData.sessionId}`, { cache: "no-store" })).json());
+      const answered = new Set(s.responses.map((r) => `${r.task}:${r.itemId}`));
+      const plan = buildSteps(startData.items, tasks, answered);
+      // Practice steps only exist for games not yet started, so they always come first.
+      const next = plan.findIndex((p) => p.practice || !answered.has(stepKey(p)));
+      setSessionId(startData.sessionId);
+      setSteps(plan);
+      if (next === -1) {
+        setIndex(plan.length - 1);
+        setPhase("celebrate");
+      } else {
+        setIndex(next);
+        const prev = plan[next - 1];
+        // Game intro when the next item starts a game; a mid-game resume goes straight to the item.
+        setPhase(plan[next].practice || !prev || prev.task !== plan[next].task ? "intro" : "item");
+      }
+    } catch {
+      setError(t("consentScreeningMissing"));
+      setPhase("consent");
+    }
+  }
+
+  function advance() {
+    const nextIndex = index + 1;
+    if (nextIndex >= steps.length) {
+      setPhase("celebrate");
+      return;
+    }
+    setIndex(nextIndex);
+    setPhase(steps[nextIndex].task !== steps[index].task ? "intro" : "item");
+  }
+
+  /** Record the teacher's (or child's, for comp) answer, show neutral praise, move on. */
+  function answer(body: Save) {
+    if (!step || sparkle) return;
+    if (!step.practice) void save(step.task, step.item.id, body);
+    stopAudio();
+    setSparkle(true);
+    setTimeout(() => {
+      setSparkle(false);
+      advance();
+    }, 700);
+  }
+
+  function skip() {
+    if (!step) return;
+    if (!step.practice) void save(step.task, step.item.id, { administered: false });
+    stopAudio();
+    advance();
+  }
+
+  /** FR-4.7: remaining items of this game become "not administered". */
+  function endGame() {
+    if (!step) return;
+    endedEarly.current = true;
+    const task = step.task;
+    const rest = steps.slice(index).filter((s) => s.task === task && !s.practice);
+    rest.forEach((s) => void save(s.task, s.item.id, { administered: false }));
+    const nextIndex = steps.findIndex((s, i) => i > index && s.task !== task);
+    stopAudio();
+    if (nextIndex === -1) {
+      setIndex(steps.length - 1);
+      setPhase("celebrate");
+    } else {
+      setIndex(nextIndex);
+      setPhase("intro");
+    }
+  }
+
+  async function finish() {
+    if (!sessionId) return;
+    setPhase("finishing");
+    // Wait briefly for in-flight saves so the result includes the last item.
+    for (let i = 0; i < 20 && pendingSavesRef.current > 0; i++) await new Promise((r) => setTimeout(r, 150));
+    try {
+      const res = await fetch(`/api/sessions/${sessionId}/complete`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ endedEarly: endedEarly.current }),
+      });
+      const done = CompleteSchema.parse(await res.json());
+      // TODO(M4, FR-8.1): go to `/results/${done.resultId}` once the result page exists.
+      void done;
+      router.push(child.isGuest ? "/dashboard" : `/children/${child.id}`);
+    } catch {
+      setError(t("finished"));
+      setPhase("celebrate");
+    }
+  }
+  const exit = () => {
+    stopAudio();
+    router.push(child.isGuest ? "/dashboard" : `/children/${child.id}`);
+  };
+
+  // ---------- consent checkpoint (teacher-facing, FR-4.1) ----------
+  if (phase === "consent" || phase === "loading") {
+    return (
+      <div className="fixed inset-0 z-50 flex items-center justify-center overflow-auto bg-slate-100 p-6">
+        <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl">
+          <div className="flex items-center gap-3">
+            <EchoBat className="size-14" />
+            <h1 className="text-2xl font-semibold">{t("consentTitle")}</h1>
+          </div>
+          <div className="mt-6 grid gap-4">
+            <div className={cn("flex items-start gap-3 rounded-xl border p-4", child.consentScreening ? "border-green-300 bg-green-50" : "border-red-300 bg-red-50")}>
+              <input type="checkbox" checked={child.consentScreening} readOnly className="mt-1 size-5" aria-describedby="consent-screening" />
+              <span id="consent-screening">{child.consentScreening ? t("consentScreening") : t("consentScreeningMissing")}</span>
+            </div>
+            <label className="flex items-start gap-3 rounded-xl border p-4">
+              <input type="checkbox" checked={audioOn} onChange={(e) => setAudioOn(e.target.checked)} className="mt-1 size-5" disabled={!child.consentAudio} />
+              <span>
+                {t("consentAudio")}
+                <span className="mt-1 block text-sm text-slate-500">{t("consentAudioHint")}</span>
+              </span>
+            </label>
+            {micDenied && <p className="text-sm text-amber-800">{t("micDenied")}</p>}
+            {error && <p className="text-sm text-red-700">{error}</p>}
+          </div>
+          <div className="mt-6 flex gap-3">
+            <button onClick={exit} className="h-14 rounded-xl border px-5 font-medium hover:bg-slate-50">{t("exit")}</button>
+            <button
+              onClick={start}
+              disabled={!child.consentScreening || phase === "loading"}
+              className="h-14 flex-1 rounded-xl bg-indigo-600 text-lg font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+            >
+              {phase === "loading" ? "…" : t("start")}
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const task = step?.task ?? "comp";
+  const dark = task === "nwr";
+
+  return (
+    <div className={cn("fixed inset-0 z-50 flex flex-col bg-gradient-to-b", GAME_BG[task])}>
+      <button onClick={exit} aria-label={t("exit")} className={cn("absolute end-3 top-3 z-10 rounded-full p-3 opacity-50 hover:opacity-100", dark ? "text-white" : "text-slate-800")}>
+        <X className="size-6" />
+      </button>
+
+      {/* ---------- stage ---------- */}
+      <div className="relative flex flex-1 items-center justify-center overflow-hidden p-6">
+        {phase === "intro" && step && (
+          <button
+            onClick={() => {
+              unlockAudio();
+              setPhase("item");
+            }}
+            className="flex flex-col items-center gap-6"
+            aria-label={t("start")}
+          >
+            <EchoBat className="size-56 animate-[bounce_2s_ease-in-out_infinite]" />
+            <span className="flex size-28 items-center justify-center rounded-full bg-white/90 shadow-xl">
+              <Play className="size-14 translate-x-1 text-indigo-700" />
+            </span>
+          </button>
+        )}
+
+        {phase === "item" && step?.task === "nwr" && (
+          <div className="flex items-center gap-10">
+            <EchoBat className="hidden size-40 sm:block" mood="listening" />
+            <SpaceFriend key={step.item.id} seed={step.item.id} className="size-72 animate-[bounce_3s_ease-in-out_infinite] drop-shadow-2xl" />
+          </div>
+        )}
+
+        {phase === "item" && step?.task === "sr" && (
+          <button onClick={() => play(step)} className="flex flex-col items-center" aria-label={t("replay")}>
+            <EchoBat className="size-72 drop-shadow-xl" mood="listening" />
+          </button>
+        )}
+
+        {phase === "item" && step?.task === "comp" && (
+          <div className="grid h-full max-h-[min(70vh,640px)] aspect-square grid-cols-2 gap-4">
+            {seededShuffle([step.item.target, ...step.item.distractors], step.item.id).map((scene) => (
+              <button
+                key={scene}
+                onClick={() => answer({ administered: true, teacherScore: scene === step.item.target ? 1 : 0, selectedOption: scene })}
+                className="min-h-24 min-w-24 rounded-3xl border-4 border-white bg-white/80 p-2 shadow-lg transition active:scale-95"
+              >
+                <Scene id={scene} />
+              </button>
+            ))}
+          </div>
+        )}
+
+        {phase === "celebrate" && (
+          <div className="flex flex-col items-center gap-6">
+            <div className="relative">
+              <EchoBat className="size-56" />
+              <span className="absolute -end-6 -top-4 text-7xl" aria-hidden>⭐</span>
+            </div>
+            <span className="text-6xl" aria-hidden>🎉🌟🎈</span>
+          </div>
+        )}
+
+        {phase === "finishing" && <EchoBat className="size-40 animate-pulse" />}
+
+        {sparkle && (
+          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-white/10" aria-live="polite">
+            <Sparkles className="size-40 animate-ping text-yellow-300" />
+            <span className="mt-4 text-6xl font-black text-yellow-300 drop-shadow-[0_2px_0_rgba(0,0,0,0.3)]">Super!</span>
+          </div>
+        )}
+      </div>
+
+      {/* ---------- teacher bar ---------- */}
+      <TeacherBar
+        phase={phase}
+        step={step}
+        pendingSaves={pendingSaves}
+        audioOn={audioOn}
+        onReplay={() => play(step)}
+        onScore={(score) => answer({ administered: true, teacherScore: score })}
+        onSkip={skip}
+        onEndGame={endGame}
+        onFinish={finish}
+        error={error}
+      />
+    </div>
+  );
+}

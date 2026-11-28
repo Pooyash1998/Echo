@@ -20,7 +20,9 @@ export async function resetDatabase(db: PrismaClient) {
     db.kita.deleteMany(),
   ]);
 
-  const now = today();
+  // Timestamps are real time so new sessions sort after seeded ones; ages use the demo date.
+  const now = new Date();
+  const demoToday = today();
   const kita = await db.kita.create({ data: { name: seed.kita.name, city: seed.kita.city } });
   const group = await db.group.create({ data: { name: seed.group.name, kitaId: kita.id } });
   const teachers = [];
@@ -47,7 +49,7 @@ export async function resetDatabase(db: PrismaClient) {
       },
     });
     const session = await db.session.create({
-      data: { childId: child.id, teacherId: sabine.id, ageMonths: monthsBetween(c.birthMonth, now), status: "complete", startedAt: screenedAt, completedAt: screenedAt },
+      data: { childId: child.id, teacherId: sabine.id, ageMonths: monthsBetween(c.birthMonth, demoToday), status: "complete", startedAt: screenedAt, completedAt: screenedAt },
     });
     const responses = (["nwr", "sr", "comp"] as const).flatMap((task) =>
       Object.entries(c.session[task]).map(([itemId, score]) => {
@@ -83,11 +85,11 @@ export async function resetDatabase(db: PrismaClient) {
       groupId: group.id,
       firstName: "Jury",
       lastInitial: "",
-      birthMonth: `${now.getFullYear() - 5}-${String(now.getMonth() + 1).padStart(2, "0")}`,
+      birthMonth: `${demoToday.getFullYear() - 5}-${String(demoToday.getMonth() + 1).padStart(2, "0")}`,
       languages: toJson([]),
       homeLanguage: "de",
       strongestLanguage: "de",
-      germanExposureStart: `${now.getFullYear() - 5}-${String(now.getMonth() + 1).padStart(2, "0")}`,
+      germanExposureStart: `${demoToday.getFullYear() - 5}-${String(demoToday.getMonth() + 1).padStart(2, "0")}`,
       consentScreening: true,
       consentAudio: true,
       consentDate: now,
