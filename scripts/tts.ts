@@ -17,8 +17,7 @@ import en from "../messages/en.json";
 import tr from "../messages/tr.json";
 import ar from "../messages/ar.json";
 import uk from "../messages/uk.json";
-import lettersJson from "../content/letters.json";
-import { letterAudioFileKey, letterAudioText, parentAudioEntries, stimulusEntries, type LetterRoute } from "../lib/audio-scripts";
+import { allAudioJobs } from "../lib/audio-scripts";
 
 const LOCALES = { de, en, tr, ar, uk } as const;
 type Locale = keyof typeof LOCALES;
@@ -66,23 +65,7 @@ async function write(rel: string, text: string, locale: string) {
 }
 
 async function main() {
-  const jobs: Array<{ rel: string; text: string; locale: string }> = [];
-  for (const locale of (only ?? (Object.keys(LOCALES) as Locale[]))) {
-    const messages = LOCALES[locale] as unknown as Record<string, unknown>;
-    for (const e of parentAudioEntries(messages)) jobs.push({ rel: `${locale}/${e.key}`, text: e.text, locale });
-    // tr/ar/uk letters go to multilingual families. de/en get both variants where they differ (D10).
-    for (const route of Object.keys(lettersJson.routes) as LetterRoute[]) {
-      const variants = locale === "de" || locale === "en" ? [false, true] : [true];
-      const seen = new Set<string>();
-      for (const multi of variants) {
-        const rel = `${locale}/${letterAudioFileKey(messages, route, multi)}`;
-        if (seen.has(rel)) continue;
-        seen.add(rel);
-        jobs.push({ rel, text: letterAudioText(messages, route, multi, locale), locale });
-      }
-    }
-  }
-  if (!only || only.includes("de")) for (const s of stimulusEntries()) jobs.push({ rel: s.path, text: s.text, locale: "de" });
+  const jobs = allAudioJobs(LOCALES as unknown as Record<string, Record<string, unknown>>, only);
 
   let failed = 0;
   for (const j of jobs) {

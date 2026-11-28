@@ -76,3 +76,30 @@ export function parentAudioEntries(messages: Tree): Array<{ key: string; text: s
 export function stimulusEntries(): Array<{ path: string; text: string }> {
   return [...itemsJson.sr.map((i) => ({ path: `stimuli/sr/${i.id}`, text: i.text })), ...itemsJson.comp.map((i) => ({ path: `stimuli/comp/${i.id}`, text: i.text }))];
 }
+
+export type AudioJob = { rel: string; text: string; locale: string; kind: "parent" | "letter" | "coaching" | "stimulus" };
+
+/** Every audio file the demo can use, as public/audio/<rel>.mp3 (shared by tts.ts and preflight). */
+export function allAudioJobs(locales: Record<string, Tree>, only?: string[]): AudioJob[] {
+  const jobs: AudioJob[] = [];
+  for (const [locale, messages] of Object.entries(locales)) {
+    if (only && !only.includes(locale)) continue;
+    for (const e of parentAudioEntries(messages)) jobs.push({ rel: `${locale}/${e.key}`, text: e.text, locale, kind: e.key.startsWith("coaching.") ? "coaching" : "parent" });
+    // tr/ar/uk letters go to multilingual families. de/en get both variants where they differ (D10).
+    for (const route of Object.keys(lettersJson.routes) as LetterRoute[]) {
+      const variants = locale === "de" || locale === "en" ? [false, true] : [true];
+      const seen = new Set<string>();
+      for (const multi of variants) {
+        const rel = `${locale}/${letterAudioFileKey(messages, route, multi)}`;
+        if (seen.has(rel)) continue;
+        seen.add(rel);
+        jobs.push({ rel, text: letterAudioText(messages, route, multi, locale), locale, kind: "letter" });
+      }
+    }
+  }
+  if (!only || only.includes("de")) for (const st of stimulusEntries()) jobs.push({ rel: st.path, text: st.text, locale: "de", kind: "stimulus" });
+  return jobs;
+}
+
+/** NWR stimuli are recorded by a person, never generated (PRD §8.1). */
+export const nwrStimulusPaths = () => itemsJson.nwr.map((i) => `stimuli/nwr/${i.id}`);
