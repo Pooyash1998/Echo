@@ -201,19 +201,23 @@
   "ind": {
     "IND-NWR-LOW": {
       "title": "Nonword repetition below threshold",
-      "rationale": "Repeating made-up words shows how well a child holds and reproduces new sound patterns. It depends little on knowing any particular language and is a recognised marker of language disorder, also in multilingual children."
+      "rationale": "Repeating made-up words shows how well a child holds and reproduces new sound patterns. It depends little on knowing any particular language and is a well-known sign of difficulties in language development, also in multilingual children.",
+      "rationaleClinical": "Repeating made-up words shows how well a child holds and reproduces new sound patterns. It depends little on knowing any particular language and is a recognised marker of language disorder, also in multilingual children."
     },
     "IND-HOME-LANG-DEV": {
       "title": "Late or limited development in the home language",
-      "rationale": "Parents report late or limited development in the child's strongest home language. Difficulties across all of a child's languages point to a language disorder rather than to limited German exposure."
+      "rationale": "Parents report late or limited development in the child's strongest home language. Difficulties across all of a child's languages point to difficulties with language development itself rather than to limited German exposure.",
+      "rationaleClinical": "Parents report late or limited development in the child's strongest home language. Difficulties across all of a child's languages point to a language disorder rather than to limited German exposure."
     },
     "IND-FAMILY-CONCERN": {
       "title": "Family history plus parental concern",
-      "rationale": "Language and reading difficulties run in families, and parental concern is a meaningful signal. Together they raise the likelihood of a persistent difficulty."
+      "rationale": "Language and reading difficulties run in families, and parental concern is a meaningful signal. Together they raise the likelihood of a persistent difficulty.",
+      "rationaleClinical": "Language and reading difficulties run in families, and parental concern is a meaningful signal. Together they raise the likelihood of a persistent difficulty."
     },
     "IND-DE-LOW-LONG": {
       "title": "German still low after 3+ years of exposure",
-      "rationale": "German is still weak after three or more years of regular exposure. On its own this is not proof of a disorder, but together with another signal it warrants an assessment."
+      "rationale": "German is still weak after three or more years of regular exposure. On its own this is not proof of a language difficulty, but together with another signal it warrants an assessment.",
+      "rationaleClinical": "German is still weak after three or more years of regular exposure. On its own this is not proof of a disorder, but together with another signal it warrants an assessment."
     },
     "IND-DE-LOW": {
       "message": "German is below the age-band threshold. With less than 3 years of German this is expected and is best met with more German input."
@@ -352,7 +356,9 @@
       "notOnlyGerman": "Your answers show that this is not only about German but also about {homeLanguage}.",
       "specialist": "But a specialist should take a closer look at {childName}'s language.",
       "appointment": "Please make an appointment with your pediatrician and bring this letter and the page for the doctor.",
-      "insurance": "Health insurance pays for speech therapy (Logopädie) when the doctor prescribes it."
+      "insurance": "Health insurance pays for speech therapy (Logopädie) when the doctor prescribes it.",
+      "audio": "Dear parents, at Kita we played a language game with your child. Some tasks were harder for your child than for most children of the same age. This is not a diagnosis. But a specialist should take a closer look at your child's language. Please make an appointment with your pediatrician and bring this letter and the page for the doctor. Health insurance pays for speech therapy, called Logopädie, when the doctor prescribes it. If you have questions, please talk to me. This is a screening, not a diagnosis. If you are worried, please talk to us.",
+      "audioMultilingual": "Dear parents, at Kita we played a language game with your child. Some tasks were harder for your child than for most children of the same age. Your answers show that this is not only about German but also about your home language. This is not a diagnosis. But a specialist should take a closer look at your child's language. Please make an appointment with your pediatrician and bring this letter and the page for the doctor. Health insurance pays for speech therapy, called Logopädie, when the doctor prescribes it. Keep speaking your home language at home. It helps with German too. If you have questions, please talk to me. This is a screening, not a diagnosis. If you are worried, please talk to us."
     },
     "keepHomeLanguage": "Keep speaking {homeLanguage} at home. It helps with German too.",
     "questions": "If you have questions, please talk to me.",
@@ -360,7 +366,8 @@
       "hard": "Some tasks were still a bit hard for {childName}.",
       "reasons": "That can have many reasons.",
       "repeat": "We will repeat the game in about 3 months and pay close attention until then.",
-      "worried": "If you are worried, please talk to us or to your pediatrician."
+      "worried": "If you are worried, please talk to us or to your pediatrician.",
+      "audio": "Dear parents, at Kita we played a language game with your child. Some tasks were still a bit hard for your child. That can have many reasons. We will repeat the game in about 3 months and pay close attention until then. If you are worried, please talk to us or to your pediatrician. This is a screening, not a diagnosis. If you are worried, please talk to us."
     },
     "moreGerman": {
       "learning": "{childName} is learning German right now.",
@@ -368,11 +375,13 @@
       "homeGood": "Your answers show that {childName} is developing well in {homeLanguage}.",
       "keepHome": "Keep speaking {homeLanguage} at home; it helps with German too.",
       "vorkurs": "The Kita will support {childName}'s German, for example in the Vorkurs Deutsch.",
-      "again": "We will look again in about 6 months."
+      "again": "We will look again in about 6 months.",
+      "audio": "Dear parents, at Kita we played a language game with your child. Your child is learning German right now. That is completely normal for children with two languages. Your answers show that your child is developing well in your home language. Keep speaking your home language at home; it helps with German too. The Kita will support your child's German, for example in the Vorkurs Deutsch. We will look again in about 6 months. This is a screening, not a diagnosis. If you are worried, please talk to us."
     },
     "onTrack": {
       "fine": "Everything looks on track.",
-      "together": "Reading, talking and playing together helps every child's language."
+      "together": "Reading, talking and playing together helps every child's language.",
+      "audio": "Dear parents, at Kita we played a language game with your child. Everything looks on track. Reading, talking and playing together helps every child's language. This is a screening, not a diagnosis. If you are worried, please talk to us."
     },
     "signature": "{teacherName}, {kitaName}, {date}",
     "audio": {

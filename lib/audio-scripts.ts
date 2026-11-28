@@ -2,10 +2,12 @@ import lettersJson from "@/content/letters.json";
 import itemsJson from "@/content/items.json";
 
 /**
- * Pure builders for the build-time TTS script. Everything here is generic text: no child
- * names ever (NFR-4). Messages use only simple {var} placeholders, so plain replacement is enough.
+ * Pure builders for letter/parent audio (build-time TTS and the browser speech fallback).
+ * Everything here is generic text: no child names ever (NFR-4). Messages use only simple
+ * {var} placeholders, so plain replacement is enough.
  */
 type Tree = { [k: string]: string | Tree | unknown };
+export type LetterRoute = keyof typeof lettersJson.routes;
 
 export function get(tree: Tree, key: string): string | undefined {
   let cur: unknown = tree;
@@ -16,14 +18,33 @@ export function get(tree: Tree, key: string): string | undefined {
   return typeof cur === "string" ? cur : undefined;
 }
 
+/** Substitution can leave a lower-case generic phrase at sentence start ("your child is…"). */
+function capitaliseSentence(s: string, locale: string): string {
+  return s.replace(/^(\p{Ll})/u, (c) => c.toLocaleUpperCase(locale));
+}
+
 const fill = (s: string, vars: Record<string, string>) =>
   s.replace(/\{(\w+)\}/g, (_m, k: string) => vars[k] ?? "").replace(/\s+([,.;:!?،])/g, "$1").replace(/\s{2,}/g, " ").trim();
 
-export function letterAudioText(messages: Tree, route: keyof typeof lettersJson.routes, multilingual: boolean): string {
+const ROUTE_NS: Record<LetterRoute, string> = { refer: "refer", recheck: "recheck", more_german: "moreGerman", on_track: "onTrack" };
+
+/** D10: de/en have hand-written scripts; refer has a multilingual variant with its own mp3. */
+function dedicatedKey(route: LetterRoute, multilingual: boolean) {
+  return `letter.${ROUTE_NS[route]}.${route === "refer" && multilingual ? "audioMultilingual" : "audio"}`;
+}
+
+export function letterAudioFileKey(messages: Tree, route: LetterRoute, multilingual: boolean): string {
+  const base = lettersJson.routes[route].audioKey;
+  return route === "refer" && multilingual && get(messages, dedicatedKey(route, true)) ? `${base}_multi` : base;
+}
+
+export function letterAudioText(messages: Tree, route: LetterRoute, multilingual: boolean, locale = "de"): string {
+  const dedicated = get(messages, dedicatedKey(route, multilingual));
+  if (dedicated) return dedicated;
   const vars = { childName: get(messages, "letter.audio.childName") ?? "", homeLanguage: get(messages, "letter.audio.homeLanguage") ?? "" };
   const lines = lettersJson.routes[route].lines
     .filter((l) => multilingual || !("multilingual" in l && l.multilingual))
-    .map((l) => (l.key === "letter.greeting" ? (get(messages, "letter.audio.greeting") ?? "") : fill(get(messages, l.key) ?? "", vars)));
+    .map((l) => (l.key === "letter.greeting" ? (get(messages, "letter.audio.greeting") ?? "") : capitaliseSentence(fill(get(messages, l.key) ?? "", vars), locale)));
   lines.push(get(messages, lettersJson.disclaimerKey) ?? "");
   return lines.filter(Boolean).join(" ");
 }
@@ -43,6 +64,11 @@ export function parentAudioEntries(messages: Tree): Array<{ key: string; text: s
     if (typeof qq.text === "string") out.push({ key: `parent.${qid}.text`, text: qq.text });
     for (const [oid, label] of Object.entries((qq.opt ?? {}) as Tree)) if (typeof label === "string") out.push({ key: `parent.${qid}.opt.${oid}`, text: label });
   }
+  for (const w of ["w1", "w2"])
+    for (const f of ["strategy", "explanation", "mission"]) {
+      const v = get(messages, `coaching.${w}.${f}`);
+      if (v) out.push({ key: `coaching.${w}.${f}`, text: v });
+    }
   return out;
 }
 

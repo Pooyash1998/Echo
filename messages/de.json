@@ -201,19 +201,23 @@
   "ind": {
     "IND-NWR-LOW": {
       "title": "Nichtwörter nachsprechen unter der Schwelle",
-      "rationale": "Das Nachsprechen erfundener Wörter zeigt, wie gut ein Kind neue Lautmuster speichern und wiedergeben kann. Es hängt kaum von einer bestimmten Sprache ab und gilt als anerkannter Marker für Sprachentwicklungsstörungen, auch bei mehrsprachigen Kindern."
+      "rationale": "Das Nachsprechen erfundener Wörter zeigt, wie gut ein Kind neue Lautmuster speichern und wiedergeben kann. Es hängt kaum von einer bestimmten Sprache ab und ist ein bekannter Hinweis auf Schwierigkeiten in der Sprachentwicklung, auch bei mehrsprachigen Kindern.",
+      "rationaleClinical": "Das Nachsprechen erfundener Wörter zeigt, wie gut ein Kind neue Lautmuster speichern und wiedergeben kann. Es hängt kaum von einer bestimmten Sprache ab und gilt als anerkannter Marker für Sprachentwicklungsstörungen, auch bei mehrsprachigen Kindern."
     },
     "IND-HOME-LANG-DEV": {
       "title": "Späte oder eingeschränkte Entwicklung in der Familiensprache",
-      "rationale": "Die Eltern berichten von später oder eingeschränkter Entwicklung in der stärksten Familiensprache. Schwierigkeiten in allen Sprachen eines Kindes sprechen eher für eine Sprachentwicklungsstörung als für zu wenig Deutschkontakt."
+      "rationale": "Die Eltern berichten von später oder eingeschränkter Entwicklung in der stärksten Familiensprache. Schwierigkeiten in allen Sprachen eines Kindes sprechen eher für Schwierigkeiten in der Sprachentwicklung selbst als für zu wenig Deutschkontakt.",
+      "rationaleClinical": "Die Eltern berichten von später oder eingeschränkter Entwicklung in der stärksten Familiensprache. Schwierigkeiten in allen Sprachen eines Kindes sprechen eher für eine Sprachentwicklungsstörung als für zu wenig Deutschkontakt."
     },
     "IND-FAMILY-CONCERN": {
       "title": "Familiäre Belastung und Sorge der Eltern",
-      "rationale": "Sprach- und Leseschwierigkeiten treten familiär gehäuft auf, und die Sorge der Eltern ist ein ernstzunehmendes Signal. Zusammen erhöhen sie die Wahrscheinlichkeit einer anhaltenden Schwierigkeit."
+      "rationale": "Sprach- und Leseschwierigkeiten treten familiär gehäuft auf, und die Sorge der Eltern ist ein ernstzunehmendes Signal. Zusammen erhöhen sie die Wahrscheinlichkeit einer anhaltenden Schwierigkeit.",
+      "rationaleClinical": "Sprach- und Leseschwierigkeiten treten familiär gehäuft auf, und die Sorge der Eltern ist ein ernstzunehmendes Signal. Zusammen erhöhen sie die Wahrscheinlichkeit einer anhaltenden Schwierigkeit."
     },
     "IND-DE-LOW-LONG": {
       "title": "Deutsch nach über 3 Jahren Kontakt noch schwach",
-      "rationale": "Deutsch ist nach drei oder mehr Jahren regelmäßigem Kontakt noch schwach. Allein ist das kein Beleg für eine Störung, zusammen mit einem weiteren Hinweis rechtfertigt es aber eine Abklärung."
+      "rationale": "Deutsch ist nach drei oder mehr Jahren regelmäßigem Kontakt noch schwach. Allein ist das noch kein Beleg für eine Sprachschwierigkeit, zusammen mit einem weiteren Hinweis rechtfertigt es aber eine Abklärung.",
+      "rationaleClinical": "Deutsch ist nach drei oder mehr Jahren regelmäßigem Kontakt noch schwach. Allein ist das kein Beleg für eine Störung, zusammen mit einem weiteren Hinweis rechtfertigt es aber eine Abklärung."
     },
     "IND-DE-LOW": {
       "message": "Deutsch liegt unter der Schwelle des Altersbands. Bei weniger als 3 Jahren Deutschkontakt ist das erwartbar; am besten hilft mehr deutsches Sprachangebot."
@@ -352,7 +356,9 @@
       "notOnlyGerman": "Ihre Antworten zeigen: Das betrifft nicht nur Deutsch, sondern auch {homeLanguage}.",
       "specialist": "Aber eine Fachperson sollte sich die Sprache von {childName} genauer ansehen.",
       "appointment": "Bitte vereinbaren Sie einen Termin bei Ihrer Kinderärztin oder Ihrem Kinderarzt und nehmen Sie diesen Brief und das Blatt für die Ärztin mit.",
-      "insurance": "Sprachtherapie (Logopädie) zahlt die Krankenkasse, wenn die Ärztin sie verschreibt."
+      "insurance": "Sprachtherapie (Logopädie) zahlt die Krankenkasse, wenn die Ärztin sie verschreibt.",
+      "audio": "Liebe Eltern, wir haben in der Kita mit Ihrem Kind ein Sprachspiel gemacht. Einige Aufgaben fielen Ihrem Kind schwerer als den meisten Kindern im gleichen Alter. Das ist keine Diagnose. Aber eine Fachperson sollte sich die Sprache Ihres Kindes genauer ansehen. Bitte vereinbaren Sie einen Termin bei Ihrer Kinderärztin oder Ihrem Kinderarzt und nehmen Sie diesen Brief und das Blatt für die Ärztin mit. Sprachtherapie, also Logopädie, zahlt die Krankenkasse, wenn die Ärztin sie verschreibt. Bei Fragen sprechen Sie mich gern an. Das ist ein Screening, keine Diagnose. Wenn Sie sich Sorgen machen, sprechen Sie mit uns.",
+      "audioMultilingual": "Liebe Eltern, wir haben in der Kita mit Ihrem Kind ein Sprachspiel gemacht. Einige Aufgaben fielen Ihrem Kind schwerer als den meisten Kindern im gleichen Alter. Ihre Antworten zeigen: Das betrifft nicht nur Deutsch, sondern auch Ihre Familiensprache. Das ist keine Diagnose. Aber eine Fachperson sollte sich die Sprache Ihres Kindes genauer ansehen. Bitte vereinbaren Sie einen Termin bei Ihrer Kinderärztin oder Ihrem Kinderarzt und nehmen Sie diesen Brief und das Blatt für die Ärztin mit. Sprachtherapie, also Logopädie, zahlt die Krankenkasse, wenn die Ärztin sie verschreibt. Sprechen Sie zu Hause weiter Ihre Familiensprache. Das hilft auch beim Deutschlernen. Bei Fragen sprechen Sie mich gern an. Das ist ein Screening, keine Diagnose. Wenn Sie sich Sorgen machen, sprechen Sie mit uns."
     },
     "keepHomeLanguage": "Sprechen Sie zu Hause weiter {homeLanguage}. Das hilft auch beim Deutschlernen.",
     "questions": "Bei Fragen sprechen Sie mich gern an.",
@@ -360,7 +366,8 @@
       "hard": "Einige Aufgaben waren für {childName} noch etwas schwierig.",
       "reasons": "Das kann viele Gründe haben.",
       "repeat": "Wir wiederholen das Spiel in etwa 3 Monaten und achten bis dahin genau auf die Sprache.",
-      "worried": "Wenn Sie sich Sorgen machen, sprechen Sie gern mit uns oder mit Ihrer Kinderärztin."
+      "worried": "Wenn Sie sich Sorgen machen, sprechen Sie gern mit uns oder mit Ihrer Kinderärztin.",
+      "audio": "Liebe Eltern, wir haben in der Kita mit Ihrem Kind ein Sprachspiel gemacht. Einige Aufgaben waren für Ihr Kind noch etwas schwierig. Das kann viele Gründe haben. Wir wiederholen das Spiel in etwa 3 Monaten und achten bis dahin genau auf die Sprache. Wenn Sie sich Sorgen machen, sprechen Sie gern mit uns oder mit Ihrer Kinderärztin. Das ist ein Screening, keine Diagnose. Wenn Sie sich Sorgen machen, sprechen Sie mit uns."
     },
     "moreGerman": {
       "learning": "{childName} lernt gerade Deutsch.",
@@ -368,11 +375,13 @@
       "homeGood": "Ihre Antworten zeigen: In {homeLanguage} entwickelt sich {childName} gut.",
       "keepHome": "Sprechen Sie zu Hause weiter {homeLanguage}; das hilft auch beim Deutschlernen.",
       "vorkurs": "Die Kita unterstützt {childName} beim Deutschlernen, zum Beispiel im Vorkurs Deutsch.",
-      "again": "Wir schauen in etwa 6 Monaten noch einmal."
+      "again": "Wir schauen in etwa 6 Monaten noch einmal.",
+      "audio": "Liebe Eltern, wir haben in der Kita mit Ihrem Kind ein Sprachspiel gemacht. Ihr Kind lernt gerade Deutsch. Das ist bei Kindern mit zwei Sprachen ganz normal. Ihre Antworten zeigen: In Ihrer Familiensprache entwickelt sich Ihr Kind gut. Sprechen Sie zu Hause weiter Ihre Familiensprache; das hilft auch beim Deutschlernen. Die Kita unterstützt Ihr Kind beim Deutschlernen, zum Beispiel im Vorkurs Deutsch. Wir schauen in etwa 6 Monaten noch einmal. Das ist ein Screening, keine Diagnose. Wenn Sie sich Sorgen machen, sprechen Sie mit uns."
     },
     "onTrack": {
       "fine": "Alles im Rahmen.",
-      "together": "Gemeinsam lesen, erzählen und spielen hilft jeder Sprachentwicklung."
+      "together": "Gemeinsam lesen, erzählen und spielen hilft jeder Sprachentwicklung.",
+      "audio": "Liebe Eltern, wir haben in der Kita mit Ihrem Kind ein Sprachspiel gemacht. Alles im Rahmen. Gemeinsam lesen, erzählen und spielen hilft jeder Sprachentwicklung. Das ist ein Screening, keine Diagnose. Wenn Sie sich Sorgen machen, sprechen Sie mit uns."
     },
     "signature": "{teacherName}, {kitaName}, {date}",
     "audio": {

@@ -18,7 +18,7 @@ import tr from "../messages/tr.json";
 import ar from "../messages/ar.json";
 import uk from "../messages/uk.json";
 import lettersJson from "../content/letters.json";
-import { letterAudioText, parentAudioEntries, stimulusEntries } from "../lib/audio-scripts";
+import { letterAudioFileKey, letterAudioText, parentAudioEntries, stimulusEntries, type LetterRoute } from "../lib/audio-scripts";
 
 const LOCALES = { de, en, tr, ar, uk } as const;
 type Locale = keyof typeof LOCALES;
@@ -70,9 +70,16 @@ async function main() {
   for (const locale of (only ?? (Object.keys(LOCALES) as Locale[]))) {
     const messages = LOCALES[locale] as unknown as Record<string, unknown>;
     for (const e of parentAudioEntries(messages)) jobs.push({ rel: `${locale}/${e.key}`, text: e.text, locale });
-    // A German letter is assumed to go to a German-only family; other languages include the multilingual lines.
-    for (const [route, def] of Object.entries(lettersJson.routes)) {
-      jobs.push({ rel: `${locale}/${def.audioKey}`, text: letterAudioText(messages, route as keyof typeof lettersJson.routes, locale !== "de"), locale });
+    // tr/ar/uk letters go to multilingual families. de/en get both variants where they differ (D10).
+    for (const route of Object.keys(lettersJson.routes) as LetterRoute[]) {
+      const variants = locale === "de" || locale === "en" ? [false, true] : [true];
+      const seen = new Set<string>();
+      for (const multi of variants) {
+        const rel = `${locale}/${letterAudioFileKey(messages, route, multi)}`;
+        if (seen.has(rel)) continue;
+        seen.add(rel);
+        jobs.push({ rel, text: letterAudioText(messages, route, multi, locale), locale });
+      }
     }
   }
   if (!only || only.includes("de")) for (const s of stimulusEntries()) jobs.push({ rel: s.path, text: s.text, locale: "de" });

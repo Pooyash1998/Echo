@@ -58,6 +58,8 @@ export const IndicatorSetSchema = z.object({
       kind: z.literal("warning"),
       title_en: z.string(),
       rationale_en: z.string(),
+      // D9: clinical wording for the doctor summary only; teacher screens use rationale_en.
+      rationale_clinical_en: z.string().optional(),
       evidence: z.array(z.string()),
     }),
   ),

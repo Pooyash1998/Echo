@@ -539,7 +539,7 @@ Intro (EN): "Your Kita uses a short language game. These 10 questions about your
 
 ### 8.5 Family letters (German master; English below; tr, ar, uk via the pipeline)
 
-Variables: `{childName}`, `{homeLanguage}`, `{teacherName}`, `{kitaName}`, `{date}`. Lines marked [multilingual] appear only if the child has a non-German home language. Audio versions replace the name with "Ihr Kind" / "your child". "…" stands for the same greeting and opening sentence as the Refer letter.
+Variables: `{childName}`, `{homeLanguage}`, `{teacherName}`, `{kitaName}`, `{date}`. Lines marked [multilingual] appear only if the child has a non-German home language. Audio versions replace the name with "Ihr Kind" / "your child"; German and English use dedicated grammatical audio scripts (`letter.<route>.audio`, refer also `audioMultilingual`) instead of substitution (D10). "…" stands for the same greeting and opening sentence as the Refer letter.
 
 **Refer (DE):** Liebe Eltern von {childName}, wir haben in der Kita mit {childName} ein Sprachspiel gemacht. Einige Aufgaben fielen {childName} schwerer als den meisten Kindern im gleichen Alter. [multilingual] Ihre Antworten zeigen: Das betrifft nicht nur Deutsch, sondern auch {homeLanguage}. Das ist keine Diagnose. Aber eine Fachperson sollte sich die Sprache von {childName} genauer ansehen. Bitte vereinbaren Sie einen Termin bei Ihrer Kinderärztin oder Ihrem Kinderarzt und nehmen Sie diesen Brief und das Blatt für die Ärztin mit. Sprachtherapie (Logopädie) zahlt die Krankenkasse, wenn die Ärztin sie verschreibt. [multilingual] Sprechen Sie zu Hause weiter {homeLanguage}. Das hilft auch beim Deutschlernen. Bei Fragen sprechen Sie mich gern an. {teacherName}, {kitaName}, {date}
 
@@ -1012,19 +1012,23 @@ Audio paths are derived: `/audio/stimuli/{task}/{id}.mp3`. Scene IDs map to Reac
   "signals": [
     { "id": "IND-NWR-LOW", "kind": "warning",
       "title_en": "Nonword repetition below threshold",
-      "rationale_en": "Repeating made-up words shows how well a child holds and reproduces new sound patterns. It depends little on knowing any particular language and is a recognised marker of language disorder, also in multilingual children.",
+      "rationale_en": "Repeating made-up words shows how well a child holds and reproduces new sound patterns. It depends little on knowing any particular language and is a well-known sign of difficulties in language development, also in multilingual children.",
+      "rationale_clinical_en": "Repeating made-up words shows how well a child holds and reproduces new sound patterns. It depends little on knowing any particular language and is a recognised marker of language disorder, also in multilingual children.",
       "evidence": ["LITMUS quasi-universal nonword repetition (COST Action IS0804)"] },
     { "id": "IND-HOME-LANG-DEV", "kind": "warning",
       "title_en": "Late or limited development in the home language",
-      "rationale_en": "Parents report late or limited development in the child's strongest home language. Difficulties across all of a child's languages point to a language disorder rather than to limited German exposure.",
+      "rationale_en": "Parents report late or limited development in the child's strongest home language. Difficulties across all of a child's languages point to difficulties with language development itself rather than to limited German exposure.",
+      "rationale_clinical_en": "Parents report late or limited development in the child's strongest home language. Difficulties across all of a child's languages point to a language disorder rather than to limited German exposure.",
       "evidence": ["ALDeQ logic (Paradis et al. 2010)", "Q-BEx risk indices"] },
     { "id": "IND-FAMILY-CONCERN", "kind": "warning",
       "title_en": "Family history plus parental concern",
       "rationale_en": "Language and reading difficulties run in families, and parental concern is a meaningful signal. Together they raise the likelihood of a persistent difficulty.",
+      "rationale_clinical_en": "Language and reading difficulties run in families, and parental concern is a meaningful signal. Together they raise the likelihood of a persistent difficulty.",
       "evidence": ["CATALISE risk factors"] },
     { "id": "IND-DE-LOW-LONG", "kind": "warning",
       "title_en": "German still low after 3+ years of exposure",
-      "rationale_en": "German is still weak after three or more years of regular exposure. On its own this is not proof of a disorder, but together with another signal it warrants an assessment.",
+      "rationale_en": "German is still weak after three or more years of regular exposure. On its own this is not proof of a language difficulty, but together with another signal it warrants an assessment.",
+      "rationale_clinical_en": "German is still weak after three or more years of regular exposure. On its own this is not proof of a disorder, but together with another signal it warrants an assessment.",
       "evidence": ["Expert consensus placeholder"] }
   ],
   "notes": [
@@ -1037,7 +1041,7 @@ Audio paths are derived: `/audio/stimuli/{task}/{id}.mp3`. Scene IDs map to Reac
 }
 ```
 
-German titles, rationales and messages go into `messages/de.json` under `ind.<ID>.title`, `ind.<ID>.rationale` and `ind.<ID>.message`.
+German titles, rationales and messages go into `messages/de.json` under `ind.<ID>.title`, `ind.<ID>.rationale` (teacher, plain language), `ind.<ID>.rationaleClinical` (doctor summary only) and `ind.<ID>.message` (D9).
 
 ### A.3 `content/questionnaire.json`
 
@@ -1151,3 +1155,6 @@ Decisions taken during the build. Each one is patched into the section it affect
 | D6 | The seed script lives at `prisma/seed.ts`. | `scripts/seed.ts` in FR-16.3 |
 | D7 | Prisma 6 (Prisma 7 removes `datasource.url`, so §9.1 would not be verbatim); flat ESLint config with typescript-eslint, react-hooks and @next/eslint-plugin-next. | Unpinned Prisma; `eslint-config-next` via FlatCompat (broken with the current plugin) |
 | D8 | Phone normalisation strips aspiration and other diacritics first, maps affricates `tɕ ʨ ts tʃ tʂ → t` (voiced ones too when `MERGE_VOICING=true`), keeps vowels strict (`o e ə` distinct). Re-test with the real stimulus recordings. | §9.3 normalisation map without affricates |
+| D9 | Teacher-facing indicator texts never mention "Störung"/"disorder". Each indicator has `rationale` (plain, teacher) and `rationaleClinical` (doctor summary only); `echo-v1.json` carries `rationale_en` (plain) and `rationale_clinical_en`. A test fails on "Störung", "DLD" or "disorder" in any teacher- or parent-facing string. | Clinical rationale shown in the teacher's why panel |
+| D10 | German (and English) letter audio uses dedicated grammatical scripts (`letter.<route>.audio`; refer also `audioMultilingual` → `letter_refer_multi.mp3`), never name substitution. tr/ar/uk keep substitution with sentence-start capitalisation; known caveats go to the native-speaker check. | Name substitution with "Ihr Kind" in every locale |
+| D11 | Arabic uses the generic masculine for the child; left for the native-speaker check. | Open question on Arabic gender agreement |

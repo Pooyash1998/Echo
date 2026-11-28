@@ -36,6 +36,9 @@ function verifiedMap(t: Tree): Record<string, boolean> {
   return parsed.success ? (parsed.data.verified ?? {}) : {};
 }
 
+/** D10: dedicated letter audio scripts exist only in the de/en masters; other locales substitute. */
+export const isMasterOnlyKey = (k: string) => /^letter\.\w+\.audio(Multilingual)?$/.test(k);
+
 export type MessageStatus = { untranslated: string[]; unverified: string[] };
 
 /**
@@ -56,7 +59,7 @@ export function loadMessages(locale: ParentLocale): { messages: Tree; status: Me
   return {
     messages: merge(withoutMeta(RAW.en), withoutMeta(RAW[locale])),
     status: {
-      untranslated: enKeys.filter((k) => !(k in own)),
+      untranslated: enKeys.filter((k) => !(k in own) && !isMasterOnlyKey(k)),
       unverified: Object.keys(own).filter((k) => !verified[k]),
     },
   };

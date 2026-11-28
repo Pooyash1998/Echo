@@ -1,5 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { letters } from "@/lib/content/load";
+import { letterAudioFileKey, letterAudioText } from "@/lib/audio-scripts";
+import { loadMessages } from "@/lib/messages";
 import { formatDate, today } from "@/lib/dates";
 import { dirFor, type ParentLocale } from "@/lib/locales";
 import type { ResultView } from "@/lib/results";
@@ -23,12 +25,11 @@ export async function buildLetter(view: ResultView, route: LetterRoute, locale: 
     kitaName: view.kita.name,
     date: formatDate(today(), locale === "en" ? "en-GB" : locale),
   };
-  const audioVars = { ...vars, childName: t("audio.childName"), homeLanguage: t("audio.homeLanguage") };
   const template = letters.routes[route];
   const keys = template.lines.filter((l) => multilingual || !l.multilingual).map((l) => l.key.replace(/^letter\./, ""));
 
   const lines = keys.map((k) => t(k, vars));
-  const audioLines = keys.map((k) => (k === "greeting" ? t("audio.greeting") : t(k, audioVars)).replace(/\s+([,.;:])/g, "$1").replace(/\s{2,}/g, " ").trim());
+  const raw = loadMessages(locale).messages;
   const disclaimer = t(letters.disclaimerKey.replace(/^letter\./, ""));
   return {
     locale,
@@ -40,7 +41,8 @@ export async function buildLetter(view: ResultView, route: LetterRoute, locale: 
     signatureParts: [vars.teacherName, vars.kitaName, vars.date],
     separator: locale === "ar" ? "، " : ", ",
     disclaimer,
-    audioText: [...audioLines, disclaimer].join(" "),
-    audioKey: template.audioKey,
+    // Same generic script the TTS build uses, so browser speech and mp3 say the same thing.
+    audioText: letterAudioText(raw, route, multilingual, locale),
+    audioKey: letterAudioFileKey(raw, route, multilingual),
   };
 }

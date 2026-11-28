@@ -4,7 +4,7 @@ import de from "@/messages/de.json";
 import tr from "@/messages/tr.json";
 import ar from "@/messages/ar.json";
 import uk from "@/messages/uk.json";
-import { loadMessages } from "./messages";
+import { isMasterOnlyKey, loadMessages } from "./messages";
 
 type Tree = { [k: string]: string | Tree };
 const PARENT_FACING = ["parent", "letter", "coaching"];
@@ -22,7 +22,7 @@ function flatten(t: Tree, prefix = ""): Record<string, string> {
 const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 const parentFacing = (flat: Record<string, string>) => Object.fromEntries(Object.entries(flat).filter(([k]) => PARENT_FACING.includes(k.split(".")[0])));
 
-const master = parentFacing(flatten(en as unknown as Tree));
+const master = Object.fromEntries(Object.entries(parentFacing(flatten(en as unknown as Tree))).filter(([k]) => !isMasterOnlyKey(k)));
 
 describe("messages", () => {
   it("de and en masters have identical keys", () => {

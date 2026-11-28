@@ -7,7 +7,7 @@ const PARENT_ORDER = ["q1", "q2", "q3", "q5", "q6", "q4", "q7", "q9", "q8", "q10
 /**
  * FR-10: one A4 page in clinical German. The child appears as first name and birth month only,
  * plus a blank name line the parent fills in (FR-10.3). The only place the word
- * "Sprachentwicklungsstörung" may appear (CLAUDE.md rule 2).
+ * "Sprachentwicklungsstörung" may appear (CLAUDE.md rule 2); it uses the clinical rationales (D9).
  */
 export async function DoctorSummary({ view }: { view: ResultView }) {
   const t = await getTranslations({ locale: "de" });
@@ -139,7 +139,7 @@ export async function DoctorSummary({ view }: { view: ResultView }) {
           <ul className="mt-1 list-disc ps-5">
             {fired.map((x) => (
               <li key={x.id}>
-                <strong>{t(x.titleKey)}</strong> ({x.id}; {String(x.value)}, {x.threshold}): {t(x.rationaleKey)}
+                <strong>{t(x.titleKey)}</strong> ({x.id}; {String(x.value)}, {x.threshold}): {t.has(`${x.rationaleKey}Clinical`) ? t(`${x.rationaleKey}Clinical`) : t(x.rationaleKey)}
               </li>
             ))}
           </ul>
