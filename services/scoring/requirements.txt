@@ -8,6 +8,8 @@ pytest==8.3.4
 httpx==0.28.1
 python-dotenv==1.2.4
 requests==2.32.3
+# NWR variant D (optional, NWR_VARIANT=D): wav2vec2 phoneme model, cached offline
+transformers==4.57.6
 # M15 story retell (experimental)
 spacy==3.8.7
 de_core_news_sm @ https://github.com/explosion/spacy-models/releases/download/de_core_news_sm-3.8.0/de_core_news_sm-3.8.0-py3-none-any.whl

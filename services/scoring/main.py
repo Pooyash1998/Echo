@@ -18,8 +18,8 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 
 from audio import UnreadableAudio, decoded_wav
-from nwr import recognize_phones, score_nwr
-from phones import merge_voicing_default
+from nwr import Wav2VecPhones, nwr_topk, nwr_variant, run_variant
+from phones import map_diphthongs_default, merge_voicing_default
 from sentence import score_sentence, transcribe
 from story import analyze as analyze_story
 
@@ -29,7 +29,9 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name
 
 WHISPER_MODEL = os.environ.get("WHISPER_MODEL", "small")
 SKIP_MODELS = os.environ.get("SCORING_SKIP_MODELS", "").lower() in {"1", "true", "yes"}
-MODELS: dict[str, Any] = {"allosaurus": None, "whisper": None, "spacy": None}
+MODELS: dict[str, Any] = {"allosaurus": None, "whisper": None, "spacy": None, "wav2vec2": None}
+# Default "A" is the original behaviour; B/C/D are benchmark candidates (bench_nwr.py), switched on only after review.
+NWR_VARIANT = nwr_variant()
 
 EXT_BY_TYPE = {"audio/webm": ".webm", "audio/mp4": ".mp4", "audio/x-m4a": ".m4a", "audio/wav": ".wav", "audio/x-wav": ".wav", "audio/mpeg": ".mp3", "audio/ogg": ".ogg"}
 
@@ -59,6 +61,15 @@ def load_models() -> None:
             log.info("allosaurus ready in %.1fs", time.perf_counter() - t0)
         except Exception:
             log.exception("allosaurus failed to load")
+        if NWR_VARIANT == "D":
+            try:
+                t0 = time.perf_counter()
+                w2v = Wav2VecPhones()
+                w2v.recognize(warm)
+                MODELS["wav2vec2"] = w2v
+                log.info("wav2vec2 phonemes ready in %.1fs", time.perf_counter() - t0)
+            except Exception:
+                log.exception("wav2vec2 failed to load; /nwr falls back to variant A")
         try:
             t0 = time.perf_counter()
             from faster_whisper import WhisperModel
@@ -100,7 +111,11 @@ def _suffix(upload: UploadFile) -> str:
 
 @app.get("/health")
 def health() -> dict:
-    return {"ok": True, "allosaurus": MODELS["allosaurus"] is not None, "whisperModel": WHISPER_MODEL if MODELS["whisper"] is not None else None}
+    return {"ok": True, "allosaurus": MODELS["allosaurus"] is not None, "whisperModel": WHISPER_MODEL if MODELS["whisper"] is not None else None, "nwrVariant": _active_variant()}
+
+
+def _active_variant() -> str:
+    return "A" if NWR_VARIANT == "D" and MODELS["wav2vec2"] is None else NWR_VARIANT
 
 
 @app.post("/nwr")
@@ -115,12 +130,16 @@ async def nwr(audio: UploadFile = File(...), target: str = Form(...)) -> dict:
     data = await audio.read()
     try:
         with decoded_wav(data, _suffix(audio)) as wav:
-            raw = recognize_phones(recognizer, wav)
+            try:
+                result = run_variant(_active_variant(), MODELS, wav, target_phones, merge_voicing_default(), map_diphthongs_default(), nwr_topk())
+            except Exception:
+                # A candidate variant must never cost the teacher a suggestion: fall back to the original path.
+                log.exception("nwr variant %s failed; using A", _active_variant())
+                result = run_variant("A", MODELS, wav, target_phones, merge_voicing_default(), False)
     except UnreadableAudio:
         raise HTTPException(422, "unreadable audio")
     finally:
         del data
-    result = score_nwr(target_phones, raw, merge_voicing_default())
     result["latencyMs"] = int((time.perf_counter() - t0) * 1000)
     log.info("nwr scored ppc=%.2f latency=%dms", result["ppc"], result["latencyMs"])
     return result

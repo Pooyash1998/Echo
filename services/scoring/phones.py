@@ -28,6 +28,10 @@ VOICED_AFFRICATE_MAP = {"dʑ": "t", "ʥ": "t", "dz": "t", "ʣ": "t", "dʒ": "t",
 VOICING_MAP = {"p": "b", "d": "t", "g": "k", "ɡ": "k", "z": "s"}
 EDGE_DROP = {"ʔ", "h"}
 LENGTH_MARKS = {"ː", "ˑ", "̆"}
+# Opt-in (NWR_MAP_DIPHTHONGS): Allosaurus writes a clean /u/ as "uə", which otherwise never matches /u/.
+DIPHTHONG_MAP = {"uə": "u", "iə": "i", "aə": "a"}
+# Tone digits and syllable dots from multilingual phoneme vocabularies (e.g. wav2vec2 "i5", "u2").
+TONE_CHARS = set("0123456789.")
 SUGGEST_PPC = 0.85
 SUGGEST_MAX_INSERTIONS = 1
 
@@ -36,9 +40,15 @@ def merge_voicing_default() -> bool:
     return os.environ.get("MERGE_VOICING", "true").strip().lower() not in {"0", "false", "no"}
 
 
-def normalize_phone(phone: str, merge_voicing: bool = True) -> str:
+def map_diphthongs_default() -> bool:
+    return os.environ.get("NWR_MAP_DIPHTHONGS", "false").strip().lower() in {"1", "true", "yes"}
+
+
+def normalize_phone(phone: str, merge_voicing: bool = True, diphthongs: bool = False) -> str:
     """Strip length marks, aspiration and other diacritics first, then map to the target inventory."""
-    p = "".join(ch for ch in phone if ch not in LENGTH_MARKS)
+    p = "".join(ch for ch in phone if ch not in LENGTH_MARKS and ch not in TONE_CHARS)
+    if diphthongs and p in DIPHTHONG_MAP:
+        return DIPHTHONG_MAP[p]
     # ä is an /a/; map it before NFD would split it into a + diaeresis.
     if p in VOWEL_MAP:
         return VOWEL_MAP[p]
@@ -61,8 +71,8 @@ def normalize_phone(phone: str, merge_voicing: bool = True) -> str:
     return p
 
 
-def normalize_phones(raw: list[str], merge_voicing: bool = True) -> list[str]:
-    phones = [normalize_phone(p, merge_voicing) for p in raw]
+def normalize_phones(raw: list[str], merge_voicing: bool = True, diphthongs: bool = False) -> list[str]:
+    phones = [normalize_phone(p, merge_voicing, diphthongs) for p in raw]
     phones = [p for p in phones if p]
     while phones and phones[0] in EDGE_DROP:
         phones.pop(0)
@@ -81,12 +91,17 @@ class Step:
         return {k: v for k, v in asdict(self).items() if v is not None}
 
 
-def align(target: list[str], recognized: list[str]) -> list[Step]:
+def align(target: list[str], recognized: list[str], alts: Optional[list[set[str]]] = None) -> list[Step]:
     """Levenshtein alignment with backtrace; sub/del/ins all cost 1.
 
     Ties prefer match/sub, then deletion, then insertion, so the path is stable.
+    `alts` (variant B): per recognised position, further candidates that also count as a match.
     """
     n, m = len(target), len(recognized)
+
+    def same(i: int, j: int) -> bool:
+        return target[i] == recognized[j] or (alts is not None and target[i] in alts[j])
+
     d = [[0] * (m + 1) for _ in range(n + 1)]
     for i in range(1, n + 1):
         d[i][0] = i
@@ -94,16 +109,17 @@ def align(target: list[str], recognized: list[str]) -> list[Step]:
         d[0][j] = j
     for i in range(1, n + 1):
         for j in range(1, m + 1):
-            cost = 0 if target[i - 1] == recognized[j - 1] else 1
+            cost = 0 if same(i - 1, j - 1) else 1
             d[i][j] = min(d[i - 1][j - 1] + cost, d[i - 1][j] + 1, d[i][j - 1] + 1)
 
     steps: list[Step] = []
     i, j = n, m
     while i > 0 or j > 0:
         if i > 0 and j > 0:
-            cost = 0 if target[i - 1] == recognized[j - 1] else 1
+            cost = 0 if same(i - 1, j - 1) else 1
             if d[i][j] == d[i - 1][j - 1] + cost:
-                steps.append(Step("match" if cost == 0 else "sub", target[i - 1], recognized[j - 1]))
+                # A top-k match reports the target phone, so the chip shows what was accepted.
+                steps.append(Step("match", target[i - 1], target[i - 1]) if cost == 0 else Step("sub", target[i - 1], recognized[j - 1]))
                 i, j = i - 1, j - 1
                 continue
         if i > 0 and d[i][j] == d[i - 1][j] + 1:
@@ -116,8 +132,8 @@ def align(target: list[str], recognized: list[str]) -> list[Step]:
     return steps
 
 
-def score(target: list[str], recognized: list[str]) -> dict:
-    steps = align(target, recognized)
+def score(target: list[str], recognized: list[str], alts: Optional[list[set[str]]] = None) -> dict:
+    steps = align(target, recognized, alts)
     matches = sum(1 for s in steps if s.op == "match")
     insertions = sum(1 for s in steps if s.op == "ins")
     ppc = matches / len(target) if target else 0.0
