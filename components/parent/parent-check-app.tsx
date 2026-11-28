@@ -21,6 +21,8 @@ type Props = {
   bundles: Record<ParentLocale, Bundle>;
   savedLocale: ParentLocale | null;
   audioFiles: string[];
+  /** Unverified-translation badge is a demo aid only (decision 2026-11-28). */
+  demoMode: boolean;
 };
 
 type Stage = "pick" | "intro" | "questions" | "submitting" | "thanks";
@@ -133,7 +135,8 @@ function Flow(props: Props & { locale: ParentLocale | null; onLocale: (l: Parent
     );
   }
 
-  const flags = bundle && (bundle.untranslated.length > 0 || bundle.unverified.length > 0);
+  const untranslated = Boolean(bundle && bundle.untranslated.length > 0);
+  const unverified = Boolean(props.demoMode && bundle && bundle.unverified.length > 0);
   const answer = (optionId: string) => {
     setAnswers((a) => ({ ...a, [q.id]: optionId }));
     // Small delay so the parent sees the selection before the next screen.
@@ -176,13 +179,17 @@ function Flow(props: Props & { locale: ParentLocale | null; onLocale: (l: Parent
   return (
     <>
       <LanguageSwitcher value={locale} onChange={props.onLocale} />
-      {flags && (
+      {untranslated && (
         <p className="flex items-start gap-2 rounded-xl bg-amber-100 p-3 text-sm text-amber-900">
           <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />
-          {bundle.untranslated.length > 0 ? t("untranslated") : t("unverified")}
+          {t("untranslated")}
         </p>
       )}
-
+      {!untranslated && unverified && (
+        <span className="inline-flex items-center gap-1 self-start rounded-full bg-amber-100 px-2.5 py-1 text-xs text-amber-900" title={t("unverified")}>
+          <AlertTriangle className="size-3" aria-hidden /> {t("unverified")}
+        </span>
+      )}
       {stage === "intro" && (
         <div className="flex flex-col gap-6 pt-4">
           <EchoBat className="mx-auto size-28" />

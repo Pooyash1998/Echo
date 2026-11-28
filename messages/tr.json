@@ -1,3 +1,302 @@
 {
-  "_meta": { "locale": "tr", "verified": {} }
+  "_meta": {
+    "locale": "tr",
+    "source": "hand translation from de/en masters, 2026-11-28; needs native-speaker check",
+    "verified": {
+      "coaching.w1.explanation": false,
+      "coaching.w1.mission": false,
+      "coaching.w1.strategy": false,
+      "coaching.w2.explanation": false,
+      "coaching.w2.mission": false,
+      "coaching.w2.strategy": false,
+      "letter.audio.childName": false,
+      "letter.audio.greeting": false,
+      "letter.audio.homeLanguage": false,
+      "letter.audioUnavailable": false,
+      "letter.disclaimer": false,
+      "letter.greeting": false,
+      "letter.keepHomeLanguage": false,
+      "letter.langName.ar": false,
+      "letter.langName.de": false,
+      "letter.langName.en": false,
+      "letter.langName.pl": false,
+      "letter.langName.ru": false,
+      "letter.langName.tr": false,
+      "letter.langName.uk": false,
+      "letter.moreGerman.again": false,
+      "letter.moreGerman.homeGood": false,
+      "letter.moreGerman.keepHome": false,
+      "letter.moreGerman.learning": false,
+      "letter.moreGerman.normal": false,
+      "letter.moreGerman.vorkurs": false,
+      "letter.noLetter": false,
+      "letter.notDiagnosis": false,
+      "letter.onTrack.fine": false,
+      "letter.onTrack.together": false,
+      "letter.opening": false,
+      "letter.pickLanguage": false,
+      "letter.play": false,
+      "letter.print": false,
+      "letter.questions": false,
+      "letter.recheck.hard": false,
+      "letter.recheck.reasons": false,
+      "letter.recheck.repeat": false,
+      "letter.recheck.worried": false,
+      "letter.refer.appointment": false,
+      "letter.refer.harder": false,
+      "letter.refer.insurance": false,
+      "letter.refer.notOnlyGerman": false,
+      "letter.refer.specialist": false,
+      "letter.signature": false,
+      "letter.title": false,
+      "parent.alreadyDone": false,
+      "parent.back": false,
+      "parent.expired": false,
+      "parent.homeLanguageHint": false,
+      "parent.intro": false,
+      "parent.introTitle": false,
+      "parent.listen": false,
+      "parent.next": false,
+      "parent.notFound": false,
+      "parent.pickLanguage": false,
+      "parent.progress": false,
+      "parent.q1.opt.after_24m": false,
+      "parent.q1.opt.before_12m": false,
+      "parent.q1.opt.dont_know": false,
+      "parent.q1.opt.m12_18": false,
+      "parent.q1.opt.m18_24": false,
+      "parent.q1.text": false,
+      "parent.q10.opt.current": false,
+      "parent.q10.opt.never": false,
+      "parent.q10.opt.past": false,
+      "parent.q10.text": false,
+      "parent.q2.opt.after_30m": false,
+      "parent.q2.opt.before_24m": false,
+      "parent.q2.opt.dont_know": false,
+      "parent.q2.opt.m24_30": false,
+      "parent.q2.opt.not_yet": false,
+      "parent.q2.text": false,
+      "parent.q3.opt.bit_less": false,
+      "parent.q3.opt.dont_know": false,
+      "parent.q3.opt.much_less": false,
+      "parent.q3.opt.same_or_better": false,
+      "parent.q3.text": false,
+      "parent.q4.opt.dont_know": false,
+      "parent.q4.opt.mostly": false,
+      "parent.q4.opt.rarely": false,
+      "parent.q4.opt.sometimes": false,
+      "parent.q4.text": false,
+      "parent.q5.opt.dont_know": false,
+      "parent.q5.opt.easily": false,
+      "parent.q5.opt.often_not": false,
+      "parent.q5.opt.sometimes": false,
+      "parent.q5.text": false,
+      "parent.q6.opt.dont_know": false,
+      "parent.q6.opt.hardly": false,
+      "parent.q6.opt.sentences": false,
+      "parent.q6.opt.short_phrases": false,
+      "parent.q6.text": false,
+      "parent.q7.opt.dont_know": false,
+      "parent.q7.opt.no": false,
+      "parent.q7.opt.yes": false,
+      "parent.q7.text": false,
+      "parent.q8.opt.dont_know": false,
+      "parent.q8.opt.no": false,
+      "parent.q8.opt.yes": false,
+      "parent.q8.text": false,
+      "parent.q9.opt.bit": false,
+      "parent.q9.opt.not": false,
+      "parent.q9.opt.very": false,
+      "parent.q9.text": false,
+      "parent.retry": false,
+      "parent.sending": false,
+      "parent.start": false,
+      "parent.submit": false,
+      "parent.thanks": false,
+      "parent.thanksTitle": false,
+      "parent.tip1": false,
+      "parent.tip2": false,
+      "parent.tipsTitle": false,
+      "parent.untranslated": false,
+      "parent.unverified": false
+    }
+  },
+  "parent": {
+    "pickLanguage": "Dilinizi seçin",
+    "introTitle": "Merhaba! {name} hakkında birkaç soru",
+    "intro": "Kreşiniz kısa bir dil oyunu kullanıyor. Çocuğunuzun evdeki dili hakkındaki bu 10 soru, çocuğunuzu daha iyi anlamamıza yardımcı olur. Yaklaşık 5 dakika sürer. Cevaplarınız kreşte kalır.",
+    "start": "Başla",
+    "next": "İleri",
+    "back": "Geri",
+    "submit": "Cevapları gönder",
+    "sending": "Gönderiliyor…",
+    "retry": "Gönderilemedi. Otomatik olarak tekrar deneyeceğiz.",
+    "listen": "Dinle",
+    "progress": "Soru {n} / {total}",
+    "homeLanguageHint": "\"Aile dili\", çocuğunuzla en çok konuştuğunuz dildir.",
+    "thanksTitle": "Teşekkürler!",
+    "thanks": "Öğretmeniniz sizinle konuşacak.",
+    "tipsTitle": "Günlük hayat için iki ipucu",
+    "tip1": "Çocuğunuzla en iyi bildiğiniz dilde konuşun. Bu, Almancaya da yardımcı olur.",
+    "tip2": "Birlikte resimli kitaplara bakın. Çocuğunuzun göstermesine ve adlandırmasına izin verin.",
+    "expired": "Bu bağlantının süresi doldu. Lütfen kreşinizden yeni bir bağlantı isteyin.",
+    "notFound": "Bu bağlantı geçerli değil. Lütfen kreşinizden yeni bir bağlantı isteyin.",
+    "alreadyDone": "Bu cevaplar zaten gönderildi. Teşekkürler!",
+    "unverified": "Makine çevirisi, henüz anadili konuşan biri tarafından kontrol edilmedi.",
+    "untranslated": "Henüz çevrilmedi – İngilizce gösteriliyor.",
+    "q1": {
+      "text": "Çocuğunuz ilk kelimelerini ne zaman söyledi (herhangi bir dilde)?",
+      "opt": {
+        "before_12m": "1 yaşından önce",
+        "m12_18": "1 ile 1,5 yaş arasında",
+        "m18_24": "1,5 ile 2 yaş arasında",
+        "after_24m": "2 yaşından sonra",
+        "dont_know": "Bilmiyorum"
+      }
+    },
+    "q2": {
+      "text": "Çocuğunuz ilk kez ne zaman iki kelimeyi birleştirdi, örneğin \"daha süt\"?",
+      "opt": {
+        "before_24m": "2 yaşından önce",
+        "m24_30": "2 ile 2,5 yaş arasında",
+        "after_30m": "2,5 yaşından sonra",
+        "not_yet": "Henüz değil",
+        "dont_know": "Bilmiyorum"
+      }
+    },
+    "q3": {
+      "text": "Aile dilinizi konuşan aynı yaştaki çocuklarla karşılaştırıldığında çocuğunuz nasıl konuşuyor?",
+      "opt": {
+        "same_or_better": "Aynı veya daha iyi",
+        "bit_less": "Biraz daha az",
+        "much_less": "Çok daha az",
+        "dont_know": "Bilmiyorum"
+      }
+    },
+    "q4": {
+      "text": "Aile dışındaki insanlar çocuğunuzu aile dilinizde anlıyor mu?",
+      "opt": {
+        "mostly": "Çoğunlukla",
+        "sometimes": "Bazen",
+        "rarely": "Nadiren",
+        "dont_know": "Bilmiyorum"
+      }
+    },
+    "q5": {
+      "text": "Çocuğunuz sizi aile dilinizde el hareketleri olmadan anlıyor mu? Örneğin: \"Ayakkabılarını yatak odasından getir.\"",
+      "opt": {
+        "easily": "Kolayca",
+        "sometimes": "Bazen",
+        "often_not": "Çoğu zaman anlamıyor",
+        "dont_know": "Bilmiyorum"
+      }
+    },
+    "q6": {
+      "text": "Çocuğunuz gün içinde neler olduğunu anlatıyor mu (herhangi bir dilde)?",
+      "opt": {
+        "sentences": "Evet, cümlelerle",
+        "short_phrases": "Kısa parçalarla",
+        "hardly": "Pek anlatmıyor",
+        "dont_know": "Bilmiyorum"
+      }
+    },
+    "q7": {
+      "text": "Yakın ailede konuşmayı, okumayı veya yazmayı öğrenmekte zorlanan biri oldu mu?",
+      "opt": {
+        "no": "Hayır",
+        "yes": "Evet",
+        "dont_know": "Bilmiyorum"
+      }
+    },
+    "q8": {
+      "text": "Çocuğunuz sık sık kulak iltihabı geçirdi mi veya bir işitme sorunu var mı?",
+      "opt": {
+        "no": "Hayır",
+        "yes": "Evet",
+        "dont_know": "Bilmiyorum"
+      }
+    },
+    "q9": {
+      "text": "Çocuğunuzun konuşması veya anlaması konusunda endişeleniyor musunuz?",
+      "opt": {
+        "not": "Endişelenmiyorum",
+        "bit": "Biraz endişeleniyorum",
+        "very": "Çok endişeleniyorum"
+      }
+    },
+    "q10": {
+      "text": "Çocuğunuz daha önce bir dil ve konuşma terapistine (Logopäde) gitti mi?",
+      "opt": {
+        "never": "Hiç gitmedi",
+        "current": "Evet, şu anda",
+        "past": "Evet, daha önce"
+      }
+    }
+  },
+  "letter": {
+    "greeting": "Sevgili {childName} velileri,",
+    "opening": "kreşte {childName} ile bir dil oyunu oynadık.",
+    "notDiagnosis": "Bu bir teşhis değildir.",
+    "refer": {
+      "harder": "Bazı görevler {childName} için, aynı yaştaki çoğu çocuğa göre daha zordu.",
+      "notOnlyGerman": "Cevaplarınız şunu gösteriyor: Bu sadece Almancayla ilgili değil, {homeLanguage} ile de ilgili.",
+      "specialist": "Ancak bir uzmanın çocuğunuzun dilini daha yakından incelemesi gerekir.",
+      "appointment": "Lütfen çocuk doktorunuzdan randevu alın ve bu mektubu ve doktor için hazırlanan sayfayı yanınızda götürün.",
+      "insurance": "Doktor reçete yazarsa, dil ve konuşma terapisinin (Logopädie) ücretini sağlık sigortası öder."
+    },
+    "keepHomeLanguage": "Evde {homeLanguage} konuşmaya devam edin. Bu, Almanca öğrenmeye de yardımcı olur.",
+    "questions": "Sorularınız olursa benimle konuşabilirsiniz.",
+    "recheck": {
+      "hard": "Bazı görevler {childName} için henüz biraz zordu.",
+      "reasons": "Bunun birçok nedeni olabilir.",
+      "repeat": "Oyunu yaklaşık 3 ay sonra tekrarlayacağız ve o zamana kadar dile dikkatle bakacağız.",
+      "worried": "Endişeleriniz varsa bizimle veya çocuk doktorunuzla konuşun."
+    },
+    "moreGerman": {
+      "learning": "{childName} şu anda Almanca öğreniyor.",
+      "normal": "Bu, iki dilli çocuklarda tamamen normaldir.",
+      "homeGood": "Cevaplarınız şunu gösteriyor: {childName}, {homeLanguage} dilinde iyi gelişiyor.",
+      "keepHome": "Evde {homeLanguage} konuşmaya devam edin; bu, Almanca öğrenmeye de yardımcı olur.",
+      "vorkurs": "Kreş, çocuğunuzu Almanca öğrenirken destekleyecek, örneğin Vorkurs Deutsch (Almanca hazırlık kursu) ile.",
+      "again": "Yaklaşık 6 ay sonra tekrar bakacağız."
+    },
+    "onTrack": {
+      "fine": "Her şey yolunda görünüyor.",
+      "together": "Birlikte okumak, konuşmak ve oynamak her çocuğun dil gelişimine yardımcı olur."
+    },
+    "signature": "{teacherName}, {kitaName}, {date}",
+    "audio": {
+      "childName": "çocuğunuz",
+      "homeLanguage": "Türkçe",
+      "greeting": "Sevgili veliler,"
+    },
+    "title": "Aileye mektup",
+    "print": "Yazdır",
+    "play": "Sesi dinle",
+    "pickLanguage": "Mektubun dili",
+    "disclaimer": "Bu bir tarama, teşhis değildir. Endişeleriniz varsa bizimle konuşun.",
+    "langName": {
+      "de": "Almanca",
+      "en": "İngilizce",
+      "tr": "Türkçe",
+      "ar": "Arapça",
+      "uk": "Ukraynaca",
+      "ru": "Rusça",
+      "pl": "Lehçe"
+    },
+    "noLetter": "Bu sonuç için aile mektubu yok.",
+    "audioUnavailable": "Bu dil için henüz ses dosyası yok; tarayıcının sesi mektubu okur."
+  },
+  "coaching": {
+    "w1": {
+      "strategy": "Çocuğunuzu takip edin",
+      "explanation": "Çocuğunuzun seçtiği oyunu oynayın. Yaptıklarını kısa cümlelerle anlatın. Bekleyin ve cevap vermesi için zaman tanıyın. Daha çok yorum yapın, daha az soru sorun.",
+      "mission": "Bugün: 5 dakika oyun oynayın ve sadece yorum yapın, soru sormayın."
+    },
+    "w2": {
+      "strategy": "Bir kelime ekleyin",
+      "explanation": "Çocuğunuz bir şey söylediğinde onu doğru şekilde tekrarlayın ve bir kelime ekleyin: \"Araba!\" → \"Evet, kırmızı bir araba.\" Çocuğunuzdan tekrar etmesini istemeyin.",
+      "mission": "Bugün: Çocuğunuzun beş cümlesini genişletin."
+    }
+  }
 }

@@ -364,13 +364,25 @@
     "signature": "{teacherName}, {kitaName}, {date}",
     "audio": {
       "childName": "your child",
-      "homeLanguage": "your home language"
+      "homeLanguage": "your home language",
+      "greeting": "Dear parents,"
     },
     "title": "Letter to the family",
     "print": "Print",
     "play": "Play audio",
     "pickLanguage": "Letter language",
-    "disclaimer": "This is a screening, not a diagnosis. If you are worried, please talk to us."
+    "disclaimer": "This is a screening, not a diagnosis. If you are worried, please talk to us.",
+    "langName": {
+      "de": "German",
+      "en": "English",
+      "tr": "Turkish",
+      "ar": "Arabic",
+      "uk": "Ukrainian",
+      "ru": "Russian",
+      "pl": "Polish"
+    },
+    "noLetter": "There is no family letter for this route.",
+    "audioUnavailable": "No audio file for this language yet; the browser voice reads the letter."
   },
   "coaching": {
     "w1": {

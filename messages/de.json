@@ -364,13 +364,25 @@
     "signature": "{teacherName}, {kitaName}, {date}",
     "audio": {
       "childName": "Ihr Kind",
-      "homeLanguage": "Ihre Familiensprache"
+      "homeLanguage": "Ihre Familiensprache",
+      "greeting": "Liebe Eltern,"
     },
     "title": "Brief an die Familie",
     "print": "Drucken",
     "play": "Audio abspielen",
     "pickLanguage": "Sprache des Briefs",
-    "disclaimer": "Das ist ein Screening, keine Diagnose. Wenn Sie sich Sorgen machen, sprechen Sie mit uns."
+    "disclaimer": "Das ist ein Screening, keine Diagnose. Wenn Sie sich Sorgen machen, sprechen Sie mit uns.",
+    "langName": {
+      "de": "Deutsch",
+      "en": "Englisch",
+      "tr": "Türkisch",
+      "ar": "Arabisch",
+      "uk": "Ukrainisch",
+      "ru": "Russisch",
+      "pl": "Polnisch"
+    },
+    "noLetter": "Für diese Route gibt es keinen Elternbrief.",
+    "audioUnavailable": "Für diese Sprache ist noch keine Audiodatei vorhanden; die Sprachausgabe des Browsers liest vor."
   },
   "coaching": {
     "w1": {

@@ -5,6 +5,7 @@ import { questionnaire } from "@/lib/content/load";
 import { PARENT_LOCALES, PARENT_LOCALE_COOKIE, isParentLocale, type ParentLocale } from "@/lib/locales";
 import { loadMessages } from "@/lib/messages";
 import { lookupToken } from "@/lib/parent-check-server";
+import { isDemoMode } from "@/lib/dates";
 
 export const dynamic = "force-dynamic";
 
@@ -28,6 +29,7 @@ export default async function ParentCheckPage({ params }: { params: Promise<{ to
       bundles={bundles}
       savedLocale={isParentLocale(cookie) ? cookie : null}
       audioFiles={PARENT_LOCALES.flatMap((l) => audioManifest(l))}
+      demoMode={isDemoMode()}
     />
   );
 }

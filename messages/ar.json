@@ -1,3 +1,302 @@
 {
-  "_meta": { "locale": "ar", "verified": {} }
+  "_meta": {
+    "locale": "ar",
+    "source": "hand translation from de/en masters, 2026-11-28; needs native-speaker check",
+    "verified": {
+      "coaching.w1.explanation": false,
+      "coaching.w1.mission": false,
+      "coaching.w1.strategy": false,
+      "coaching.w2.explanation": false,
+      "coaching.w2.mission": false,
+      "coaching.w2.strategy": false,
+      "letter.audio.childName": false,
+      "letter.audio.greeting": false,
+      "letter.audio.homeLanguage": false,
+      "letter.audioUnavailable": false,
+      "letter.disclaimer": false,
+      "letter.greeting": false,
+      "letter.keepHomeLanguage": false,
+      "letter.langName.ar": false,
+      "letter.langName.de": false,
+      "letter.langName.en": false,
+      "letter.langName.pl": false,
+      "letter.langName.ru": false,
+      "letter.langName.tr": false,
+      "letter.langName.uk": false,
+      "letter.moreGerman.again": false,
+      "letter.moreGerman.homeGood": false,
+      "letter.moreGerman.keepHome": false,
+      "letter.moreGerman.learning": false,
+      "letter.moreGerman.normal": false,
+      "letter.moreGerman.vorkurs": false,
+      "letter.noLetter": false,
+      "letter.notDiagnosis": false,
+      "letter.onTrack.fine": false,
+      "letter.onTrack.together": false,
+      "letter.opening": false,
+      "letter.pickLanguage": false,
+      "letter.play": false,
+      "letter.print": false,
+      "letter.questions": false,
+      "letter.recheck.hard": false,
+      "letter.recheck.reasons": false,
+      "letter.recheck.repeat": false,
+      "letter.recheck.worried": false,
+      "letter.refer.appointment": false,
+      "letter.refer.harder": false,
+      "letter.refer.insurance": false,
+      "letter.refer.notOnlyGerman": false,
+      "letter.refer.specialist": false,
+      "letter.signature": false,
+      "letter.title": false,
+      "parent.alreadyDone": false,
+      "parent.back": false,
+      "parent.expired": false,
+      "parent.homeLanguageHint": false,
+      "parent.intro": false,
+      "parent.introTitle": false,
+      "parent.listen": false,
+      "parent.next": false,
+      "parent.notFound": false,
+      "parent.pickLanguage": false,
+      "parent.progress": false,
+      "parent.q1.opt.after_24m": false,
+      "parent.q1.opt.before_12m": false,
+      "parent.q1.opt.dont_know": false,
+      "parent.q1.opt.m12_18": false,
+      "parent.q1.opt.m18_24": false,
+      "parent.q1.text": false,
+      "parent.q10.opt.current": false,
+      "parent.q10.opt.never": false,
+      "parent.q10.opt.past": false,
+      "parent.q10.text": false,
+      "parent.q2.opt.after_30m": false,
+      "parent.q2.opt.before_24m": false,
+      "parent.q2.opt.dont_know": false,
+      "parent.q2.opt.m24_30": false,
+      "parent.q2.opt.not_yet": false,
+      "parent.q2.text": false,
+      "parent.q3.opt.bit_less": false,
+      "parent.q3.opt.dont_know": false,
+      "parent.q3.opt.much_less": false,
+      "parent.q3.opt.same_or_better": false,
+      "parent.q3.text": false,
+      "parent.q4.opt.dont_know": false,
+      "parent.q4.opt.mostly": false,
+      "parent.q4.opt.rarely": false,
+      "parent.q4.opt.sometimes": false,
+      "parent.q4.text": false,
+      "parent.q5.opt.dont_know": false,
+      "parent.q5.opt.easily": false,
+      "parent.q5.opt.often_not": false,
+      "parent.q5.opt.sometimes": false,
+      "parent.q5.text": false,
+      "parent.q6.opt.dont_know": false,
+      "parent.q6.opt.hardly": false,
+      "parent.q6.opt.sentences": false,
+      "parent.q6.opt.short_phrases": false,
+      "parent.q6.text": false,
+      "parent.q7.opt.dont_know": false,
+      "parent.q7.opt.no": false,
+      "parent.q7.opt.yes": false,
+      "parent.q7.text": false,
+      "parent.q8.opt.dont_know": false,
+      "parent.q8.opt.no": false,
+      "parent.q8.opt.yes": false,
+      "parent.q8.text": false,
+      "parent.q9.opt.bit": false,
+      "parent.q9.opt.not": false,
+      "parent.q9.opt.very": false,
+      "parent.q9.text": false,
+      "parent.retry": false,
+      "parent.sending": false,
+      "parent.start": false,
+      "parent.submit": false,
+      "parent.thanks": false,
+      "parent.thanksTitle": false,
+      "parent.tip1": false,
+      "parent.tip2": false,
+      "parent.tipsTitle": false,
+      "parent.untranslated": false,
+      "parent.unverified": false
+    }
+  },
+  "parent": {
+    "pickLanguage": "اختيار اللغة",
+    "introTitle": "مرحبًا! بعض الأسئلة عن {name}",
+    "intro": "تستخدم روضتكم لعبة لغوية قصيرة. تساعدنا هذه الأسئلة العشرة عن لغة طفلكم في البيت على فهم طفلكم بشكل أفضل. تستغرق حوالي 5 دقائق. تبقى إجاباتكم لدى الروضة.",
+    "start": "ابدأ",
+    "next": "التالي",
+    "back": "رجوع",
+    "submit": "إرسال الإجابات",
+    "sending": "جارٍ الإرسال…",
+    "retry": "لم ينجح الإرسال. سنحاول مرة أخرى تلقائيًا.",
+    "listen": "استمع",
+    "progress": "السؤال {n} من {total}",
+    "homeLanguageHint": "\"لغة العائلة\" هي اللغة التي تتحدثون بها أكثر مع طفلكم.",
+    "thanksTitle": "شكرًا لكم!",
+    "thanks": "سيتحدث معكم فريق الروضة.",
+    "tipsTitle": "نصيحتان للحياة اليومية",
+    "tip1": "تحدثوا مع طفلكم باللغة التي تتقنونها أكثر. هذا يساعد في تعلم الألمانية أيضًا.",
+    "tip2": "انظروا معًا إلى كتب الصور. دعوا طفلكم يشير إلى الأشياء ويسمّيها.",
+    "expired": "انتهت صلاحية هذا الرابط. يرجى طلب رابط جديد من الروضة.",
+    "notFound": "هذا الرابط غير صالح. يرجى طلب رابط جديد من الروضة.",
+    "alreadyDone": "تم إرسال هذه الإجابات من قبل. شكرًا لكم!",
+    "unverified": "ترجمة آلية، لم يراجعها متحدث أصلي بعد.",
+    "untranslated": "لم تتم الترجمة بعد – معروض بالإنجليزية.",
+    "q1": {
+      "text": "متى قال طفلكم كلماته الأولى، بأي لغة كانت؟",
+      "opt": {
+        "before_12m": "قبل عمر سنة",
+        "m12_18": "بين سنة وسنة ونصف",
+        "m18_24": "بين سنة ونصف وسنتين",
+        "after_24m": "بعد عمر سنتين",
+        "dont_know": "لا أعرف"
+      }
+    },
+    "q2": {
+      "text": "متى ربط طفلكم كلمتين معًا لأول مرة، مثل \"حليب أكثر\"؟",
+      "opt": {
+        "before_24m": "قبل عمر سنتين",
+        "m24_30": "بين سنتين وسنتين ونصف",
+        "after_30m": "بعد عمر سنتين ونصف",
+        "not_yet": "ليس بعد",
+        "dont_know": "لا أعرف"
+      }
+    },
+    "q3": {
+      "text": "مقارنةً بأطفال في نفس العمر يتحدثون لغة عائلتكم، كيف يتكلم طفلكم؟",
+      "opt": {
+        "same_or_better": "مثلهم أو أفضل",
+        "bit_less": "أقل قليلًا",
+        "much_less": "أقل بكثير",
+        "dont_know": "لا أعرف"
+      }
+    },
+    "q4": {
+      "text": "هل يفهم الناس من خارج العائلة طفلكم عندما يتكلم بلغة عائلتكم؟",
+      "opt": {
+        "mostly": "غالبًا",
+        "sometimes": "أحيانًا",
+        "rarely": "نادرًا",
+        "dont_know": "لا أعرف"
+      }
+    },
+    "q5": {
+      "text": "هل يفهمكم طفلكم بلغة العائلة دون إشارات؟ مثلًا: \"أحضر حذاءك من غرفة النوم\"",
+      "opt": {
+        "easily": "بسهولة",
+        "sometimes": "أحيانًا",
+        "often_not": "غالبًا لا",
+        "dont_know": "لا أعرف"
+      }
+    },
+    "q6": {
+      "text": "هل يحكي لكم طفلكم ما حدث خلال اليوم، بأي لغة كانت؟",
+      "opt": {
+        "sentences": "نعم، بجمل",
+        "short_phrases": "بعبارات قصيرة",
+        "hardly": "نادرًا جدًا",
+        "dont_know": "لا أعرف"
+      }
+    },
+    "q7": {
+      "text": "هل واجه أحد من العائلة القريبة صعوبات في تعلّم الكلام أو القراءة أو الكتابة؟",
+      "opt": {
+        "no": "لا",
+        "yes": "نعم",
+        "dont_know": "لا أعرف"
+      }
+    },
+    "q8": {
+      "text": "هل أصيب طفلكم كثيرًا بالتهابات الأذن، أو هل لديه مشكلة في السمع؟",
+      "opt": {
+        "no": "لا",
+        "yes": "نعم",
+        "dont_know": "لا أعرف"
+      }
+    },
+    "q9": {
+      "text": "هل أنتم قلقون بشأن كلام طفلكم أو فهمه؟",
+      "opt": {
+        "not": "لا قلق",
+        "bit": "قلق قليلًا",
+        "very": "قلق كثيرًا"
+      }
+    },
+    "q10": {
+      "text": "هل زار طفلكم أخصائي نطق وتخاطب (Logopädie) من قبل؟",
+      "opt": {
+        "never": "أبدًا",
+        "current": "نعم، حاليًا",
+        "past": "نعم، في الماضي"
+      }
+    }
+  },
+  "letter": {
+    "greeting": "أولياء أمور {childName} الأعزاء،",
+    "opening": "لعبنا في الروضة لعبة لغوية مع {childName}.",
+    "notDiagnosis": "هذا ليس تشخيصًا.",
+    "refer": {
+      "harder": "كانت بعض المهام أصعب على {childName} مما هي على معظم الأطفال في نفس العمر.",
+      "notOnlyGerman": "تُظهر إجاباتكم أن الأمر لا يتعلق بالألمانية فقط، بل باللغة {homeLanguage} أيضًا.",
+      "specialist": "لكن يجب أن ينظر مختص عن قرب إلى لغة {childName}.",
+      "appointment": "يرجى حجز موعد عند طبيب الأطفال وإحضار هذه الرسالة والورقة الخاصة بالطبيب.",
+      "insurance": "يدفع التأمين الصحي تكاليف علاج النطق (Logopädie) إذا وصفه الطبيب."
+    },
+    "keepHomeLanguage": "استمروا في التحدث باللغة {homeLanguage} في البيت. هذا يساعد في تعلم الألمانية أيضًا.",
+    "questions": "إذا كانت لديكم أسئلة، تحدثوا معي بكل سرور.",
+    "recheck": {
+      "hard": "كانت بعض المهام لا تزال صعبة قليلًا على {childName}.",
+      "reasons": "قد يكون لذلك أسباب كثيرة.",
+      "repeat": "سنعيد اللعبة بعد حوالي 3 أشهر، وحتى ذلك الحين سننتبه جيدًا إلى اللغة.",
+      "worried": "إذا كنتم قلقين، تحدثوا معنا أو مع طبيب الأطفال."
+    },
+    "moreGerman": {
+      "learning": "يتعلم {childName} الألمانية الآن.",
+      "normal": "هذا أمر طبيعي تمامًا عند الأطفال الذين يتكلمون لغتين.",
+      "homeGood": "تُظهر إجاباتكم أن {childName} يتطور جيدًا في اللغة {homeLanguage}.",
+      "keepHome": "استمروا في التحدث باللغة {homeLanguage} في البيت؛ هذا يساعد في تعلم الألمانية أيضًا.",
+      "vorkurs": "ستدعم الروضة {childName} في تعلم الألمانية، مثلًا في دورة Vorkurs Deutsch.",
+      "again": "سننظر مرة أخرى بعد حوالي 6 أشهر."
+    },
+    "onTrack": {
+      "fine": "كل شيء على ما يرام.",
+      "together": "القراءة والكلام واللعب معًا يساعد لغة كل طفل."
+    },
+    "signature": "{teacherName}، {kitaName}، {date}",
+    "audio": {
+      "childName": "طفلكم",
+      "homeLanguage": "العربية",
+      "greeting": "أولياء الأمور الأعزاء،"
+    },
+    "title": "رسالة إلى العائلة",
+    "print": "طباعة",
+    "play": "تشغيل الصوت",
+    "pickLanguage": "لغة الرسالة",
+    "disclaimer": "هذا فحص أولي وليس تشخيصًا. إذا كنتم قلقين، تحدثوا معنا.",
+    "langName": {
+      "de": "الألمانية",
+      "en": "الإنجليزية",
+      "tr": "التركية",
+      "ar": "العربية",
+      "uk": "الأوكرانية",
+      "ru": "الروسية",
+      "pl": "البولندية"
+    },
+    "noLetter": "لا توجد رسالة للعائلة لهذه النتيجة.",
+    "audioUnavailable": "لا يوجد ملف صوتي لهذه اللغة بعد؛ صوت المتصفح يقرأ الرسالة."
+  },
+  "coaching": {
+    "w1": {
+      "strategy": "اتبعوا اهتمام طفلكم",
+      "explanation": "العبوا ما يختاره طفلكم. تحدثوا عمّا يفعله بجمل قصيرة. انتظروا وامنحوه وقتًا للإجابة. علّقوا أكثر واسألوا أقل.",
+      "mission": "اليوم: 5 دقائق من اللعب تعلّقون فيها فقط، دون أسئلة."
+    },
+    "w2": {
+      "strategy": "أضيفوا كلمة واحدة",
+      "explanation": "عندما يقول طفلكم شيئًا، كرروه بشكل صحيح وأضيفوا كلمة واحدة: \"سيارة!\" تصبح \"نعم، سيارة حمراء.\" لا تطلبوا من طفلكم أن يكرر.",
+      "mission": "اليوم: وسّعوا خمس جمل من جمل طفلكم."
+    }
+  }
 }

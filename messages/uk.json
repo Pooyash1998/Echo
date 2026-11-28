@@ -1,3 +1,302 @@
 {
-  "_meta": { "locale": "uk", "verified": {} }
+  "_meta": {
+    "locale": "uk",
+    "source": "hand translation from de/en masters, 2026-11-28; needs native-speaker check",
+    "verified": {
+      "coaching.w1.explanation": false,
+      "coaching.w1.mission": false,
+      "coaching.w1.strategy": false,
+      "coaching.w2.explanation": false,
+      "coaching.w2.mission": false,
+      "coaching.w2.strategy": false,
+      "letter.audio.childName": false,
+      "letter.audio.greeting": false,
+      "letter.audio.homeLanguage": false,
+      "letter.audioUnavailable": false,
+      "letter.disclaimer": false,
+      "letter.greeting": false,
+      "letter.keepHomeLanguage": false,
+      "letter.langName.ar": false,
+      "letter.langName.de": false,
+      "letter.langName.en": false,
+      "letter.langName.pl": false,
+      "letter.langName.ru": false,
+      "letter.langName.tr": false,
+      "letter.langName.uk": false,
+      "letter.moreGerman.again": false,
+      "letter.moreGerman.homeGood": false,
+      "letter.moreGerman.keepHome": false,
+      "letter.moreGerman.learning": false,
+      "letter.moreGerman.normal": false,
+      "letter.moreGerman.vorkurs": false,
+      "letter.noLetter": false,
+      "letter.notDiagnosis": false,
+      "letter.onTrack.fine": false,
+      "letter.onTrack.together": false,
+      "letter.opening": false,
+      "letter.pickLanguage": false,
+      "letter.play": false,
+      "letter.print": false,
+      "letter.questions": false,
+      "letter.recheck.hard": false,
+      "letter.recheck.reasons": false,
+      "letter.recheck.repeat": false,
+      "letter.recheck.worried": false,
+      "letter.refer.appointment": false,
+      "letter.refer.harder": false,
+      "letter.refer.insurance": false,
+      "letter.refer.notOnlyGerman": false,
+      "letter.refer.specialist": false,
+      "letter.signature": false,
+      "letter.title": false,
+      "parent.alreadyDone": false,
+      "parent.back": false,
+      "parent.expired": false,
+      "parent.homeLanguageHint": false,
+      "parent.intro": false,
+      "parent.introTitle": false,
+      "parent.listen": false,
+      "parent.next": false,
+      "parent.notFound": false,
+      "parent.pickLanguage": false,
+      "parent.progress": false,
+      "parent.q1.opt.after_24m": false,
+      "parent.q1.opt.before_12m": false,
+      "parent.q1.opt.dont_know": false,
+      "parent.q1.opt.m12_18": false,
+      "parent.q1.opt.m18_24": false,
+      "parent.q1.text": false,
+      "parent.q10.opt.current": false,
+      "parent.q10.opt.never": false,
+      "parent.q10.opt.past": false,
+      "parent.q10.text": false,
+      "parent.q2.opt.after_30m": false,
+      "parent.q2.opt.before_24m": false,
+      "parent.q2.opt.dont_know": false,
+      "parent.q2.opt.m24_30": false,
+      "parent.q2.opt.not_yet": false,
+      "parent.q2.text": false,
+      "parent.q3.opt.bit_less": false,
+      "parent.q3.opt.dont_know": false,
+      "parent.q3.opt.much_less": false,
+      "parent.q3.opt.same_or_better": false,
+      "parent.q3.text": false,
+      "parent.q4.opt.dont_know": false,
+      "parent.q4.opt.mostly": false,
+      "parent.q4.opt.rarely": false,
+      "parent.q4.opt.sometimes": false,
+      "parent.q4.text": false,
+      "parent.q5.opt.dont_know": false,
+      "parent.q5.opt.easily": false,
+      "parent.q5.opt.often_not": false,
+      "parent.q5.opt.sometimes": false,
+      "parent.q5.text": false,
+      "parent.q6.opt.dont_know": false,
+      "parent.q6.opt.hardly": false,
+      "parent.q6.opt.sentences": false,
+      "parent.q6.opt.short_phrases": false,
+      "parent.q6.text": false,
+      "parent.q7.opt.dont_know": false,
+      "parent.q7.opt.no": false,
+      "parent.q7.opt.yes": false,
+      "parent.q7.text": false,
+      "parent.q8.opt.dont_know": false,
+      "parent.q8.opt.no": false,
+      "parent.q8.opt.yes": false,
+      "parent.q8.text": false,
+      "parent.q9.opt.bit": false,
+      "parent.q9.opt.not": false,
+      "parent.q9.opt.very": false,
+      "parent.q9.text": false,
+      "parent.retry": false,
+      "parent.sending": false,
+      "parent.start": false,
+      "parent.submit": false,
+      "parent.thanks": false,
+      "parent.thanksTitle": false,
+      "parent.tip1": false,
+      "parent.tip2": false,
+      "parent.tipsTitle": false,
+      "parent.untranslated": false,
+      "parent.unverified": false
+    }
+  },
+  "parent": {
+    "pickLanguage": "Оберіть мову",
+    "introTitle": "Вітаємо! Кілька запитань про дитину {name}",
+    "intro": "Ваш дитячий садок використовує коротку мовну гру. Ці 10 запитань про мову Вашої дитини вдома допоможуть нам краще зрозуміти Вашу дитину. Це займе близько 5 хвилин. Ваші відповіді залишаються в дитячому садку.",
+    "start": "Почати",
+    "next": "Далі",
+    "back": "Назад",
+    "submit": "Надіслати відповіді",
+    "sending": "Надсилання…",
+    "retry": "Не вдалося надіслати. Ми автоматично спробуємо ще раз.",
+    "listen": "Прослухати",
+    "progress": "Запитання {n} з {total}",
+    "homeLanguageHint": "«Мова родини» — це мова, якою Ви найбільше розмовляєте з дитиною.",
+    "thanksTitle": "Дякуємо!",
+    "thanks": "Вихователь поговорить з Вами.",
+    "tipsTitle": "Дві поради на кожен день",
+    "tip1": "Розмовляйте з дитиною мовою, яку Ви знаєте найкраще. Це допомагає і з німецькою.",
+    "tip2": "Разом розглядайте книжки з картинками. Дозвольте дитині показувати й називати предмети.",
+    "expired": "Термін дії цього посилання закінчився. Будь ласка, попросіть у дитячому садку нове.",
+    "notFound": "Це посилання недійсне. Будь ласка, попросіть у дитячому садку нове.",
+    "alreadyDone": "Ці відповіді вже надіслано. Дякуємо!",
+    "unverified": "Машинний переклад, ще не перевірений носієм мови.",
+    "untranslated": "Ще не перекладено – показано англійською.",
+    "q1": {
+      "text": "Коли Ваша дитина сказала перші слова (будь-якою мовою)?",
+      "opt": {
+        "before_12m": "До 1 року",
+        "m12_18": "Від 1 до 1,5 року",
+        "m18_24": "Від 1,5 до 2 років",
+        "after_24m": "Після 2 років",
+        "dont_know": "Не знаю"
+      }
+    },
+    "q2": {
+      "text": "Коли Ваша дитина вперше поєднала два слова, наприклад «ще молока»?",
+      "opt": {
+        "before_24m": "До 2 років",
+        "m24_30": "Від 2 до 2,5 року",
+        "after_30m": "Після 2,5 року",
+        "not_yet": "Ще ні",
+        "dont_know": "Не знаю"
+      }
+    },
+    "q3": {
+      "text": "Як говорить Ваша дитина порівняно з однолітками, які розмовляють мовою Вашої родини?",
+      "opt": {
+        "same_or_better": "Так само або краще",
+        "bit_less": "Трохи менше",
+        "much_less": "Набагато менше",
+        "dont_know": "Не знаю"
+      }
+    },
+    "q4": {
+      "text": "Чи розуміють Вашу дитину люди поза родиною, коли вона говорить мовою родини?",
+      "opt": {
+        "mostly": "Здебільшого",
+        "sometimes": "Іноді",
+        "rarely": "Рідко",
+        "dont_know": "Не знаю"
+      }
+    },
+    "q5": {
+      "text": "Чи розуміє Вас дитина мовою родини без жестів, наприклад: «Принеси взуття зі спальні»?",
+      "opt": {
+        "easily": "Легко",
+        "sometimes": "Іноді",
+        "often_not": "Часто ні",
+        "dont_know": "Не знаю"
+      }
+    },
+    "q6": {
+      "text": "Чи розповідає Ваша дитина, що сталося за день (будь-якою мовою)?",
+      "opt": {
+        "sentences": "Так, реченнями",
+        "short_phrases": "Короткими фразами",
+        "hardly": "Майже ні",
+        "dont_know": "Не знаю"
+      }
+    },
+    "q7": {
+      "text": "Чи мав хтось у близькій родині труднощі з навчанням говорити, читати або писати?",
+      "opt": {
+        "no": "Ні",
+        "yes": "Так",
+        "dont_know": "Не знаю"
+      }
+    },
+    "q8": {
+      "text": "Чи часто Ваша дитина мала запалення вуха або проблеми зі слухом?",
+      "opt": {
+        "no": "Ні",
+        "yes": "Так",
+        "dont_know": "Не знаю"
+      }
+    },
+    "q9": {
+      "text": "Чи турбуєтеся Ви про те, як Ваша дитина говорить або розуміє?",
+      "opt": {
+        "not": "Не турбуюся",
+        "bit": "Трохи турбуюся",
+        "very": "Дуже турбуюся"
+      }
+    },
+    "q10": {
+      "text": "Чи була Ваша дитина колись у логопеда?",
+      "opt": {
+        "never": "Ніколи",
+        "current": "Так, зараз",
+        "past": "Так, раніше"
+      }
+    }
+  },
+  "letter": {
+    "greeting": "Шановні батьки дитини {childName},",
+    "opening": "у дитячому садку ми пограли з дитиною {childName} у мовну гру.",
+    "notDiagnosis": "Це не діагноз.",
+    "refer": {
+      "harder": "Деякі завдання були для дитини {childName} складнішими, ніж для більшості дітей того ж віку.",
+      "notOnlyGerman": "Ваші відповіді показують: це стосується не лише німецької, а й того, як дитина говорить {homeLanguage}.",
+      "specialist": "Але фахівець має уважніше подивитися на мовлення дитини.",
+      "appointment": "Будь ласка, запишіться на прийом до педіатра та візьміть із собою цей лист і сторінку для лікаря.",
+      "insurance": "Логопедичну терапію (Logopädie) оплачує медична страхова каса, якщо її призначить лікар."
+    },
+    "keepHomeLanguage": "Продовжуйте вдома розмовляти {homeLanguage}. Це допомагає й у вивченні німецької.",
+    "questions": "Якщо у Вас є запитання, звертайтеся до мене.",
+    "recheck": {
+      "hard": "Деякі завдання були для дитини {childName} ще трохи складними.",
+      "reasons": "Це може мати багато причин.",
+      "repeat": "Ми повторимо гру приблизно через 3 місяці, а до того часу уважно стежитимемо за мовленням.",
+      "worried": "Якщо Ви хвилюєтеся, поговоріть з нами або з педіатром."
+    },
+    "moreGerman": {
+      "learning": "Дитина {childName} зараз вивчає німецьку.",
+      "normal": "Для дітей, які говорять двома мовами, це цілком нормально.",
+      "homeGood": "Ваші відповіді показують: коли дитина {childName} говорить {homeLanguage}, вона розвивається добре.",
+      "keepHome": "Продовжуйте вдома розмовляти {homeLanguage}; це допомагає й у вивченні німецької.",
+      "vorkurs": "Дитячий садок підтримає дитину у вивченні німецької, наприклад на курсі Vorkurs Deutsch.",
+      "again": "Ми ще раз перевіримо приблизно через 6 місяців."
+    },
+    "onTrack": {
+      "fine": "Усе в межах норми.",
+      "together": "Спільне читання, розмови та ігри допомагають мовленню кожної дитини."
+    },
+    "signature": "{teacherName}, {kitaName}, {date}",
+    "audio": {
+      "childName": "",
+      "homeLanguage": "українською",
+      "greeting": "Шановні батьки,"
+    },
+    "title": "Лист для родини",
+    "print": "Друк",
+    "play": "Слухати аудіо",
+    "pickLanguage": "Мова листа",
+    "disclaimer": "Це скринінг, а не діагноз. Якщо Ви хвилюєтеся, поговоріть з нами.",
+    "langName": {
+      "de": "німецькою",
+      "en": "англійською",
+      "tr": "турецькою",
+      "ar": "арабською",
+      "uk": "українською",
+      "ru": "російською",
+      "pl": "польською"
+    },
+    "noLetter": "Для цього результату листа для родини немає.",
+    "audioUnavailable": "Для цієї мови ще немає аудіофайлу; лист читає голос браузера."
+  },
+  "coaching": {
+    "w1": {
+      "strategy": "Йдіть за дитиною",
+      "explanation": "Грайте в те, що обирає дитина. Коротко описуйте, що вона робить. Чекайте й давайте час відповісти. Більше коментуйте, менше запитуйте.",
+      "mission": "Сьогодні: 5 хвилин гри, під час якої Ви лише коментуєте, без запитань."
+    },
+    "w2": {
+      "strategy": "Додайте одне слово",
+      "explanation": "Коли дитина щось каже, повторіть це правильно й додайте одне слово: «Машина!» стає «Так, червона машина.» Не просіть дитину повторювати.",
+      "mission": "Сьогодні: розширте п’ять речень Вашої дитини."
+    }
+  }
 }
