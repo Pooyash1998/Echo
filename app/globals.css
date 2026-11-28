@@ -128,3 +128,18 @@
     @apply font-sans;
   }
 }
+/* Letters and the doctor summary print on A4 without app chrome (FR-9.3, FR-10.1). */
+@page {
+  size: A4;
+  margin: 14mm;
+}
+@media print {
+  body {
+    background: white !important;
+    font-size: 11pt;
+  }
+  main {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+}

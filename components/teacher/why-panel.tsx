@@ -13,7 +13,7 @@ export async function WhyPanel({ evaluation }: { evaluation: Evaluation }) {
   const fmt = (v: number | boolean | null) => (v === null ? "–" : typeof v === "boolean" ? (v ? t("common.yes") : t("common.no")) : String(v));
 
   return (
-    <section className="grid gap-4 rounded-2xl border bg-white p-5">
+    <section className="grid content-start gap-4 self-start rounded-2xl border bg-white p-5">
       <h2 className="text-xl font-semibold">{t("result.why")}</h2>
       {fired.length === 0 && <p className="text-slate-600">{t("result.noSignals")}</p>}
       <ul className="grid gap-3">

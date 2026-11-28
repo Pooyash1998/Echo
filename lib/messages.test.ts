@@ -49,3 +49,17 @@ describe("messages", () => {
     }
   });
 });
+
+describe("loadMessages", () => {
+  it.each(["de", "en", "tr", "ar", "uk"] as const)("%s output has no _meta and no dotted keys (next-intl rejects them)", (l) => {
+    const { messages } = loadMessages(l);
+    expect("_meta" in messages).toBe(false);
+    const walk = (t: Record<string, unknown>) => {
+      for (const [k, v] of Object.entries(t)) {
+        expect(k.includes("."), k).toBe(false);
+        if (v && typeof v === "object") walk(v as Record<string, unknown>);
+      }
+    };
+    walk(messages);
+  });
+});
