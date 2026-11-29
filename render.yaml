@@ -20,4 +20,4 @@ services:
       - key: SCORING_URL
         value: "http://127.0.0.1:9" # no scoring service in the cloud; the app falls back fast
       - key: PUBLIC_BASE_URL
-        sync: false # set to this service's URL so QR codes point at it
+        value: https://echo-dld.vercel.app # QR codes point at the Vercel front door
