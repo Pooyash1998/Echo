@@ -1,0 +1,176 @@
+titleCard:
+  title: "Echo"
+  subtitle: "Language screening for every child in the Kita"
+  duration: 2000
+app:
+  url: "http://localhost:3000/dashboard"
+  viewport:
+    width: 1440
+    height: 900
+  scale: 2
+  zoom: 1
+  colorScheme: "light"
+  setup:
+    - run: "curl -s -X POST http://localhost:3000/api/demo/reset > /dev/null"
+    - type: "click"
+      target:
+        role: "button"
+        name: "Sabine K."
+      done:
+        url: "**/dashboard"
+        timeout: 15000
+      if:
+        visible: "button:has-text('Sabine K.')"
+tts:
+  provider: "elevenlabs"
+  voice: "EXAVITQu4vr4xnSDxMaL"
+  speed: 1.08
+  model: "eleven_v4"
+recording:
+  outputDir: "."
+  fps: 30
+segments:
+  - id: "problem"
+    narration: "Two children in every Kita group have a language disorder. For children who speak another language at home, a German test can't tell whether they need more German, or a doctor. Echo can."
+    intent: "log in as Sabine and land on the group dashboard"
+    actions:
+      - type: "wait"
+        duration: 4000
+      - type: "hover"
+        target:
+          selector: "main a:has-text('Emir Y.')"
+      - type: "wait"
+        duration: 5500
+    timing: "parallel"
+    audioDuration: 11408
+    videoDuration: 11409
+  - id: "emir"
+    narration: "In ten minutes, Sabine screens every child. Emir's nonword score is low, but he has only heard German for twenty months. So his result stays provisional."
+    intent: "open Emir's result: re-check, provisional"
+    actions:
+      - type: "click"
+        target:
+          selector: "main a:has-text('Emir Y.')"
+        done:
+          url: "**/children/**"
+      - type: "wait"
+        duration: 2500
+      - type: "click"
+        target:
+          role: "link"
+          name: "View result"
+        done:
+          url: "**/results/**"
+      - type: "wait"
+        duration: 5000
+    timing: "parallel"
+    audioDuration: 10236
+    videoDuration: 10238
+  - id: "parent-check"
+    narration: "Echo asks his mother, in Turkish, read aloud, on her own phone. No app, no account."
+    intent: "show the parent check in Turkish"
+    actions:
+      - type: "click"
+        target:
+          selector: "main button:has-text('Parent check')"
+        done:
+          visible: "[role='dialog'] a[href*='/p/']"
+      - type: "wait"
+        duration: 5500
+    timing: "parallel"
+    audioDuration: 6227
+    videoDuration: 6229
+  - id: "flip"
+    narration: "Her answers arrive, and Emir's route flips to refer: his Turkish developed late too. This isn't about German."
+    intent: "submit the parent answers and show Emir flip to refer with the why panel"
+    actions:
+      - type: "press"
+        key: "Escape"
+      - type: "click"
+        target:
+          role: "link"
+          name: "Demo"
+        done:
+          url: "**/demo"
+      - type: "click"
+        target:
+          role: "button"
+          name: "Emir: submit scripted parent answers"
+        done:
+          networkIdle: true
+          stable: 500
+      - type: "click"
+        target:
+          role: "link"
+          name: "Group"
+        done:
+          url: "**/dashboard"
+      - type: "hover"
+        target:
+          selector: "main a:has-text('Emir Y.')"
+      - type: "wait"
+        duration: 2500
+      - type: "click"
+        target:
+          selector: "main a:has-text('Emir Y.')"
+        done:
+          url: "**/children/**"
+      - type: "click"
+        target:
+          role: "link"
+          name: "View result"
+        done:
+          url: "**/results/**"
+      - type: "scroll"
+        target:
+          role: "heading"
+          name: "Why this route"
+      - type: "wait"
+        duration: 4000
+    timing: "parallel"
+    audioDuration: 7265
+    videoDuration: 10829
+  - id: "handoff"
+    narration: "The family gets a letter in Turkish, with audio. The pediatrician gets a one page summary. Echo never diagnoses. The teacher always decides."
+    intent: "show the Turkish letter and the doctor summary"
+    actions:
+      - type: "click"
+        target:
+          role: "link"
+          name: "Family letter"
+        done:
+          url: "**/letter**"
+      - type: "wait"
+        duration: 4000
+      - type: "click"
+        target:
+          role: "link"
+          name: "Result: Emir"
+        done:
+          url: "**/results/**"
+      - type: "click"
+        target:
+          role: "link"
+          name: "Doctor summary"
+        done:
+          url: "**/doctor"
+      - type: "wait"
+        duration: 4500
+    timing: "parallel"
+    audioDuration: 9867
+    videoDuration: 10843
+  - id: "close"
+    narration: "Echo. Fair language screening for every child."
+    intent: "end on the dashboard"
+    actions:
+      - type: "click"
+        target:
+          role: "link"
+          name: "Group"
+        done:
+          url: "**/dashboard"
+      - type: "wait"
+        duration: 4000
+    timing: "parallel"
+    audioDuration: 3409
+    videoDuration: 4650
