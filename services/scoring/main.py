@@ -30,7 +30,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name
 WHISPER_MODEL = os.environ.get("WHISPER_MODEL", "small")
 SKIP_MODELS = os.environ.get("SCORING_SKIP_MODELS", "").lower() in {"1", "true", "yes"}
 MODELS: dict[str, Any] = {"allosaurus": None, "whisper": None, "spacy": None, "wav2vec2": None}
-# Default "A" is the original behaviour; B/C/D are benchmark candidates (bench_nwr.py), switched on only after review.
+# Default "D" (wav2vec2) after the benchmark (bench_nwr.py); if it fails to load or errors, /nwr uses A.
 NWR_VARIANT = nwr_variant()
 
 EXT_BY_TYPE = {"audio/webm": ".webm", "audio/mp4": ".mp4", "audio/x-m4a": ".m4a", "audio/wav": ".wav", "audio/x-wav": ".wav", "audio/mpeg": ".mp3", "audio/ogg": ".ogg"}

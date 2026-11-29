@@ -74,10 +74,12 @@ function toneWav(): Buffer {
 async function checkScoring() {
   try {
     const { ms, value } = await timed(() => fetchJson(`${SCORING}/health`, undefined, 3000));
-    const h = value.json as { ok?: boolean; allosaurus?: boolean; whisperModel?: string | null };
+    const h = value.json as { ok?: boolean; allosaurus?: boolean; whisperModel?: string | null; nwrVariant?: string };
     if (!h?.ok) return add("fail", "Scoring service", `${SCORING}/health not ok`);
     add(h.allosaurus ? "ok" : "fail", "Scoring /health", `${ms} ms · allosaurus=${h.allosaurus} · whisper=${h.whisperModel ?? "not loaded"}`);
     if (!h.whisperModel) add("warn", "Whisper not loaded", "SR suggestions will show 'KI nicht verfügbar'");
+    // D (wav2vec2) is the benchmarked default; A means it fell back (model not cached or failed to load).
+    if (h.nwrVariant) add(h.nwrVariant === "D" ? "ok" : "warn", "NWR recogniser", h.nwrVariant === "D" ? "D · wav2vec2 phonemes" : `${h.nwrVariant} (expected D: check the scoring log for "wav2vec2 failed to load")`);
   } catch {
     return add("fail", "Scoring service", `unreachable at ${SCORING} — start: cd services/scoring && .venv/bin/uvicorn main:app --port 8000`);
   }

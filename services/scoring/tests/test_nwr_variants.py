@@ -4,16 +4,18 @@ from nwr import nwr_variant, score_nwr
 from phones import map_diphthongs_default, normalize_phone, score
 
 
-def test_defaults_are_original_behaviour(monkeypatch):
+def test_defaults(monkeypatch):
     monkeypatch.delenv("NWR_VARIANT", raising=False)
     monkeypatch.delenv("NWR_MAP_DIPHTHONGS", raising=False)
-    assert nwr_variant() == "A"
+    assert nwr_variant() == "D"
     assert map_diphthongs_default() is False
     assert normalize_phone("uə") == "uə"
 
 
-def test_unknown_variant_falls_back_to_a(monkeypatch):
+def test_unknown_variant_uses_the_default(monkeypatch):
     monkeypatch.setenv("NWR_VARIANT", "zz")
+    assert nwr_variant() == "D"
+    monkeypatch.setenv("NWR_VARIANT", "a")
     assert nwr_variant() == "A"
 
 

@@ -1,6 +1,6 @@
 """Nonword repetition scoring (PRD §9.3): phones -> normalise -> align.
 
-Recogniser variants (NWR_VARIANT, default "A" = the original behaviour):
+Recogniser variants (NWR_VARIANT, default "D" since the 2026-11-29 benchmark; A is the automatic fallback):
   A  Allosaurus, full IPA inventory, top-1
   B  Allosaurus top-k (NWR_TOPK, default 3): a position matches if the target is among its k candidates
   C  Allosaurus restricted to a reduced inventory (inventory_reduced.txt)
@@ -23,8 +23,9 @@ W2V_MODEL = "facebook/wav2vec2-xlsr-53-espeak-cv-ft"
 
 
 def nwr_variant() -> str:
-    v = os.environ.get("NWR_VARIANT", "A").strip().upper()
-    return v if v in VARIANTS else "A"
+    # Benchmark 2026-11-29, 2 speakers: D 97% correct->correct, 12/12 wrong caught; A 0% / 12/12.
+    v = os.environ.get("NWR_VARIANT", "D").strip().upper()
+    return v if v in VARIANTS else "D"
 
 
 def nwr_topk() -> int:

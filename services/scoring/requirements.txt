@@ -1,15 +1,96 @@
-fastapi==0.115.6
-uvicorn[standard]==0.32.1
-python-multipart==0.0.20
+# Exact versions of the working scoring stack (Python 3.11, verified 2026-11-29), so a spare laptop
+# installs the same thing: .venv/bin/pip install -r requirements.txt
+# Direct dependencies: fastapi uvicorn python-multipart allosaurus faster-whisper pydub pytest httpx
+# python-dotenv requests spacy de_core_news_sm transformers (NWR variant D). Everything else is transitive.
+# Models are not included: start the service once while online (Allosaurus, Whisper small, spaCy,
+# facebook/wav2vec2-xlsr-53-espeak-cv-ft), then HF_HUB_OFFLINE=1.
 allosaurus==1.0.2
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+av==18.1.1
+blis==1.3.4
+catalogue==2.0.10
+certifi==2026.11.20
+charset-normalizer==3.5.3
+click==8.5.1
+cloudpathlib==0.26.0
+confection==0.1.5
+ctranslate2==4.9.1
+cymem==2.0.16
+de_core_news_sm @ https://github.com/explosion/spacy-models/releases/download/de_core_news_sm-3.8.0/de_core_news_sm-3.8.0-py3-none-any.whl#sha256=fec69fec52b1780f2d269d5af7582a5e28028738bd3190532459aeb473bfa3e7
+editdistance==0.8.1
+fastapi==0.115.6
 faster-whisper==1.1.0
-pydub==0.25.1
-pytest==8.3.4
+filelock==4.3.2
+flatbuffers==25.12.19
+fsspec==2026.9.0
+h11==0.16.0
+hf-xet==1.8.0
+httpcore==1.0.9
+httptools==0.9.0
 httpx==0.28.1
+huggingface_hub==0.36.2
+idna==3.20
+iniconfig==2.3.1
+Jinja2==3.1.6
+langcodes==3.5.1
+llvmlite==0.50.0
+markdown-it-py==4.3.0
+MarkupSafe==3.0.4
+mdurl==0.1.2
+mpmath==1.3.0
+munkres==3.0.0
+murmurhash==1.0.16
+networkx==3.6.1
+numba==0.68.1
+numpy==2.4.6
+onnxruntime==1.32.0
+packaging==26.4
+pandas==3.1.1
+panphon==0.22.2
+pluggy==1.7.0
+preshed==3.0.15
+protobuf==7.36.2
+pydantic==2.14.4
+pydantic_core==2.50.5
+pydub==0.25.1
+Pygments==2.21.0
+pytest==8.3.4
+python-dateutil==4.0.0
 python-dotenv==1.2.4
+python-multipart==0.0.20
+PyYAML==6.0.4
+regex==2026.11.25
 requests==2.32.3
-# NWR variant D (optional, NWR_VARIANT=D): wav2vec2 phoneme model, cached offline
-transformers==4.57.6
-# M15 story retell (experimental)
+resampy==0.4.3
+rich==15.0.0
+safetensors==0.8.0
+scipy==1.17.1
+shellingham==1.5.4
+smart_open==7.7.1
 spacy==3.8.7
-de_core_news_sm @ https://github.com/explosion/spacy-models/releases/download/de_core_news_sm-3.8.0/de_core_news_sm-3.8.0-py3-none-any.whl
+spacy-legacy==3.0.12
+spacy-loggers==1.0.5
+srsly==2.5.6
+starlette==0.41.3
+sympy==1.14.0
+thinc==8.3.11
+tokenizers==0.22.2
+torch==2.15.0
+tqdm==4.70.1
+transformers==4.57.6
+typer==0.29.3
+typer-slim==0.24.0
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+tzdata==2026.6
+unicodecsv==0.14.1
+urllib3==2.8.0
+uvicorn==0.32.1
+uvloop==0.23.0
+wasabi==1.1.3
+watchfiles==1.3.0
+weasel==0.4.3
+websockets==17.4
+wrapt==2.5.2
