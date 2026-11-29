@@ -8,6 +8,6 @@ import { loadMessages } from "./messages";
 export default getRequestConfig(async ({ requestLocale }) => {
   const requested = await requestLocale;
   const cookieLocale = (await cookies()).get(TEACHER_LOCALE_COOKIE)?.value;
-  const locale = isParentLocale(requested) ? requested : isTeacherLocale(cookieLocale) ? cookieLocale : "de";
+  const locale = isParentLocale(requested) ? requested : isTeacherLocale(cookieLocale) ? cookieLocale : "en";
   return { locale, messages: loadMessages(locale).messages, timeZone: "Europe/Berlin" };
 });
