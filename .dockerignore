@@ -1,0 +1,11 @@
+node_modules
+.next
+.git
+.env
+.env.*
+*.db
+*.db-journal
+.ndemo
+demo
+services
+docs/demo
