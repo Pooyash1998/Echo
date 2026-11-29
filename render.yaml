@@ -14,10 +14,10 @@ services:
       - key: DEMO_MODE
         value: "true"
       - key: DEMO_CACHED_SCORING
-        value: "true"
+        value: "false" # live scoring; the proxy still falls back to cached on failure
       - key: STORY_ENABLED
         value: "false"
       - key: SCORING_URL
-        value: "http://127.0.0.1:9" # no scoring service in the cloud; the app falls back fast
+        value: https://gardening-shadows-dictionaries-sight.trycloudflare.com # scoring runs on the demo laptop; quick-tunnel URL changes on restart
       - key: PUBLIC_BASE_URL
         value: https://echo-dld.vercel.app # QR codes point at the Vercel front door
