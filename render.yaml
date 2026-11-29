@@ -9,6 +9,8 @@ services:
     healthCheckPath: /login
     autoDeploy: true
     envVars:
+      - key: TZ
+        value: Europe/Berlin # match the browser so server-rendered dates hydrate cleanly
       - key: DEMO_MODE
         value: "true"
       - key: DEMO_CACHED_SCORING
